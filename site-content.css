@@ -53,6 +53,32 @@
   height: 76px;
   object-fit: contain;
 }
+.campaign-logo.campaign-logo-caring {
+  gap: 6px;
+  padding-inline: 7px;
+}
+.campaign-logo-caring img {
+  flex: 0 0 auto;
+  width: clamp(25px, 24%, 42px);
+}
+.caring-logo-label {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  color: #223649;
+  font-size: 10px;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+.caring-logo-label strong {
+  font-size: 11px;
+}
+.caring-logo-status {
+  color: #795820;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .06em;
+}
 .campaign-logos-title {
   margin-bottom: 20px;
   color: #c9973f;

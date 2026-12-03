@@ -65,7 +65,7 @@
     ['mental-health.jpg', 'Mental Health Friendly Organisation'],
     ['connected.jpg', 'Connected@Workplace Organisation'],
     ['racial-diversity.jpg', 'Racial Diversity and Inclusion in the Workplace'],
-    ['caring-construction.jpg', '建造業關愛機構 — Caring Organisation in Construction'],
+    ['caring-construction-trimmed.webp', '建造業關愛機構 — Caring Organisation in Construction'],
     ['inclusive-organisation.jpg', '共融機構 — Inclusive Organisation']
   ];
   document.addEventListener('DOMContentLoaded', () => {
@@ -90,6 +90,14 @@
         image.alt = alt;
         image.loading = 'lazy';
         item.append(image);
+        if (src === 'caring-construction-trimmed.webp') {
+          item.classList.add('campaign-logo-caring');
+          image.alt = '';
+          const label = document.createElement('span');
+          label.className = 'caring-logo-label';
+          label.innerHTML = '<span class="caring-logo-status">RECOGNISED</span><strong lang="zh-Hant">建造業關愛機構</strong><span>Caring Organisation in Construction</span>';
+          item.append(label);
+        }
         grid.append(item);
       });
       section.append(heading, grid);
@@ -112,6 +120,12 @@
       link.title = `Crown Sky Engineering Limited on ${name}`;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
+    });
+    const email = document.querySelector('#footer-connect a[href^="mailto:"]');
+    if (email) email.href = 'mailto:info@crownsky.hk';
+    // Language and legal destinations are not published on this site.
+    document.querySelectorAll('#header a[href="#"], footer a[href="#"]').forEach(link => {
+      link.removeAttribute('href');
     });
   });
 })();

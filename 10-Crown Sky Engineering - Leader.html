@@ -8,8 +8,8 @@
       </script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
   <meta charset="UTF-8">
-  <link rel="stylesheet" href="site-content.css?v=20261120-4">
-  <script src="site-content.js?v=20261120-4"></script>
+  <link rel="stylesheet" href="site-content.css?v=20261204-2">
+  <script src="site-content.js?v=20261204-2"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Leadership</title>
   <script src="https://cdn.tailwindcss.com"></script>
@@ -269,10 +269,11 @@
           <h2 class="text-5xl md:text-6xl text-brand leading-[1.05]">Keith Chow</h2>
           <div class="flex flex-wrap gap-2 mt-6">
             <span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">RSO</span>
+            <span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">RSA</span>
             <span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">Environmental Officer</span>
             <span class="px-3 py-1.5 bg-brand-light text-brand text-xs font-bold rounded-sm">BEAM Pro</span>
           </div>
-          <p class="text-ink/70 text-lg leading-relaxed mt-8">Mr. Keith Chow is a registered safety practitioner (RSO) with expertise in engineering safety and management. He is well versed in health, safety and environmental legislation and regulations, with competencies in underground utilities detection, metal scaffold supervision, confined space operations, environmental management, rehabilitation management and fire safety. He is also a qualified Environmental Officer and BEAM Professional (BEAM Pro) for new buildings, existing buildings and data centres.</p>
+          <p class="text-ink/70 text-lg leading-relaxed mt-8">Mr. Keith Chow is a registered safety practitioner (RSO, RSA) with expertise in engineering safety and management. He is well versed in health, safety and environmental legislation and regulations, with competencies in underground utilities detection, metal scaffold supervision, confined space operations, environmental management, rehabilitation management and fire safety. He is also a qualified Environmental Officer and BEAM Professional (BEAM Pro) for new buildings, existing buildings and data centres.</p>
           <div class="mt-10 pt-8 border-t border-brand/10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
             <div class="flex gap-3">
               <a href="https://hk.linkedin.com/company/crown-sky-engineering-limited" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-sm border border-brand/20 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition-colors" aria-label="Crown Sky on LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
@@ -299,7 +300,7 @@
           <p class="text-ink/65 text-lg leading-relaxed">Our core team brings together experienced professionals in building services engineering, quantity surveying, site coordination and safety.</p>
         </div>
         <div class="lg:col-span-2 flex items-center lg:justify-end gap-6">
-          <span class="text-sm font-bold text-brand tabular-nums"><span id="team-current" class="text-accent">01</span> / 05</span>
+          <span class="text-sm font-bold text-brand tabular-nums"><span id="team-current" class="text-accent">01</span> / <span id="team-total">04</span></span>
           <div class="flex gap-3">
             <button id="team-prev" class="w-12 h-12 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors" aria-label="Previous"><i class="fa-solid fa-arrow-left"></i></button>
             <button id="team-next" class="w-12 h-12 rounded-full bg-brand text-white flex items-center justify-center hover:bg-accent transition-colors" aria-label="Next"><i class="fa-solid fa-arrow-right"></i></button>
@@ -365,24 +366,10 @@
           <p class="text-sm font-bold text-brand mt-3">8+ Years of experience</p>
         </div>
       </article>
-      <article class="team-card snap-start shrink-0 w-[80%] sm:w-[46%] lg:w-[31%] group">
-        <div class="relative overflow-hidden rounded-sm aspect-[4/5] bg-white">
-          <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2F799aec1a-25ea-49db-838e-a456edd72f26.png" alt="Keith Chow" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
-          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-helmet-safety text-accent"></i>Safety</span>
-        </div>
-        <div class="pt-6 pb-6 border-b border-brand/15">
-          <div class="flex items-start justify-between gap-4">
-            <div><h3 class="text-2xl text-brand">Keith Chow</h3><p class="text-accent font-bold text-[11px] uppercase tracking-[0.2em] mt-1">Registered Safety Officer</p></div>
-            <span class="text-brand/30 font-bold text-sm">05</span>
-          </div>
-          <p class="text-ink/60 mt-4 leading-relaxed">Defining and enforcing our Zero-Accident protocols across all active sites.</p>
-          <p class="text-sm font-bold text-brand mt-3">Years of experience in engineering safety</p>
-        </div>
-      </article>
       <div class="shrink-0 w-2 md:w-8"></div>
     </div>
     <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 mt-12">
-      <div class="w-full sm:max-w-md h-[2px] bg-brand/10"><div id="team-progress" class="h-full bg-accent w-1/5 transition-all duration-500"></div></div>
+      <div class="w-full sm:max-w-md h-[2px] bg-brand/10"><div id="team-progress" class="h-full bg-accent w-1/4 transition-all duration-500"></div></div>
     </div>
   </section>
 
@@ -581,6 +568,7 @@
     // Team slider
     const sc = document.getElementById('team-scroller');
     const cards = sc.querySelectorAll('.team-card');
+    document.getElementById('team-total').textContent = String(cards.length).padStart(2, '0');
     const step = () => cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(sc).columnGap || 24);
     document.getElementById('team-next').addEventListener('click', () => sc.scrollBy({ left: step(), behavior: 'smooth' }));
     document.getElementById('team-prev').addEventListener('click', () => sc.scrollBy({ left: -step(), behavior: 'smooth' }));
