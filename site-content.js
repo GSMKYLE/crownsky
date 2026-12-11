@@ -95,7 +95,7 @@
           image.alt = '';
           const label = document.createElement('span');
           label.className = 'caring-logo-label';
-          label.innerHTML = '<span class="caring-logo-status">RECOGNISED</span><strong lang="zh-Hant">建造業關愛機構</strong><span>Caring Organisation in Construction</span>';
+          label.innerHTML = '<span class="caring-logo-status">RECOGNISED</span><strong lang="zh-Hant">建造業關愛機構</strong><span class="caring-logo-en"><span class="caring-logo-phrase">Caring Organisation</span> <span class="caring-logo-tail">in Construction</span></span>';
           item.append(label);
         }
         grid.append(item);
