@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="../images/favicon-crown.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../site-content.css?v=20261215-1">
+  <script src="../site-content.js?v=20261215-1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>加入我們 - 冠天</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&family=Maven+Pro:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { 'brand': '#0f3557', 'brand-dark': '#0a2740', 'brand-light': '#f4f6f8', 'accent': '#c9973f', 'ink': '#0f3557' } } }
+    };
+  </script>
+  <style>
+    :root {
+      --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      --font-hero: 'Maven Pro', var(--font-brand);
+    }
+    html, body { font-family: var(--font-brand); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    h1, h2, h3, h4, #hero, .font-hero { font-family: var(--font-hero); }
+    h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
+    h3, h4 { font-weight: 600; }
+    #hero h1 { font-weight: 500; letter-spacing: -0.025em; line-height: 1.04; }
+    #hero p { font-weight: 400; }
+
+    #header { transition: background-color .4s ease, box-shadow .4s ease, padding .4s ease; }
+    #header .hdr-text { color: #fff; transition: color .3s ease; }
+    #header .hdr-logo { filter: brightness(0) invert(1); height: 3rem; width: auto; transition: filter .3s ease, height .35s ease; }
+    @media (min-width: 1280px) { #header .hdr-logo { height: 4rem; } }
+    #header .hdr-tag { margin-top: 0.35rem; white-space: nowrap; }
+    #header .hdr-line { background: rgba(255,255,255,.25); }
+    #header.scrolled { background: #fff; box-shadow: 0 10px 30px -18px rgba(15,53,87,.35); }
+    #header.scrolled .hdr-text { color: #0f3557; }
+    #header.scrolled .hdr-logo { filter: none; height: 2.75rem; }
+    #header.scrolled .hdr-line { background: rgba(15,53,87,.15); }
+    .nav-link { position: relative; white-space: nowrap; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px; background: #c9973f; transition: width .3s ease; }
+    .nav-link:hover::after, .nav-link.is-current::after { width: 100%; }
+
+    .hero-img { animation: kenburns 12s ease-out forwards; }
+    @keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
+    .rise { opacity: 0; transform: translateY(30px); animation: rise 1.1s cubic-bezier(.22,1,.36,1) forwards; }
+    .rise-2 { animation-delay: .15s; } .rise-3 { animation-delay: .3s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    .arrow-link .arrow-line { width: 2.5rem; transition: width .35s ease; }
+    .arrow-link:hover .arrow-line { width: 4rem; }
+
+    .chip { color: #0f3557; border-color: rgba(15,53,87,.15); }
+    .chip:hover { border-color: #c9973f; }
+    .chip[aria-pressed="true"] { background: #0f3557; color: #fff; border-color: #0f3557; }
+
+    .job.is-hidden { display: none; }
+    .job-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s ease; }
+    .job-panel > div { overflow: hidden; }
+    .job.open .job-panel { grid-template-rows: 1fr; }
+    .job.open { background: #f4f6f8; }
+    .job.open .job-toggle { background: #c9973f; border-color: #c9973f; color: #fff; transform: rotate(45deg); }
+    .job-toggle { transition: all .3s ease; }
+    .job:hover .job-title { color: #c9973f; }
+
+    .fld { width: 100%; background: #fff; border: 1px solid rgba(15,53,87,.18); border-radius: 2px; padding: .9rem 1rem; font-size: .95rem; color: #0f3557; transition: border-color .2s, box-shadow .2s; }
+    .fld::placeholder { color: rgba(15,53,87,.38); }
+    .fld:focus { outline: none; border-color: #c9973f; box-shadow: 0 0 0 3px rgba(201,151,63,.18); }
+    select.fld { appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%230f3557' d='M6 8 0 0h12z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; }
+    .field .err { display: none; color: #dc2626; font-size: .78rem; margin-top: .35rem; }
+    .field.invalid .err { display: block; }
+    .field.invalid .fld, .field.invalid .drop { border-color: #dc2626; }
+    .drop:hover { border-color: #c9973f; background: #f4f6f8; }
+    .drop.has-file { border-style: solid; border-color: #c9973f; }
+  </style>
+</head>
+
+<body class="bg-white text-ink overflow-x-hidden selection:bg-accent selection:text-white">
+
+  <!-- Header -->
+  <header id="header" class="fixed top-0 inset-x-0 z-50 py-2.5">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 flex items-center justify-between">
+      <a href="11-Crown%20Sky%20Engineering%20-%20Home%20E.html" class="hdr-brand flex flex-col items-center shrink-0">
+        <img src="../images/crown-sky-logo.png" alt="冠天" class="hdr-logo">
+        <span class="hdr-tag text-[10px] xl:text-[11px] font-bold tracking-[0.18em] uppercase text-accent">冠天工程有限公司</span>
+      </a>
+      <nav class="hidden xl:flex items-center gap-3 2xl:gap-5">
+        <div class="relative group">
+        <a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 py-2">關於冠天 <i class="fa-solid fa-chevron-down text-[9px] opacity-70 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"></i></a>
+        <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-200 z-[70]">
+          <div class="bg-white rounded-sm shadow-xl border border-brand/10 py-2">
+            <a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">公司簡介</a>
+            <a href="1-Crown%20Sky%20Engineering%20-%20About.html#values" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">核心價值</a>
+            <a href="1-Crown%20Sky%20Engineering%20-%20About.html#leadership" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">管理層致辭</a>
+            <a href="10-Crown%20Sky%20Engineering%20-%20Leader.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">領導團隊</a>
+            <a href="2-Crown%20Sky%20Engineering%20-%20Awards.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">獎項與認可</a>
+            <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html#partners" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">策略夥伴</a>
+            <a href="3-Crown%20Sky%20Engineering%20-%20Compan.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">公司里程碑</a>
+          </div>
+        </div>
+      </div>
+        <a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">專業服務</a>
+        <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">工程項目</a>
+        <a href="12-Crown%20Sky%20Engineering%20-%20News%20a.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">最新動態</a>
+        <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">可持續發展</a>
+        <a href="8-Crown%20Sky%20Engineering%20-%20Career.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap is-current">加入我們</a>
+        <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">聯絡我們</a>
+        <span class="hdr-line w-px h-5 shrink-0"></span>
+        <div class="hdr-text text-[12px] font-bold tracking-widest flex items-center gap-2 shrink-0"><a href="../8-Crown%20Sky%20Engineering%20-%20Career.html" lang="en" class="opacity-70 hover:opacity-100">EN</a><span class="opacity-40">/</span><a href="#" class="text-accent" aria-current="page">繁</a></div>
+        <a href="#apply" class="bg-accent text-white px-4 2xl:px-5 py-2.5 rounded-sm text-[12px] 2xl:text-[13px] font-bold hover:bg-brand transition-colors whitespace-nowrap shrink-0">立即申請</a>
+      </nav>
+      <button id="menu-btn" class="xl:hidden hdr-text w-11 h-11 inline-flex items-center justify-center text-xl shrink-0" aria-label="開啟選單"><i class="fa-solid fa-bars-staggered"></i></button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-[60] bg-brand-dark text-white px-6 py-6 hidden flex-col">
+    <div class="flex items-center justify-between">
+      <span class="text-xl font-extrabold tracking-tighter">冠天</span>
+      <button id="menu-close" class="text-2xl" aria-label="關閉選單"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="mt-6 flex-1 overflow-y-auto flex flex-col font-hero pb-8">
+      <div class="border-b border-white/10 pb-3 mb-2">
+        <p class="pt-1 text-[11px] font-bold uppercase tracking-[0.22em] text-accent">本頁內容</p>
+        <ul class="mt-1">
+          <li><a href="#why" class="mobile-link block py-2 text-[15px] text-white/80">為何選擇冠天</a></li>
+          <li><a href="#roles" class="mobile-link block py-2 text-[15px] text-white/80">現正招聘職位</a></li>
+          <li><a href="#process" class="mobile-link block py-2 text-[15px] text-white/80">招聘流程</a></li>
+          <li><a href="#apply" class="mobile-link block py-2 text-[15px] text-white/80">職位申請</a></li>
+        </ul>
+      </div>
+      <div class="border-b border-white/10">
+        <button type="button" class="nav-acc w-full flex items-center justify-between py-3.5 text-left text-lg font-semibold text-white" aria-expanded="false">
+          <span>關於冠天</span>
+          <i class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+        </button>
+        <div class="nav-acc-panel hidden flex-col pb-3 pl-4 ml-1 border-l border-accent/40">
+          <a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="mobile-link block py-2 text-[15px] text-white/75">公司簡介</a>
+          <a href="1-Crown%20Sky%20Engineering%20-%20About.html#values" class="mobile-link block py-2 text-[15px] text-white/75">核心價值</a>
+          <a href="1-Crown%20Sky%20Engineering%20-%20About.html#leadership" class="mobile-link block py-2 text-[15px] text-white/75">管理層致辭</a>
+          <a href="10-Crown%20Sky%20Engineering%20-%20Leader.html" class="mobile-link block py-2 text-[15px] text-white/75">領導團隊</a>
+          <a href="2-Crown%20Sky%20Engineering%20-%20Awards.html" class="mobile-link block py-2 text-[15px] text-white/75">獎項與認可</a>
+          <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html#partners" class="mobile-link block py-2 text-[15px] text-white/75">策略夥伴</a>
+          <a href="3-Crown%20Sky%20Engineering%20-%20Compan.html" class="mobile-link block py-2 text-[15px] text-white/75">公司里程碑</a>
+        </div>
+      </div>
+      <a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">專業服務</a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">工程項目</a>
+      <a href="12-Crown%20Sky%20Engineering%20-%20News%20a.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">最新動態</a>
+      <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">可持續發展</a>
+      <a href="8-Crown%20Sky%20Engineering%20-%20Career.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-accent">加入我們</a>
+      <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-accent">聯絡我們</a>
+    </nav>
+  </div>
+
+  <!-- Hero -->
+  <section id="hero" class="relative h-[660px] md:h-[780px] overflow-hidden bg-brand-dark">
+    <img src="../images/people/career.png?v=3" alt="佩戴安全帽的冠天地盤工程團隊" class="hero-img absolute inset-0 w-full h-full object-cover opacity-70">
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/50 to-brand-dark/35"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/40 to-transparent"></div>
+
+    <div class="relative z-10 h-full w-full max-w-[1440px] mx-auto px-6 lg:px-14 flex flex-col justify-end pb-14 md:pb-20">
+      <nav class="rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="麵包屑導覽">
+        <a href="11-Crown%20Sky%20Engineering%20-%20Home%20E.html" class="hover:text-white">主頁</a><i class="fa-solid fa-chevron-right text-[9px]"></i><span class="text-accent">加入我們</span>
+      </nav>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-7">
+          <span class="rise inline-flex items-center gap-4 text-accent font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-7"><span class="w-10 h-px bg-accent"></span>人才招募</span>
+          <h1 class="rise rise-2 text-6xl md:text-8xl xl:text-[6.5rem] text-white">建設城市，<br><span class="text-accent">成就</span>你的事業。</h1>
+        </div>
+        <div class="lg:col-span-5 rise rise-3">
+          <p class="text-white/75 text-base md:text-lg leading-relaxed max-w-md lg:ml-auto">加入我們超過 100 人的專業工程團隊，為香港機場、港鐵（MTR）、地標商廈及大灣區各項大型項目提供暖通空調（HVAC）、改建及加建（A&amp;A）及屋宇設備工程服務。</p>
+          <div class="flex flex-wrap gap-3 mt-7 lg:justify-end">
+      <a href="#roles" class="inline-flex items-center gap-3 bg-white text-brand px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-accent hover:text-white transition-colors">瀏覽空缺職位 <span class="bg-accent text-white text-xs font-bold px-2 py-0.5 rounded-sm">7</span></a>
+      <a href="#apply" class="inline-flex items-center gap-3 border border-white/30 text-white px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-white/10 transition-colors">遞交履歷</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="hiring-bar" class="mt-12 md:mt-16 pt-6 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
+        <div><div class="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.25em] text-accent"><span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>熱烈招聘中</div><div class="text-white text-lg font-hero mt-2" style="font-weight: 600;">7 個空缺職位</div></div>
+        <div><div class="text-3xl md:text-4xl text-white font-hero" style="font-weight: 600;">5</div><div class="text-[11px] font-bold uppercase tracking-[0.25em] text-white/50 mt-1">香港職位</div></div>
+        <div><div class="text-3xl md:text-4xl text-white font-hero" style="font-weight: 600;">2</div><div class="text-[11px] font-bold uppercase tracking-[0.25em] text-white/50 mt-1">珠海職位</div></div>
+        <div><div class="text-3xl md:text-4xl text-accent font-hero" style="font-weight: 600;"><i class="fa-solid fa-helmet-safety text-2xl"></i></div><div class="text-[11px] font-bold uppercase tracking-[0.25em] text-white/50 mt-1">零意外安全文化</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why join -->
+  <section id="why" class="py-24 md:py-36 bg-white scroll-mt-20">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>為何選擇冠天</span>
+          <h2 class="text-4xl md:text-6xl text-brand leading-[1.05]">在真實地標工程中歷練成長。</h2>
+        </div>
+        <div class="lg:col-span-5 lg:text-right"><span class="text-7xl text-brand/10 font-hero leading-none" style="font-weight: 600;">大灣區</span></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+        <article id="why-projects" class="lg:col-span-7 relative">
+          <div class="overflow-hidden rounded-sm">
+            <img src="../Projects/OG-TopBanks_1200x627%20jpg.jpg" alt="商業辦公大樓" class="w-full aspect-[16/11] object-cover hover:scale-105 transition-transform duration-1000">
+          </div>
+          <div class="absolute -bottom-8 right-6 md:right-10 bg-brand text-white px-8 py-6 rounded-sm shadow-2xl max-w-sm">
+            <div class="text-sm font-bold text-accent">01</div>
+            <div class="text-2xl mt-2 font-hero" style="font-weight: 600;">入職即參與核心地標項目</div>
+            <p class="text-white/65 text-sm mt-2 leading-relaxed">親身參與香港國際機場（HKIA）、港鐵（MTR）、昂坪 360 及甲級商廈工程——絕不止於文書工作。</p>
+          </div>
+        </article>
+
+        <div class="lg:col-span-5 pt-10 lg:pt-0">
+          <ul class="border-t border-brand/10">
+            <li id="why-safety" class="group flex items-start gap-5 py-7 border-b border-brand/10">
+              <span class="w-12 h-12 shrink-0 rounded-sm bg-brand text-accent flex items-center justify-center text-lg"><i class="fa-solid fa-shield-halved"></i></span>
+              <div class="flex-1"><h3 class="text-xl text-brand">在地盤切實感受到的安全保障</h3><p class="text-ink/60 mt-1 leading-relaxed">通過 ISO 45001 認證的管理體系、智慧安全科技，以及貫徹前線的零意外文化。</p></div>
+              <span class="text-accent text-sm font-bold">02</span>
+            </li>
+            <li id="why-growth" class="group flex items-start gap-5 py-7 border-b border-brand/10">
+              <span class="w-12 h-12 shrink-0 rounded-sm bg-brand-light text-accent flex items-center justify-center text-lg"><i class="fa-solid fa-stairs"></i></span>
+              <div class="flex-1"><h3 class="text-xl text-brand">清晰的專業晉升階梯</h3><p class="text-ink/60 mt-1 leading-relaxed">由駐地盤工程師到項目經理，全程提供資深團隊指導與培訓。</p></div>
+              <span class="text-accent text-sm font-bold">03</span>
+            </li>
+          </ul>
+          <div id="why-stat" class="mt-8 bg-accent text-white rounded-sm p-7 flex items-center gap-6">
+            <p class="text-6xl leading-none font-hero" style="font-weight: 600;">200<span class="text-3xl">+</span></p>
+            <p class="font-bold leading-snug">遍佈香港及大灣區的團隊成員</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-20 pt-8 border-t border-brand/10 flex flex-col md:flex-row md:items-center gap-6">
+        <span class="text-[11px] font-bold uppercase tracking-[0.3em] text-ink/45 shrink-0">員工福利</span>
+        <ul class="flex flex-wrap gap-3" aria-label="員工福利">
+          <li class="inline-flex items-center gap-2 bg-brand-light px-4 py-2.5 rounded-sm text-sm font-bold text-brand"><i class="fa-solid fa-graduation-cap text-accent"></i>進修及培訓資助</li>
+          <li class="inline-flex items-center gap-2 bg-brand-light px-4 py-2.5 rounded-sm text-sm font-bold text-brand"><i class="fa-solid fa-brain text-accent"></i>精神健康友善工作間</li>
+          <li class="inline-flex items-center gap-2 bg-brand-light px-4 py-2.5 rounded-sm text-sm font-bold text-brand"><i class="fa-solid fa-umbrella-beach text-accent"></i>有薪年假及節慶活動</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Open roles -->
+  <section id="roles" class="py-24 md:py-32 bg-brand-light scroll-mt-20">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-28">
+        <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>現正招聘職位</span>
+        <h2 class="text-4xl md:text-5xl text-brand leading-[1.1]">2026 年度空缺。</h2>
+        <p class="text-ink/65 text-lg leading-relaxed mt-6">我們亦長期歡迎項目管理、採購、機電協調、會計、行政、市場推廣及業務拓展人才遞交申請。</p>
+        <div class="mt-10 pt-8 border-t border-brand/15" role="group" aria-label="按地點篩選">
+          <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-ink/50 mb-4"><i class="fa-solid fa-location-dot text-accent mr-2"></i>工作地點</p>
+          <div class="flex flex-wrap gap-2">
+            <button class="chip px-4 py-2.5 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="true" data-loc="all">全部 <span class="opacity-60 ml-1">7</span></button>
+            <button class="chip px-4 py-2.5 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="false" data-loc="hk">香港 <span class="opacity-60 ml-1">5</span></button>
+            <button class="chip px-4 py-2.5 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="false" data-loc="gba">珠海 <span class="opacity-60 ml-1">2</span></button>
+          </div>
+          <p id="role-count" class="text-xs font-bold uppercase tracking-widest text-ink/50 mt-6" aria-live="polite">顯示 6 個職位</p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 border-t-2 border-brand bg-white" id="job-list">
+        <div class="job open border-b border-brand/10 transition-colors" data-loc="hk">
+          <div class="job-head flex items-center gap-4 md:gap-6 px-5 md:px-7 py-6 cursor-pointer">
+            <span class="hidden sm:block text-xs font-bold text-accent w-16 shrink-0">HK-001</span>
+            <div class="flex-1 min-w-0">
+              <h3 class="job-title text-xl md:text-2xl text-brand transition-colors">項目協調員</h3>
+              <p class="text-xs text-ink/60 mt-1.5 flex flex-wrap gap-x-4 gap-y-1 font-semibold"><span><i class="fa-solid fa-location-dot text-accent mr-1.5"></i>香港</span><span><i class="fa-solid fa-briefcase text-accent mr-1.5"></i>全職</span><span><i class="fa-solid fa-layer-group text-accent mr-1.5"></i>6–8 年經驗</span></p>
+            </div>
+            <button class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center" aria-expanded="true" aria-label="顯示項目協調員職位詳情"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <div class="job-panel"><div><div class="px-5 md:px-7 pb-7 sm:pl-[7.25rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
+            <p class="text-ink/70 leading-relaxed max-w-lg">具備至少 6–8 年機電或室內裝修工程協調經驗，熟悉改建及加建（A&amp;A）工程流程，並具備良好溝通及文件管理能力。</p>
+            <button class="apply-btn shrink-0 bg-brand text-white px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-accent transition-colors inline-flex items-center gap-2" data-code="HK-001" data-title="項目協調員">申請此職位 <i class="fa-solid fa-arrow-right text-xs"></i></button>
+          </div></div></div>
+        </div>
+
+        <div class="job border-b border-brand/10 transition-colors" data-loc="hk">
+          <div class="job-head flex items-center gap-4 md:gap-6 px-5 md:px-7 py-6 cursor-pointer">
+            <span class="hidden sm:block text-xs font-bold text-accent w-16 shrink-0">HK-002</span>
+            <div class="flex-1 min-w-0">
+              <h3 class="job-title text-xl md:text-2xl text-brand transition-colors">暖通空調（HVAC）工程師</h3>
+              <p class="text-xs text-ink/60 mt-1.5 flex flex-wrap gap-x-4 gap-y-1 font-semibold"><span><i class="fa-solid fa-location-dot text-accent mr-1.5"></i>香港</span><span><i class="fa-solid fa-briefcase text-accent mr-1.5"></i>全職</span><span><i class="fa-solid fa-layer-group text-accent mr-1.5"></i>3 年或以上經驗</span></p>
+            </div>
+            <button class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center" aria-expanded="false" aria-label="顯示暖通空調工程師職位詳情"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <div class="job-panel"><div><div class="px-5 md:px-7 pb-7 sm:pl-[7.25rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
+            <p class="text-ink/70 leading-relaxed max-w-lg">負責暖通空調（HVAC）設計協調、地盤監督及品質控制。持有工程學位及 3 年以上經驗；熟悉冷氣、喉管及電力裝置者優先。</p>
+            <button class="apply-btn shrink-0 bg-brand text-white px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-accent transition-colors inline-flex items-center gap-2" data-code="HK-002" data-title="暖通空調（HVAC）工程師">申請此職位 <i class="fa-solid fa-arrow-right text-xs"></i></button>
+          </div></div></div>
+        </div>
+
+        <div class="job border-b border-brand/10 transition-colors" data-loc="hk">
+          <div class="job-head flex items-center gap-4 md:gap-6 px-5 md:px-7 py-6 cursor-pointer">
+            <span class="hidden sm:block text-xs font-bold text-accent w-16 shrink-0">HK-003</span>
+            <div class="flex-1 min-w-0">
+              <h3 class="job-title text-xl md:text-2xl text-brand transition-colors">建築工程督導員</h3>
+              <p class="text-xs text-ink/60 mt-1.5 flex flex-wrap gap-x-4 gap-y-1 font-semibold"><span><i class="fa-solid fa-location-dot text-accent mr-1.5"></i>香港</span><span><i class="fa-solid fa-briefcase text-accent mr-1.5"></i>全職</span><span><i class="fa-solid fa-helmet-safety text-accent mr-1.5"></i>駐地盤工作</span></p>
+            </div>
+            <button class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center" aria-expanded="false" aria-label="顯示建築工程督導員職位詳情"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <div class="job-panel"><div><div class="px-5 md:px-7 pb-7 sm:pl-[7.25rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
+            <p class="text-ink/70 leading-relaxed max-w-lg">監督及協調地盤日常建築工程，確保工程進度與施工品質達標。具備地盤管理經驗者優先考慮。</p>
+            <button class="apply-btn shrink-0 bg-brand text-white px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-accent transition-colors inline-flex items-center gap-2" data-code="HK-003" data-title="建築工程督導員">申請此職位 <i class="fa-solid fa-arrow-right text-xs"></i></button>
+          </div></div></div>
+        </div>
+
+        <div class="job border-b border-brand/10 transition-colors" data-loc="hk">
+          <div class="job-head flex items-center gap-4 md:gap-6 px-5 md:px-7 py-6 cursor-pointer">
+            <span class="hidden sm:block text-xs font-bold text-accent w-16 shrink-0">HK-004</span>
+            <div class="flex-1 min-w-0">
+              <h3 class="job-title text-xl md:text-2xl text-brand transition-colors">安全督導員</h3>
+              <p class="text-xs text-ink/60 mt-1.5 flex flex-wrap gap-x-4 gap-y-1 font-semibold"><span><i class="fa-solid fa-location-dot text-accent mr-1.5"></i>香港</span><span><i class="fa-solid fa-briefcase text-accent mr-1.5"></i>全職</span><span><i class="fa-solid fa-id-card text-accent mr-1.5"></i>持有認可證書</span></p>
+            </div>
+            <button class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center" aria-expanded="false" aria-label="顯示安全督導員職位詳情"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <div class="job-panel"><div><div class="px-5 md:px-7 pb-7 sm:pl-[7.25rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
+            <p class="text-ink/70 leading-relaxed max-w-lg">持有建造業安全督導員證書，協助進行地盤安全巡查及培訓，確保所有工程符合 ISO 45001 標準。</p>
+            <button class="apply-btn shrink-0 bg-brand text-white px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-accent transition-colors inline-flex items-center gap-2" data-code="HK-004" data-title="安全督導員">申請此職位 <i class="fa-solid fa-arrow-right text-xs"></i></button>
+          </div></div></div>
+        </div>
+
+        <div class="job border-b border-brand/10 transition-colors" data-loc="gba">
+          <div class="job-head flex items-center gap-4 md:gap-6 px-5 md:px-7 py-6 cursor-pointer">
+            <span class="hidden sm:block text-xs font-bold text-accent w-16 shrink-0">GBA-006</span>
+            <div class="flex-1 min-w-0">
+              <h3 class="job-title text-xl md:text-2xl text-brand transition-colors">工料測量師</h3>
+              <p class="text-xs text-ink/60 mt-1.5 flex flex-wrap gap-x-4 gap-y-1 font-semibold"><span><i class="fa-solid fa-location-dot text-accent mr-1.5"></i>大灣區・珠海</span><span><i class="fa-solid fa-briefcase text-accent mr-1.5"></i>全職</span><span><i class="fa-solid fa-calculator text-accent mr-1.5"></i>成本及標書</span></p>
+            </div>
+            <button class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center" aria-expanded="false" aria-label="顯示工料測量師職位詳情"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <div class="job-panel"><div><div class="px-5 md:px-7 pb-7 sm:pl-[7.25rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
+            <p class="text-ink/70 leading-relaxed max-w-lg">負責項目成本控制、編製標書文件及審核分判商報價。具機電或建築工料測量經驗，熟悉大灣區相關法規者優先。</p>
+            <button class="apply-btn shrink-0 bg-brand text-white px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-accent transition-colors inline-flex items-center gap-2" data-code="GBA-006" data-title="工料測量師">申請此職位 <i class="fa-solid fa-arrow-right text-xs"></i></button>
+          </div></div></div>
+        </div>
+
+        <div class="job border-b border-brand/10 transition-colors" data-loc="gba">
+          <div class="job-head flex items-center gap-4 md:gap-6 px-5 md:px-7 py-6 cursor-pointer">
+            <span class="hidden sm:block text-xs font-bold text-accent w-16 shrink-0">GBA-007</span>
+            <div class="flex-1 min-w-0">
+              <h3 class="job-title text-xl md:text-2xl text-brand transition-colors">生產線技術員</h3>
+              <p class="text-xs text-ink/60 mt-1.5 flex flex-wrap gap-x-4 gap-y-1 font-semibold"><span><i class="fa-solid fa-location-dot text-accent mr-1.5"></i>大灣區・珠海</span><span><i class="fa-solid fa-briefcase text-accent mr-1.5"></i>輪班工作</span><span><i class="fa-solid fa-industry text-accent mr-1.5"></i>廠房運作</span></p>
+            </div>
+            <button class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center" aria-expanded="false" aria-label="顯示生產線技術員職位詳情"><i class="fa-solid fa-plus"></i></button>
+          </div>
+          <div class="job-panel"><div><div class="px-5 md:px-7 pb-7 sm:pl-[7.25rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
+            <p class="text-ink/70 leading-relaxed max-w-lg">操作風管及金屬配件生產線。具備廠房或製造業經驗，並能配合輪班制工作。</p>
+            <button class="apply-btn shrink-0 bg-brand text-white px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-accent transition-colors inline-flex items-center gap-2" data-code="GBA-007" data-title="生產線技術員">申請此職位 <i class="fa-solid fa-arrow-right text-xs"></i></button>
+          </div></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Disciplines -->
+  <section id="disciplines" class="relative overflow-hidden bg-brand-dark text-white">
+    <img src="../images/people/workshop.png?v=3" alt="" class="absolute inset-0 w-full h-full object-cover opacity-15">
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/90 to-brand-dark/70"></div>
+    <div class="relative w-full max-w-[1440px] mx-auto px-6 lg:px-14 py-24 md:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-4">
+        <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>未見合適職位？</span>
+        <h2 class="text-4xl md:text-5xl leading-[1.1]">我們廣納<span class="text-accent">各領域專才。</span></h2>
+        <a href="#apply" class="arrow-link inline-flex items-center gap-4 text-white font-bold mt-10">遞交自薦申請 <span class="arrow-line h-[2px] bg-accent"></span></a>
+      </div>
+      <ul class="lg:col-span-8 flex flex-wrap gap-3 items-center" aria-label="招聘專業範疇">
+        <li class="px-6 py-4 bg-white/10 rounded-sm text-2xl font-hero" style="font-weight: 600;">項目管理</li>
+        <li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">工料測量</li>
+        <li class="px-5 py-3 bg-accent rounded-sm text-lg font-hero" style="font-weight: 600;">機電工程</li>
+        <li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">工程採購</li>
+        <li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">地盤監督</li>
+        <li class="px-6 py-4 bg-white/10 rounded-sm text-xl font-hero" style="font-weight: 600;">職業安全與健康</li>
+        <li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">機電協調</li>
+        <li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">會計及行政</li>
+        <li class="px-5 py-3 bg-white text-brand rounded-sm text-lg font-hero" style="font-weight: 600;">業務拓展</li>
+        <li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">市場推廣</li>
+        <li class="px-4 py-2.5 border border-white/20 rounded-sm text-sm font-bold">工場製造</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process" class="bg-white border-b border-brand/10 scroll-mt-20">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 pt-24 md:pt-28">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>招聘流程</span>
+          <h2 class="text-4xl md:text-5xl text-brand leading-[1.1]">四個步驟，約三星期完成。</h2>
+        </div>
+      </div>
+    </div>
+    <ol class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-14">
+      <li class="group py-12 md:py-16 sm:pr-8 border-t border-brand/15 sm:border-r hover:border-t-accent transition-colors"><div class="text-6xl text-brand/15 group-hover:text-accent transition-colors font-hero leading-none" style="font-weight: 600;">01</div><h3 class="text-2xl text-brand mt-6">網上申請</h3><p class="text-ink/60 leading-relaxed mt-3">填妥表格並附上履歷及求職信，註明職位編號。</p></li>
+      <li class="group py-12 md:py-16 sm:px-8 border-t border-brand/15 lg:border-r hover:border-t-accent transition-colors"><div class="text-6xl text-brand/15 group-hover:text-accent transition-colors font-hero leading-none" style="font-weight: 600;">02</div><h3 class="text-2xl text-brand mt-6">初步電話甄選</h3><p class="text-ink/60 leading-relaxed mt-3">人力資源團隊將於 5 個工作天內與合適申請人進行簡短交流。</p></li>
+      <li class="group py-12 md:py-16 sm:pr-8 lg:px-8 border-t border-brand/15 sm:border-r hover:border-t-accent transition-colors"><div class="text-6xl text-brand/15 group-hover:text-accent transition-colors font-hero leading-none" style="font-weight: 600;">03</div><h3 class="text-2xl text-brand mt-6">專業面試</h3><p class="text-ink/60 leading-relaxed mt-3">與項目團隊會面交流——部分職位或安排於地盤進行。</p></li>
+      <li class="group py-12 md:py-16 sm:px-8 border-t border-brand/15 hover:border-t-accent transition-colors"><div class="text-6xl text-brand/15 group-hover:text-accent transition-colors font-hero leading-none" style="font-weight: 600;">04</div><h3 class="text-2xl text-brand mt-6">取錄及入職</h3><p class="text-ink/60 leading-relaxed mt-3">安排職安健入職簡介，並由資深同事於首月全程協助適應。</p></li>
+    </ol>
+  </section>
+
+  <!-- Apply -->
+  <section id="apply" class="py-24 md:py-32 bg-brand-light scroll-mt-20">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+      <aside class="lg:col-span-4 lg:sticky lg:top-28">
+        <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>職位申請</span>
+        <h2 class="text-4xl md:text-5xl text-brand leading-[1.1]">立即開始申請。</h2>
+        <div id="role-summary" class="mt-10 relative overflow-hidden bg-brand-dark text-white rounded-sm p-7">
+          <div class="absolute -right-10 -top-10 w-32 h-32 rounded-full bg-accent/15"></div>
+          <p class="relative text-[11px] font-bold uppercase tracking-[0.3em] text-white/50">申請職位</p>
+          <p id="sum-title" class="relative text-2xl mt-2 font-hero" style="font-weight: 600;">一般職位申請</p>
+          <p id="sum-code" class="relative text-sm text-accent font-bold mt-1">請選擇職位或留空由我們配對</p>
+        </div>
+        <ul class="mt-8 border-t border-brand/15 text-ink/70">
+          <li class="flex gap-3 py-4 border-b border-brand/15"><i class="fa-solid fa-circle-check text-accent mt-1"></i>支援 PDF 或 Word 格式，每個檔案上限 5 MB</li>
+          <li class="flex gap-3 py-4 border-b border-brand/15"><i class="fa-solid fa-circle-check text-accent mt-1"></i>我們會回覆每一份職位申請</li>
+          <li class="flex gap-3 py-4 border-b border-brand/15"><i class="fa-solid fa-lock text-accent mt-1"></i>所有個人資料僅作招聘用途</li>
+        </ul>
+      </aside>
+
+      <form id="app-form" class="lg:col-span-8 bg-white rounded-sm p-7 md:p-10 space-y-6" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="field"><label for="f-first" class="block text-sm font-bold text-brand mb-2">名字 <span class="text-accent">*</span></label><input id="f-first" class="fld" type="text" autocomplete="given-name" required placeholder="例如：家豪"><p class="err">請輸入您的名字。</p></div>
+          <div class="field"><label for="f-last" class="block text-sm font-bold text-brand mb-2">姓氏 <span class="text-accent">*</span></label><input id="f-last" class="fld" type="text" autocomplete="family-name" required placeholder="例如：陳"><p class="err">請輸入您的姓氏。</p></div>
+          <div class="field"><label for="f-email" class="block text-sm font-bold text-brand mb-2">電郵 <span class="text-accent">*</span></label><input id="f-email" class="fld" type="email" autocomplete="email" required placeholder="you@email.com"><p class="err">請輸入有效的電郵地址。</p></div>
+          <div class="field"><label for="f-phone" class="block text-sm font-bold text-brand mb-2">聯絡電話 <span class="text-accent">*</span></label><input id="f-phone" class="fld" type="tel" autocomplete="tel" required placeholder="+852 ____ ____"><p class="err">請輸入您的聯絡電話。</p></div>
+        </div>
+        <div class="field">
+          <label for="f-role" class="block text-sm font-bold text-brand mb-2">申請職位</label>
+          <select id="f-role" class="fld">
+            <option value="">一般職位申請</option>
+            <option value="HK-001">HK-001 · 項目協調員</option>
+            <option value="HK-002">HK-002 · 暖通空調（HVAC）工程師</option>
+            <option value="HK-003">HK-003 · 建築工程督導員</option>
+            <option value="HK-004">HK-004 · 安全督導員</option>
+            <option value="GBA-006">GBA-006 · 工料測量師</option>
+            <option value="GBA-007">GBA-007 · 生產線技術員</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="field" data-file-field="cv">
+            <span class="block text-sm font-bold text-brand mb-2">個人履歷（CV） <span class="text-accent">*</span></span>
+            <label class="drop flex items-center gap-4 border-2 border-dashed border-brand/20 rounded-sm px-5 py-5 cursor-pointer transition-colors">
+              <span class="w-11 h-11 rounded-sm bg-brand-light text-brand flex items-center justify-center shrink-0"><i class="fa-solid fa-file-arrow-up"></i></span>
+              <span class="min-w-0"><span class="drop-name block text-sm font-bold text-brand truncate">選擇檔案</span><span class="block text-xs text-ink/50">PDF、DOC · 上限 5 MB</span></span>
+              <input type="file" class="sr-only" accept=".pdf,.doc,.docx" required data-file>
+            </label>
+            <p class="err">請上載您的個人履歷。</p>
+          </div>
+          <div class="field">
+            <span class="block text-sm font-bold text-brand mb-2">求職信 <span class="text-ink/40 font-normal">（選填）</span></span>
+            <label class="drop flex items-center gap-4 border-2 border-dashed border-brand/20 rounded-sm px-5 py-5 cursor-pointer transition-colors">
+              <span class="w-11 h-11 rounded-sm bg-brand-light text-brand flex items-center justify-center shrink-0"><i class="fa-solid fa-file-lines"></i></span>
+              <span class="min-w-0"><span class="drop-name block text-sm font-bold text-brand truncate">選擇檔案</span><span class="block text-xs text-ink/50">PDF、DOC · 上限 5 MB</span></span>
+              <input type="file" class="sr-only" accept=".pdf,.doc,.docx" data-file>
+            </label>
+          </div>
+        </div>
+        <div class="field" data-consent>
+          <label class="flex items-start gap-3 text-sm text-ink/70 cursor-pointer"><input type="checkbox" id="f-consent" class="w-5 h-5 mt-0.5 accent-[#c9973f]">本人同意冠天保存本人所提供的資料作招聘用途。</label>
+          <p class="err">請剔選同意以繼續遞交申請。</p>
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-brand/10">
+          <p class="text-xs text-ink/50"><span class="text-accent">*</span> 為必填欄位</p>
+          <button type="submit" class="bg-brand text-white px-8 py-4 rounded-sm text-sm font-bold hover:bg-accent transition-colors inline-flex items-center justify-center gap-3">遞交申請 <i class="fa-solid fa-paper-plane text-xs"></i></button>
+        </div>
+        <div id="success" class="hidden bg-brand-dark text-white rounded-sm p-6 items-center gap-4" role="status">
+          <i class="fa-solid fa-circle-check text-accent text-2xl"></i>
+          <div><p class="font-bold font-hero text-lg">我們已收到您的申請——感謝您的投遞！</p><p class="text-sm text-white/60 mt-0.5">我們的人力資源團隊將於 5 個工作天內與您聯絡。</p></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Offices -->
+  <section id="offices" class="relative overflow-hidden bg-brand-dark text-white">
+    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_c545d13cac_5299a02c2cbcfad8.png" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20">
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/90 to-brand-dark/60"></div>
+    <div class="relative w-full max-w-[1440px] mx-auto px-6 lg:px-14 py-24 md:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="lg:col-span-5">
+        <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>工作地點</span>
+        <h2 class="text-4xl md:text-5xl leading-[1.1]">業務覆蓋<span class="text-accent">大灣區各據點。</span></h2>
+      </div>
+      <ul class="lg:col-span-6 lg:col-start-7 border-t border-white/15">
+        <li class="flex items-start gap-6 py-7 border-b border-white/15"><span class="text-sm font-bold text-accent pt-1">01</span><div class="flex-1"><p class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent">總辦事處</p><p class="text-2xl mt-1 font-hero" style="font-weight: 600;">香港</p><p class="text-white/65 mt-2 leading-relaxed">香港新界火炭坳背灣街 34–36 號威力工業中心 B 座 10 樓 15–16 室</p></div><i class="fa-solid fa-building text-white/30 text-xl mt-1"></i></li>
+        <li class="flex items-start gap-6 py-7 border-b border-white/15"><span class="text-sm font-bold text-accent pt-1">02</span><div class="flex-1"><p class="text-[11px] font-bold uppercase tracking-[0.3em] text-white/50">生產基地</p><p class="text-2xl mt-1 font-hero" style="font-weight: 600;">珠海</p></div><i class="fa-solid fa-industry text-white/30 text-xl mt-1"></i></li>
+        <li class="flex items-start gap-6 py-7 border-b border-white/15"><span class="text-sm font-bold text-accent pt-1">03</span><div class="flex-1"><p class="text-[11px] font-bold uppercase tracking-[0.3em] text-white/50">集團起源</p><p class="text-2xl mt-1 font-hero" style="font-weight: 600;">澳門</p></div><i class="fa-solid fa-landmark text-white/30 text-xl mt-1"></i></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CTA strip -->
+  <section id="contact-strip" class="bg-accent">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-white/75 mb-2">冠天 · 秉持「冠天標準」，呈獻卓越工程</p>
+        <h2 class="text-3xl md:text-4xl text-white leading-tight">建設城市，成就你的事業。</h2>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="#apply" class="inline-flex items-center gap-3 bg-white text-brand px-7 py-4 rounded-sm font-bold hover:bg-brand hover:text-white transition-colors">立即申請 <i class="fa-solid fa-arrow-right text-xs text-accent"></i></a>
+        <a href="mailto:info@crownsky.hk" class="inline-flex items-center gap-3 border-2 border-white text-white px-7 py-4 rounded-sm font-bold hover:bg-white hover:text-brand transition-colors"><i class="fa-solid fa-envelope"></i>info@crownsky.hk</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="bg-brand-dark text-white pt-20 pb-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+        <div id="footer-brand" class="lg:col-span-4">
+          <a href="11-Crown%20Sky%20Engineering%20-%20Home%20E.html" class="flex items-center gap-3 mb-6">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Ffb53067c-0efe-4a8d-87ac-62392bb36761.png" alt="冠天工程標誌" class="h-10 w-auto brightness-0 invert">
+            <span class="text-2xl font-black tracking-tighter">冠天工程</span>
+          </a>
+          <p class="text-accent text-sm font-bold tracking-wide mb-3" style="font-family: var(--font-hero);">秉持「冠天標準」，呈獻卓越工程</p>
+          <p class="text-white/50 text-sm max-w-sm leading-relaxed">專營機電（E&amp;M）、暖通空調（HVAC）、屋宇建造、改建及加建（A&amp;A）及室內裝修工程；香港機電工程署（EMSD）、建造業議會（CIC）及屋宇署（BD）註冊承建商。</p>
+          <div id="footer-caring-org" class="mt-8 inline-flex items-center justify-center gap-4 bg-white rounded-sm py-3 px-5">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Fe046e575-9fbe-4200-b64c-acad71927ebc.png" alt="建造業關愛機構標誌" class="h-16 w-auto">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-accent">認可機構</p>
+              <p class="text-sm font-bold text-brand leading-snug mt-0.5">建造業關愛機構</p>
+              <p class="text-[11px] font-semibold text-ink/60 leading-snug">Caring Organisation in Construction</p>
+            </div>
+          </div>
+        </div>
+        <div id="footer-company" class="lg:col-span-2">
+          <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">認識冠天</h4>
+          <ul class="space-y-3 text-sm text-white/60">
+            <li><a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="hover:text-white transition-colors">公司簡介</a></li>
+            <li><a href="10-Crown%20Sky%20Engineering%20-%20Leader.html" class="hover:text-white transition-colors">領導團隊</a></li>
+            <li><a href="3-Crown%20Sky%20Engineering%20-%20Compan.html" class="hover:text-white transition-colors">發展里程碑</a></li>
+            <li><a href="2-Crown%20Sky%20Engineering%20-%20Awards.html" class="hover:text-white transition-colors">獎項與認可</a></li>
+            <li><a href="8-Crown%20Sky%20Engineering%20-%20Career.html" class="hover:text-white transition-colors">人才招募</a></li>
+          </ul>
+        </div>
+        <div id="footer-expertise" class="lg:col-span-2">
+          <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">業務範疇</h4>
+          <ul class="space-y-3 text-sm text-white/60">
+            <li><a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="hover:text-white transition-colors">專業服務</a></li>
+            <li><a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="hover:text-white transition-colors">工程項目</a></li>
+            <li><a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html" class="hover:text-white transition-colors">可持續發展</a></li>
+            <li><a href="12-Crown%20Sky%20Engineering%20-%20News%20a.html" class="hover:text-white transition-colors">最新動態</a></li>
+          </ul>
+        </div>
+        <div id="footer-connect" class="md:col-span-2 lg:col-span-4">
+          <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">聯絡我們</h4>
+          <div class="space-y-4 text-sm text-white/70">
+            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>香港新界火炭坳背灣街 34–36 號威力工業中心 B 座 10 樓 15–16 室</span></div>
+            <div class="flex items-center gap-4"><i class="fa-solid fa-phone text-accent w-4"></i><a href="tel:+85236190396" class="hover:text-white">+852 3619 0396</a></div>
+            <div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a href="mailto:info@crownsky.hk" class="hover:text-white">info@crownsky.hk</a></div>
+          </div>
+          <div class="flex gap-3 mt-6">
+      <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-accent transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-accent transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-accent transition-colors" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <div id="footer-iso" class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-accent shrink-0">ISO 認證</p>
+        <img src="../images/0727-Crown%20Sky%20ISO%20Logo.png" alt="ISO 9001:2015、ISO 14001:2015 及 ISO 45001:2018 認證標誌" class="h-28 sm:h-32 w-auto max-w-full rounded-sm border border-white/10 bg-white object-contain" loading="lazy">
+      </div>
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+        <span>© 2026 冠天工程有限公司。版權所有。
+          <a href="https://galastarmedia.com" class="table mx-auto md:mx-0 mt-2 text-white/70 underline underline-offset-2 hover:text-white transition-colors">網站由 Gala Star Media 提供技術支援</a>
+        </span>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition-colors">私隱政策</a>
+          <a href="#" class="hover:text-white transition-colors">使用條款</a>
+          <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="hover:text-white transition-colors">聯絡我們</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    const setHeader = () => {
+      if (window.scrollY > 60) { header.classList.add('scrolled'); header.classList.replace('py-2.5', 'py-2'); }
+      else { header.classList.remove('scrolled'); header.classList.replace('py-2', 'py-2.5'); }
+    };
+    window.addEventListener('scroll', setHeader); setHeader();
+
+    const menu = document.getElementById('mobile-menu');
+    document.getElementById('menu-btn').addEventListener('click', () => { menu.classList.remove('hidden'); menu.classList.add('flex'); });
+    const closeMenu = () => { menu.classList.add('hidden'); menu.classList.remove('flex'); };
+    document.getElementById('menu-close').addEventListener('click', closeMenu);
+    document.querySelectorAll('.nav-acc').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const willOpen = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !willOpen);
+        panel.classList.toggle('flex', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        const icon = btn.querySelector('i');
+        if (icon) icon.classList.toggle('rotate-180', willOpen);
+      });
+    });
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMenu));
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1 && document.querySelector(id)) { e.preventDefault(); document.querySelector(id).scrollIntoView({ behavior: 'smooth' }); }
+    }));
+
+    // Job accordion
+    const jobs = [...document.querySelectorAll('.job')];
+    jobs.forEach(j => j.querySelector('.job-head').addEventListener('click', (e) => {
+      if (e.target.closest('.apply-btn')) return;
+      const open = !j.classList.contains('open');
+      j.classList.toggle('open', open);
+      j.querySelector('.job-toggle').setAttribute('aria-expanded', open);
+    }));
+
+    // Location filter
+    const chips = document.querySelectorAll('.chip');
+    chips.forEach(c => c.addEventListener('click', () => {
+      chips.forEach(o => o.setAttribute('aria-pressed', o === c));
+      const loc = c.dataset.loc;
+      let n = 0;
+      jobs.forEach(j => { const show = loc === 'all' || j.dataset.loc === loc; j.classList.toggle('is-hidden', !show); if (show) n++; });
+      document.getElementById('role-count').textContent = '顯示 ' + n + ' 個職位';
+    }));
+
+    // Apply buttons + summary
+    const roleSel = document.getElementById('f-role');
+    const setSummary = () => {
+      const opt = roleSel.options[roleSel.selectedIndex];
+      if (roleSel.value) {
+        document.getElementById('sum-title').textContent = opt.text.split(' · ')[1];
+        document.getElementById('sum-code').textContent = '職位編號 ' + roleSel.value;
+      } else {
+        document.getElementById('sum-title').textContent = '一般職位申請';
+        document.getElementById('sum-code').textContent = '請選擇職位或留空由我們配對';
+      }
+    };
+    roleSel.addEventListener('change', setSummary);
+    document.querySelectorAll('.apply-btn').forEach(b => b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      roleSel.value = b.dataset.code; setSummary();
+      document.getElementById('apply').scrollIntoView({ behavior: 'smooth' });
+    }));
+
+    // File inputs
+    document.querySelectorAll('[data-file]').forEach(inp => inp.addEventListener('change', () => {
+      const label = inp.closest('.drop');
+      if (inp.files.length) { label.querySelector('.drop-name').textContent = inp.files[0].name; label.classList.add('has-file'); inp.closest('.field').classList.remove('invalid'); }
+    }));
+
+    // Validation
+    const form = document.getElementById('app-form');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let first = null;
+      form.querySelectorAll('.field').forEach(f => {
+        let ok = true;
+        const inp = f.querySelector('input[required]:not([type=file])');
+        if (inp) ok = inp.type === 'email' ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value.trim()) : inp.value.trim() !== '';
+        if (f.dataset.fileField) ok = f.querySelector('[data-file]').files.length > 0;
+        if (f.hasAttribute('data-consent')) ok = document.getElementById('f-consent').checked;
+        f.classList.toggle('invalid', !ok);
+        if (!ok && !first) first = f;
+      });
+      if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      const s = document.getElementById('success');
+      s.classList.remove('hidden'); s.classList.add('flex');
+    });
+    form.addEventListener('input', (e) => { const f = e.target.closest('.field'); if (f) f.classList.remove('invalid'); });
+  </script>
+
+
+</body>
+</html>

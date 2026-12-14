@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="../images/favicon-crown.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../site-content.css?v=20261215-1">
+  <script src="../site-content.js?v=20261215-1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>首頁 - 冠天工程有限公司</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&family=Maven+Pro:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand': '#0f3557',
+            'brand-dark': '#0a2740',
+            'brand-light': '#f4f6f8',
+            'accent': '#c9973f',
+            'ink': '#0f3557'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      --font-hero: 'Maven Pro', var(--font-brand);
+    }
+    html, body { font-family: var(--font-brand); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    h1, h2, h3, h4, #hero { font-family: var(--font-hero); }
+    h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
+    h3, h4 { font-weight: 600; }
+    #hero h1 { font-weight: 500; letter-spacing: -0.025em; line-height: 1.04; }
+    #hero p { font-weight: 400; }
+
+    /* Header states */
+    #header { transition: background-color .4s ease, box-shadow .4s ease, padding .4s ease; }
+    #header .hdr-text { color: #fff; transition: color .3s ease; }
+    #header .hdr-sub { color: #c9973f; }
+    #header .hdr-logo { filter: brightness(0) invert(1); height: 3rem; width: auto; transition: filter .3s ease, height .35s ease; }
+    @media (min-width: 1280px) { #header .hdr-logo { height: 4rem; } }
+    #header .hdr-tag { margin-top: 0.35rem; white-space: nowrap; }
+    #header .hdr-line { background: rgba(255,255,255,.25); }
+    #header.scrolled { background: #fff; box-shadow: 0 10px 30px -18px rgba(15,53,87,.35); }
+    #header.scrolled .hdr-text { color: #0f3557; }
+    #header.scrolled .hdr-logo { filter: none; height: 2.75rem; }
+    #header.scrolled .hdr-line { background: rgba(15,53,87,.15); }
+    .nav-link { position: relative; white-space: nowrap; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px; background: #c9973f; transition: width .3s ease; }
+    .nav-link:hover::after { width: 100%; }
+
+    /* Hero slideshow */
+    .hero-slide { opacity: 0; transition: opacity 1.4s ease; }
+    .hero-slide.active { opacity: 1; }
+    .hero-slide.active img { animation: kenburns 9s ease-out forwards; }
+    @keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1.0); } }
+    .hero-bar-fill { width: 0; }
+    .hero-bar.active .hero-bar-fill { animation: barfill 6s linear forwards; }
+    .hero-bar.done .hero-bar-fill { width: 100%; }
+    @keyframes barfill { from { width: 0; } to { width: 100%; } }
+    .rise { opacity: 0; transform: translateY(30px); animation: rise 1.1s cubic-bezier(.22,1,.36,1) forwards; }
+    .rise-2 { animation-delay: .15s; } .rise-3 { animation-delay: .3s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .scroll-dot { animation: scrolldot 2s ease-in-out infinite; }
+    @keyframes scrolldot { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(44px); opacity: 0; } 100% { opacity: 0; } }
+
+    /* Arrow link */
+    .arrow-link .arrow-line { width: 2.5rem; transition: width .35s ease; }
+    .arrow-link:hover .arrow-line { width: 4rem; }
+
+    /* Service panels */
+    @media (min-width: 1024px) {
+      #service-panels { grid-template-columns: 3.2fr 1fr 1fr 1fr; transition: grid-template-columns .8s cubic-bezier(.22,1,.36,1); }
+      #service-panels[data-active="1"] { grid-template-columns: 1fr 3.2fr 1fr 1fr; }
+      #service-panels[data-active="2"] { grid-template-columns: 1fr 1fr 3.2fr 1fr; }
+      #service-panels[data-active="3"] { grid-template-columns: 1fr 1fr 1fr 3.2fr; }
+      .svc-panel { min-width: 0; }
+      .svc-panel:not(.active) > .relative { padding: 1.75rem 1.5rem; }
+      .svc-panel:not(.active) h3 { font-size: 1.35rem; line-height: 1.2; }
+      .svc-panel .svc-body { opacity: 0; max-height: 0; transform: translateY(16px); transition: opacity .4s ease, transform .5s ease, max-height .5s ease; overflow: hidden; }
+      .svc-panel.active .svc-body { opacity: 1; max-height: 260px; transform: none; transition-delay: .25s; }
+      .svc-panel .svc-vertical { opacity: 1; transition: opacity .3s ease; }
+      .svc-panel.active .svc-vertical { opacity: 0; }
+      .svc-panel img { transition: transform 1.2s ease, opacity .6s ease; }
+      .svc-panel.active img { transform: scale(1.04); opacity: .6; }
+    }
+
+    /* Certification modal */
+    .cert-tab { color: rgba(255,255,255,.65); }
+    .cert-tab:hover { background: rgba(255,255,255,.06); color: #fff; }
+    .cert-tab.active { background: #fff; color: #0f3557; }
+    #cert-panel { animation: modalIn .45s cubic-bezier(.22,1,.36,1); }
+    @keyframes modalIn { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+
+    /* Project filter */
+    .proj-filter { color: #0f3557; border-color: rgba(15,53,87,.15); }
+    .proj-filter:hover { border-color: #c9973f; }
+    .proj-filter.active { background: #0f3557; color: #fff; border-color: #0f3557; }
+    .proj-filter.active .pf-count { background: #c9973f; color: #fff; }
+    .proj-card.is-hidden { display: none; }
+    .proj-card.is-in { animation: cardIn .6s cubic-bezier(.22,1,.36,1); }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+
+    /* Smart site */
+    .tech-grid { background-image: linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px); background-size: 48px 48px; }
+    .ss-tab { border-color: rgba(255,255,255,.12); }
+    .ss-tab .ss-desc { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .5s ease, opacity .4s ease; }
+    .ss-tab.active { border-color: #c9973f; background: rgba(201,151,63,.08); }
+    .ss-tab.active .ss-desc { max-height: 160px; opacity: 1; }
+    .ss-tab.active .ss-num { color: #c9973f; }
+    .ss-visual { opacity: 0; transition: opacity .8s ease; }
+    .ss-visual.active { opacity: 1; }
+    .scanline { animation: scan 3.2s linear infinite; }
+    @keyframes scan { from { top: 0%; } to { top: 100%; } }
+    .blink { animation: blink 1.4s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-white text-ink overflow-x-hidden selection:bg-accent selection:text-white">
+
+  <!-- Header -->
+  <header id="header" class="fixed top-0 inset-x-0 z-50 py-2.5">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 flex items-center justify-between">
+      <a href="11-Crown%20Sky%20Engineering%20-%20Home%20E.html" id="header-brand" class="hdr-brand flex flex-col items-center shrink-0">
+        <img src="../images/crown-sky-logo.png" alt="冠天" class="hdr-logo">
+        <span class="hdr-sub hdr-tag text-[10px] xl:text-[11px] font-bold tracking-[0.18em] uppercase">冠天工程有限公司</span>
+      </a>
+
+      <nav id="header-nav" class="hidden xl:flex items-center gap-3 2xl:gap-5">
+        <div class="relative group">
+        <a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 py-2">關於冠天 <i class="fa-solid fa-chevron-down text-[9px] opacity-70 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"></i></a>
+        <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-200 z-[70]">
+          <div class="bg-white rounded-sm shadow-xl border border-brand/10 py-2">
+            <a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">公司簡介</a>
+            <a href="1-Crown%20Sky%20Engineering%20-%20About.html#values" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">核心價值</a>
+            <a href="1-Crown%20Sky%20Engineering%20-%20About.html#leadership" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">管理層致辭</a>
+            <a href="10-Crown%20Sky%20Engineering%20-%20Leader.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">領導團隊</a>
+            <a href="2-Crown%20Sky%20Engineering%20-%20Awards.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">獎項與認可</a>
+            <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html#partners" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">策略夥伴</a>
+            <a href="3-Crown%20Sky%20Engineering%20-%20Compan.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">公司里程碑</a>
+          </div>
+        </div>
+      </div>
+        <a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">專業服務</a>
+        <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">工程項目</a>
+        <a href="12-Crown%20Sky%20Engineering%20-%20News%20a.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">最新動態</a>
+        <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">可持續發展</a>
+        <a href="8-Crown%20Sky%20Engineering%20-%20Career.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">加入我們</a>
+        <span class="hdr-line w-px h-5 shrink-0"></span>
+        <div class="hdr-text text-[12px] font-bold tracking-widest flex items-center gap-2 shrink-0"><a href="../index.html" lang="en" class="opacity-70 hover:opacity-100">EN</a><span class="opacity-40">/</span><a href="#" class="text-accent" aria-current="page">繁</a></div>
+        <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="bg-accent text-white px-4 2xl:px-5 py-2.5 rounded-sm text-[12px] 2xl:text-[13px] font-bold hover:bg-brand transition-colors whitespace-nowrap shrink-0">聯絡我們</a>
+      </nav>
+
+      <button id="menu-btn" class="xl:hidden hdr-text w-11 h-11 inline-flex items-center justify-center text-xl shrink-0" aria-label="開啟選單"><i class="fa-solid fa-bars-staggered"></i></button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-[60] bg-brand-dark text-white px-6 py-6 hidden flex-col">
+    <div class="flex items-center justify-between">
+      <span class="text-xl font-extrabold tracking-tighter">冠天</span>
+      <button id="menu-close" class="text-2xl" aria-label="關閉選單"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="mt-6 flex-1 overflow-y-auto flex flex-col font-hero pb-8">
+      <div class="border-b border-white/10">
+        <button type="button" class="nav-acc w-full flex items-center justify-between py-3.5 text-left text-lg font-semibold text-white" aria-expanded="false">
+          <span>關於冠天</span>
+          <i class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+        </button>
+        <div class="nav-acc-panel hidden flex-col pb-3 pl-4 ml-1 border-l border-accent/40">
+          <a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="mobile-link block py-2 text-[15px] text-white/75">公司簡介</a>
+          <a href="1-Crown%20Sky%20Engineering%20-%20About.html#values" class="mobile-link block py-2 text-[15px] text-white/75">核心價值</a>
+          <a href="1-Crown%20Sky%20Engineering%20-%20About.html#leadership" class="mobile-link block py-2 text-[15px] text-white/75">管理層致辭</a>
+          <a href="10-Crown%20Sky%20Engineering%20-%20Leader.html" class="mobile-link block py-2 text-[15px] text-white/75">領導團隊</a>
+          <a href="2-Crown%20Sky%20Engineering%20-%20Awards.html" class="mobile-link block py-2 text-[15px] text-white/75">獎項與認可</a>
+          <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html#partners" class="mobile-link block py-2 text-[15px] text-white/75">策略夥伴</a>
+          <a href="3-Crown%20Sky%20Engineering%20-%20Compan.html" class="mobile-link block py-2 text-[15px] text-white/75">公司里程碑</a>
+        </div>
+      </div>
+      <a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">專業服務</a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">工程項目</a>
+      <a href="12-Crown%20Sky%20Engineering%20-%20News%20a.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">最新動態</a>
+      <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">可持續發展</a>
+      <a href="8-Crown%20Sky%20Engineering%20-%20Career.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">加入我們</a>
+      <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-accent">聯絡我們</a>
+    </nav>
+  </div>
+
+  <!-- Hero -->
+  <section id="hero" class="relative h-[640px] md:h-[860px] overflow-hidden bg-brand-dark">
+    <div id="hero-slides" class="absolute inset-0">
+      <div class="hero-slide active absolute inset-0">
+        <img src="../images/people/hero-engineering.png?v=4" alt="工業工程" class="w-full h-full object-cover">
+      </div>
+      <div class="hero-slide absolute inset-0">
+        <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_aa5a77482c_e2917b01b383fc52.png" alt="暖通空調工程" class="w-full h-full object-cover">
+      </div>
+      <div class="hero-slide absolute inset-0">
+        <img src="../images/people/hero-infra.png?v=4" alt="基建工程項目" class="w-full h-full object-cover">
+      </div>
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/40 to-brand-dark/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/70 via-transparent to-transparent"></div>
+
+    <div class="relative z-10 h-full w-full max-w-[1440px] mx-auto px-6 lg:px-14 flex flex-col justify-end pb-16 md:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div id="hero-copy" class="lg:col-span-8">
+          <span class="rise inline-flex items-center gap-4 text-accent font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-7">
+            <span class="w-10 h-px bg-accent"></span>冠天
+          </span>
+          <h1 class="rise rise-2 text-[2.6rem] sm:text-6xl md:text-7xl xl:text-[5.25rem] text-white">
+            秉持<br><span class="text-accent sm:whitespace-nowrap">「冠天標準」，</span><br>呈獻卓越工程。
+          </h1>
+        </div>
+        <div id="hero-aside" class="lg:col-span-4 rise rise-3">
+          <p class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">
+            冠天工程有限公司致力為香港及大灣區多個地標項目提供全面暖通空調（HVAC）、環境系統及建築工程方案。
+          </p>
+        </div>
+      </div>
+
+      <div id="hero-controls" class="mt-12 md:mt-16 pt-6 border-t border-white/15 flex items-end justify-between gap-8">
+        <div class="flex-1 grid grid-cols-3 gap-4 md:gap-8 max-w-3xl">
+          <button class="hero-bar active text-left group" data-slide="0">
+            <span class="block h-[2px] bg-white/20 overflow-hidden"><span class="hero-bar-fill block h-full bg-accent"></span></span>
+            <span class="hidden md:flex items-center gap-3 mt-4 text-white/60 group-hover:text-white text-xs font-bold tracking-widest uppercase"><span class="text-accent">01</span>工程實力</span>
+          </button>
+          <button class="hero-bar text-left group" data-slide="1">
+            <span class="block h-[2px] bg-white/20 overflow-hidden"><span class="hero-bar-fill block h-full bg-accent"></span></span>
+            <span class="hidden md:flex items-center gap-3 mt-4 text-white/60 group-hover:text-white text-xs font-bold tracking-widest uppercase"><span class="text-accent">02</span>暖通空調系統</span>
+          </button>
+          <button class="hero-bar text-left group" data-slide="2">
+            <span class="block h-[2px] bg-white/20 overflow-hidden"><span class="hero-bar-fill block h-full bg-accent"></span></span>
+            <span class="hidden md:flex items-center gap-3 mt-4 text-white/60 group-hover:text-white text-xs font-bold tracking-widest uppercase"><span class="text-accent">03</span>基建工程</span>
+          </button>
+        </div>
+        <a href="#intro" class="hidden md:flex flex-col items-center gap-3 text-white/60 hover:text-white">
+          <span class="text-[10px] font-bold tracking-[0.3em] uppercase">向下捲動</span>
+          <span class="relative w-px h-14 bg-white/25 overflow-hidden"><span class="scroll-dot absolute top-0 left-0 w-px h-3 bg-accent"></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Intro statement -->
+  <section id="intro" class="py-24 md:py-36 bg-white">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-3">
+        <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em]"><span class="w-8 h-px bg-accent"></span>關於我們</span>
+      </div>
+      <div class="lg:col-span-9">
+        <p class="text-[1.75rem] md:text-[2.6rem] leading-[1.3] text-brand font-light tracking-tight" style="font-family: var(--font-hero);">
+          冠天工程專注於<span class="text-accent font-medium">暖通空調（HVAC）、環境系統</span>及建築工程方案——在香港及大灣區打造眾多標誌性工程項目。
+        </p>
+        <div class="mt-12 flex flex-wrap gap-x-12 gap-y-5">
+          <a href="#projects" class="arrow-link inline-flex items-center gap-4 text-brand font-bold">探索工程實績 <span class="arrow-line h-[2px] bg-accent"></span></a>
+          <a href="#services" class="arrow-link inline-flex items-center gap-4 text-brand font-bold">了解專業範疇 <span class="arrow-line h-[2px] bg-accent"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About split -->
+  <section id="about" class="pb-24 md:pb-36 bg-white">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+      <div id="about-media" class="lg:col-span-7 relative">
+        <div class="relative overflow-hidden rounded-sm">
+          <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2F1b4755a1-09db-40f1-9175-bff22ef427ce.png" alt="我們的團隊" class="w-full aspect-[4/3] lg:aspect-[5/4] object-cover hover:scale-105 transition-transform duration-1000">
+        </div>
+        <div id="about-badge" class="absolute -bottom-8 right-6 md:right-10 bg-brand text-white px-8 py-7 rounded-sm shadow-2xl">
+          <div class="text-5xl font-semibold text-accent leading-none" style="font-family: var(--font-hero);">100+</div>
+          <div class="text-[11px] font-bold tracking-[0.25em] uppercase text-white/60 mt-3">專業工程人才</div>
+        </div>
+      </div>
+
+      <div id="about-copy" class="lg:col-span-5 pt-8 lg:pt-0">
+        <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>成立以來</span>
+        <h2 class="text-4xl md:text-5xl text-brand leading-[1.1] mb-8">安全為先，品質為本。</h2>
+        <p class="text-ink/70 text-lg leading-relaxed mb-10">
+          冠天工程於 2021 年在香港成立，隸屬自 2006 年紮根大灣區的資深工程集團，專注承辦機電（MEP）、室內裝修（Fit-out）、改動及加建（A&amp;A）及暖通空調（HVAC）工程項目。
+        </p>
+
+        <div id="three-non-guarantees" class="mb-10">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <p class="text-xs font-bold uppercase tracking-[0.25em] text-brand">「三不保證」</p>
+            <button type="button" data-open-cert="guarantees" class="inline-flex items-center gap-2 text-xs font-bold text-accent hover:text-brand transition-colors"><i class="fa-solid fa-circle-info"></i>我們如何落實執行</button>
+          </div>
+          <ul class="divide-y divide-brand/10 border-y border-brand/10">
+            <li class="flex items-center justify-between py-4"><span class="font-semibold text-brand">絕不偷工減料</span><span class="text-accent text-sm font-bold">01</span></li>
+            <li class="flex items-center justify-between py-4"><span class="font-semibold text-brand">絕不延誤工期</span><span class="text-accent text-sm font-bold">02</span></li>
+            <li class="flex items-center justify-between py-4"><span class="font-semibold text-brand">嚴格安全審核</span><span class="text-accent text-sm font-bold">03</span></li>
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8 mb-10">
+          <div>
+            <div class="text-2xl md:text-3xl font-semibold text-brand" style="font-family: var(--font-hero);">ISO 認證</div>
+            <div class="text-[11px] font-bold text-accent tracking-widest uppercase mt-1">國際標準</div>
+          </div>
+          <div>
+            <div class="text-2xl md:text-3xl font-semibold text-brand" style="font-family: var(--font-hero);">100+ 項目</div>
+            <div class="text-[11px] font-bold text-accent tracking-widest uppercase mt-1">圓滿交付</div>
+          </div>
+        </div>
+
+        <a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="arrow-link inline-flex items-center gap-4 text-brand font-bold">探索我們的理念 <span class="arrow-line h-[2px] bg-accent"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services: expanding panels -->
+  <section id="services" class="py-24 md:py-32 bg-brand-light">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14">
+      <div id="services-head" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>專業服務</span>
+          <h2 class="text-4xl md:text-6xl text-brand leading-[1.05]">專業工程方案。</h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-ink/65 text-lg leading-relaxed">我們為商業、工業、教育及基建等界別提供全方位工程服務。</p>
+        </div>
+      </div>
+
+      <div id="service-panels" data-active="0" class="grid grid-cols-1 gap-3">
+        <!-- HVAC -->
+        <article id="svc-hvac" class="svc-panel active relative overflow-hidden rounded-sm bg-brand cursor-pointer h-[420px] lg:h-[580px] group">
+          <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_aa5a77482c_e2917b01b383fc52.png" alt="暖通空調工程" class="absolute inset-0 w-full h-full object-cover opacity-50 lg:opacity-40">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-transparent"></div>
+          <div class="svc-vertical hidden lg:block absolute top-8 left-8 text-white/70 text-xs font-bold tracking-[0.3em] uppercase">01</div>
+          <div class="relative h-full flex flex-col justify-end p-8 md:p-10">
+            <span class="text-accent text-sm font-bold mb-3">01 — 核心專業</span>
+            <h3 class="text-3xl md:text-4xl text-white leading-tight">暖通空調工程</h3>
+            <div class="svc-body">
+              <p class="text-white/75 max-w-md mt-4 leading-relaxed">全面涵蓋冷卻水塔、空氣處理機組（AHU）及各類空調系統的安裝、保養及維修。</p>
+              <a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="inline-flex items-center gap-3 mt-6 px-6 py-3 border border-white/25 text-white text-sm font-bold hover:bg-white hover:text-brand transition-colors rounded-sm">了解更多 <i class="fa-solid fa-arrow-right text-xs"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Electrical -->
+        <article id="svc-electrical" class="svc-panel relative overflow-hidden rounded-sm bg-brand cursor-pointer h-[420px] lg:h-[580px] group">
+          <img src="../images/people/elec.png?v=3" alt="電力系統" class="absolute inset-0 w-full h-full object-cover opacity-50 lg:opacity-40">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-transparent"></div>
+          <div class="svc-vertical hidden lg:block absolute top-8 left-8 text-white/70 text-xs font-bold tracking-[0.3em] uppercase">02</div>
+          <div class="relative h-full flex flex-col justify-end p-8 md:p-10">
+            <span class="text-accent text-sm font-bold mb-3">02</span>
+            <h3 class="text-3xl md:text-4xl text-white leading-tight">電力系統工程</h3>
+            <div class="svc-body">
+              <p class="text-white/75 max-w-md mt-4 leading-relaxed">嚴格遵守安全規範，提供配電系統、智能系統及閉路電視（CCTV）基礎設施工程。</p>
+              <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="inline-flex items-center gap-3 mt-6 px-6 py-3 border border-white/25 text-white text-sm font-bold hover:bg-white hover:text-brand transition-colors rounded-sm">立即查詢 <i class="fa-solid fa-arrow-right text-xs"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- A&A -->
+        <article id="svc-aa" class="svc-panel relative overflow-hidden rounded-sm bg-brand cursor-pointer h-[420px] lg:h-[580px] group">
+          <img src="../Projects/durasteel_close-up.webp" alt="Durasteel 防火板細節" class="absolute inset-0 w-full h-full object-cover opacity-50 lg:opacity-40">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-transparent"></div>
+          <div class="svc-vertical hidden lg:block absolute top-8 left-8 text-white/70 text-xs font-bold tracking-[0.3em] uppercase">03</div>
+          <div class="relative h-full flex flex-col justify-end p-8 md:p-10">
+            <span class="text-accent text-sm font-bold mb-3">03</span>
+            <h3 class="text-3xl md:text-4xl text-white leading-tight">改動及加建（A&amp;A）工程</h3>
+            <div class="svc-body">
+              <p class="text-white/75 max-w-md mt-4 leading-relaxed">為現代化商業及辦公空間提供改動、加建及結構翻新工程。</p>
+              <a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="inline-flex items-center gap-3 mt-6 px-6 py-3 border border-white/25 text-white text-sm font-bold hover:bg-white hover:text-brand transition-colors rounded-sm">了解更多 <i class="fa-solid fa-arrow-right text-xs"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Maintenance -->
+        <article id="svc-maintenance" class="svc-panel relative overflow-hidden rounded-sm bg-brand cursor-pointer h-[420px] lg:h-[580px] group">
+          <img src="../images/people/svc-maint.png?v=4" alt="維修保養" class="absolute inset-0 w-full h-full object-cover opacity-50 lg:opacity-40">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/30 to-transparent"></div>
+          <div class="svc-vertical hidden lg:block absolute top-8 left-8 text-white/70 text-xs font-bold tracking-[0.3em] uppercase">04</div>
+          <div class="relative h-full flex flex-col justify-end p-8 md:p-10">
+            <span class="text-accent text-sm font-bold mb-3">04</span>
+            <h3 class="text-3xl md:text-4xl text-white leading-tight">維修保養及全面支援</h3>
+            <div class="svc-body">
+              <p class="text-white/75 max-w-md mt-4 leading-relaxed">提供主動式定期保養計劃，確保港澳兩地客戶的機電設備長遠高效運作。</p>
+              <div class="flex flex-wrap gap-3 mt-6">
+                <span class="px-4 py-2 bg-white/10 border border-white/20 rounded-sm text-xs font-bold text-white">24/7 全天候支援</span>
+                <span class="px-4 py-2 bg-white/10 border border-white/20 rounded-sm text-xs font-bold text-white">認可專業團隊</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats band -->
+  <section id="stats" class="bg-white border-b border-brand/10">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 sm:grid-cols-3">
+      <div class="py-14 md:py-20 sm:pr-6 border-b sm:border-b-0 sm:border-r border-brand/10">
+        <div class="text-5xl lg:text-7xl font-semibold text-brand" style="font-family: var(--font-hero);"><span class="counter" data-target="100">100</span><span class="text-accent">+</span></div>
+        <div class="text-[11px] font-bold text-accent tracking-[0.3em] uppercase mt-3">團隊規模</div>
+      </div>
+      <div class="py-14 md:py-20 sm:px-6 border-b sm:border-b-0 sm:border-r border-brand/10">
+        <div class="text-5xl lg:text-7xl font-semibold text-brand" style="font-family: var(--font-hero);"><span class="counter" data-target="20">20</span><span class="text-accent">+</span></div>
+        <div class="text-[11px] font-bold text-accent tracking-[0.3em] uppercase mt-3">大型工程項目</div>
+      </div>
+      <div class="py-14 md:py-20 sm:pl-6">
+        <div class="text-5xl lg:text-7xl font-semibold text-brand" style="font-family: var(--font-hero);"><span class="counter" data-target="100">100</span><span class="text-accent">%</span></div>
+        <div class="text-[11px] font-bold text-accent tracking-[0.3em] uppercase mt-3">安全評分</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Safety: full-bleed care section -->
+  <section id="safety" class="relative overflow-hidden bg-brand-dark">
+    <img src="../images/people/safety.png?v=3" alt="工地安全管理" class="absolute inset-0 w-full h-full object-cover opacity-35">
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/85 to-brand-dark/40"></div>
+    <div class="relative w-full max-w-[1440px] mx-auto px-6 lg:px-14 py-24 md:py-36 grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+      <div id="safety-copy" class="lg:col-span-6">
+        <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>嚴謹標準</span>
+        <h2 class="text-4xl md:text-6xl text-white leading-[1.05] mb-8">卓越安全表現</h2>
+        <p class="text-white/70 text-lg leading-relaxed max-w-lg mb-10">穩健與防護是我們營運理念的基石。我們嚴格執行各項安全守則，確保工地維持「零意外」環境。</p>
+        <div class="flex flex-wrap items-center gap-x-10 gap-y-5">
+          <button type="button" data-open-cert="iso" class="inline-flex items-center gap-3 bg-accent text-white px-7 py-4 rounded-sm font-bold hover:bg-white hover:text-brand transition-colors"><i class="fa-solid fa-certificate"></i>安全及認證詳情</button>
+          <button type="button" data-open-cert="guarantees" class="arrow-link inline-flex items-center gap-4 text-white font-bold">了解「三不保證」 <span class="arrow-line h-[2px] bg-accent"></span></button>
+        </div>
+      </div>
+      <div id="safety-list" class="lg:col-span-5 lg:col-start-8">
+        <ul class="border-t border-white/15">
+          <li data-open-cert="iso" class="group flex items-start gap-6 py-8 border-b border-white/15 cursor-pointer">
+            <span class="w-14 h-14 shrink-0 rounded-sm bg-white/5 border border-white/15 flex items-center justify-center text-accent text-xl group-hover:bg-accent group-hover:text-white transition-colors"><i class="fa-solid fa-shield-halved"></i></span>
+            <div class="flex-1">
+              <h3 class="text-xl text-white">ISO 45001</h3>
+              <p class="text-white/60 mt-1">職業健康與安全管理體系</p>
+            </div>
+            <i class="fa-solid fa-arrow-right text-white/40 mt-2 group-hover:text-accent group-hover:translate-x-1 transition-all"></i>
+          </li>
+          <li class="group flex items-start gap-6 py-8 border-b border-white/15">
+            <span class="w-14 h-14 shrink-0 rounded-sm bg-white/5 border border-white/15 flex items-center justify-center text-accent text-xl group-hover:bg-accent group-hover:text-white transition-colors"><i class="fa-solid fa-user-check"></i></span>
+            <div>
+              <h3 class="text-xl text-white">零意外紀錄</h3>
+              <p class="text-white/60 mt-1">連續多年維持零工傷安全運作</p>
+            </div>
+          </li>
+          <li class="group flex items-start gap-6 py-8 border-b border-white/15">
+            <span class="w-14 h-14 shrink-0 rounded-sm bg-white/5 border border-white/15 flex items-center justify-center text-accent text-xl group-hover:bg-accent group-hover:text-white transition-colors"><i class="fa-solid fa-helmet-safety"></i></span>
+            <div>
+              <h3 class="text-xl text-white">嚴格培訓</h3>
+              <p class="text-white/60 mt-1">持續舉辦專業技能及安全工作坊</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Smart Site Solutions -->
+  <section id="smart-site" class="relative overflow-hidden bg-[#071d31] text-white">
+    <div class="tech-grid absolute inset-0"></div>
+    <div class="absolute -top-40 -right-40 w-[560px] h-[560px] rounded-full bg-accent/10 blur-3xl"></div>
+    <div class="relative w-full max-w-[1440px] mx-auto px-6 lg:px-14 py-24 md:py-32">
+      <div id="smart-head" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>可持續發展</span>
+          <h2 class="text-4xl md:text-6xl leading-[1.05]">全面掌握<span class="text-accent">每個</span>工地的建築廢料數據。</h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-white/65 text-lg leading-relaxed">OROKO 是我們的雲端建築廢料管理系統，協助收集、儲存、分析及匯報工地廢料數據，全力支持《香港氣候行動藍圖 2030+》。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
+        <!-- Tabs -->
+        <div id="smart-tabs" class="lg:col-span-5 flex flex-col gap-3">
+          <button type="button" data-ss="0" class="ss-tab active text-left border rounded-sm p-6 transition-colors">
+            <div class="flex items-center gap-5">
+              <span class="ss-num text-sm font-bold text-white/40 tabular-nums">01</span>
+              <span class="w-11 h-11 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center text-accent"><i class="fa-solid fa-cloud"></i></span>
+              <h3 class="text-lg md:text-xl flex-1">OROKO 雲端 SaaS 平台</h3>
+              <i class="fa-solid fa-chevron-right text-white/30 text-xs"></i>
+            </div>
+            <p class="ss-desc text-white/60 text-sm leading-relaxed pl-[4.75rem] md:pl-[5.25rem]"><span class="block pt-3">專為建築廢料管理而設的雲端系統，操作簡便、安全穩健、具擴展性且高效可靠。</span></p>
+          </button>
+          <button type="button" data-ss="1" class="ss-tab text-left border rounded-sm p-6 transition-colors">
+            <div class="flex items-center gap-5">
+              <span class="ss-num text-sm font-bold text-white/40 tabular-nums">02</span>
+              <span class="w-11 h-11 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center text-accent"><i class="fa-solid fa-database"></i></span>
+              <h3 class="text-lg md:text-xl flex-1">單一中央資料庫</h3>
+              <i class="fa-solid fa-chevron-right text-white/30 text-xs"></i>
+            </div>
+            <p class="ss-desc text-white/60 text-sm leading-relaxed pl-[4.75rem] md:pl-[5.25rem]"><span class="block pt-3">將建築廢料數據統一收集、儲存、分析及生成報告，集中管理。</span></p>
+          </button>
+          <button type="button" data-ss="2" class="ss-tab text-left border rounded-sm p-6 transition-colors">
+            <div class="flex items-center gap-5">
+              <span class="ss-num text-sm font-bold text-white/40 tabular-nums">03</span>
+              <span class="w-11 h-11 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center text-accent"><i class="fa-solid fa-mobile-screen"></i></span>
+              <h3 class="text-lg md:text-xl flex-1">跨裝置隨時存取</h3>
+              <i class="fa-solid fa-chevron-right text-white/30 text-xs"></i>
+            </div>
+            <p class="ss-desc text-white/60 text-sm leading-relaxed pl-[4.75rem] md:pl-[5.25rem]"><span class="block pt-3">只要連接互聯網，即可隨時隨地透過任何裝置登入系統。</span></p>
+          </button>
+          <button type="button" data-ss="3" class="ss-tab text-left border rounded-sm p-6 transition-colors">
+            <div class="flex items-center gap-5">
+              <span class="ss-num text-sm font-bold text-white/40 tabular-nums">04</span>
+              <span class="w-11 h-11 rounded-sm bg-white/5 border border-white/10 flex items-center justify-center text-accent"><i class="fa-solid fa-headset"></i></span>
+              <h3 class="text-lg md:text-xl flex-1">本地專業支援</h3>
+              <i class="fa-solid fa-chevron-right text-white/30 text-xs"></i>
+            </div>
+            <p class="ss-desc text-white/60 text-sm leading-relaxed pl-[4.75rem] md:pl-[5.25rem]"><span class="block pt-3">OROKO 提供本地技術支援及指導，協助團隊充分發揮系統效能。</span></p>
+          </button>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/10">
+            <p class="text-sm text-white/50">透過 <span class="text-white font-bold">OROKO</span> 實踐廢料管理</p>
+            <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html" class="text-sm font-bold text-accent hover:text-white transition-colors">可持續發展</a>
+          </div>
+        </div>
+
+        <!-- Visual monitor -->
+        <div id="smart-visual" class="lg:col-span-7">
+          <div class="relative h-[420px] md:h-[600px] rounded-sm overflow-hidden border border-white/10 bg-black">
+            <img src="../Sustainability/Dashboard.png" alt="OROKO 廢料管理數據儀表板" class="ss-visual active absolute inset-0 w-full h-full object-contain bg-white">
+            <img src="../Sustainability/SingleRepository.jpg" alt="單一資料庫內的建築廢料數據" class="ss-visual absolute inset-0 w-full h-full object-contain bg-white">
+            <img src="../Sustainability/Mobile2.jpg" alt="OROKO 流動裝置廢料管理介面" class="ss-visual absolute inset-0 w-full h-full object-contain bg-[#f7f7f8]">
+            <img src="../Sustainability/Screenshot-pm.jpg" alt="OROKO 項目工地管理系統" class="ss-visual absolute inset-0 w-full h-full object-contain bg-white">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#071d31] via-[#071d31]/10 to-[#071d31]/40"></div>
+
+            <!-- HUD -->
+            <div class="scanline absolute left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/70 to-transparent"></div>
+            <span class="absolute top-5 left-5 w-8 h-8 border-t-2 border-l-2 border-accent"></span>
+            <span class="absolute top-5 right-5 w-8 h-8 border-t-2 border-r-2 border-accent"></span>
+            <span class="absolute bottom-5 left-5 w-8 h-8 border-b-2 border-l-2 border-accent"></span>
+            <span class="absolute bottom-5 right-5 w-8 h-8 border-b-2 border-r-2 border-accent"></span>
+
+            <div class="absolute top-9 left-10 right-10 flex items-center justify-between text-[11px] font-bold uppercase tracking-[0.2em]">
+              <span class="inline-flex items-center gap-2 bg-black/40 backdrop-blur px-3 py-1.5 rounded-sm"><span class="blink w-2 h-2 rounded-full bg-accent"></span>OROKO · <span id="ss-cam">數據儀表板</span></span>
+              <span id="ss-clock" class="bg-black/40 backdrop-blur px-3 py-1.5 rounded-sm tabular-nums">08:42:16</span>
+            </div>
+
+            <!-- Detection box -->
+            <div id="ss-detect" class="absolute left-[38%] top-[26%] w-[26%] h-[48%] border-2 border-accent rounded-sm transition-all duration-700">
+              <span id="ss-detect-label" class="absolute -top-7 left-[-2px] bg-accent text-white text-[10px] font-bold uppercase tracking-widest px-2 py-1 rounded-sm whitespace-nowrap">廢料總量 · 2,529.56 公噸</span>
+            </div>
+
+            <!-- Readout -->
+            <div class="absolute bottom-10 left-10 right-10 grid grid-cols-3 gap-3">
+              <div class="bg-black/45 backdrop-blur border border-white/10 rounded-sm p-4">
+                <p id="ss-r1l" class="text-[10px] font-bold uppercase tracking-widest text-white/50">分流率</p>
+                <p id="ss-r1" class="text-base md:text-lg font-semibold mt-1 text-emerald-400" style="font-family: var(--font-hero);">21.83%</p>
+              </div>
+              <div class="bg-black/45 backdrop-blur border border-white/10 rounded-sm p-4">
+                <p id="ss-r2l" class="text-[10px] font-bold uppercase tracking-widest text-white/50">回收率</p>
+                <p id="ss-r2" class="text-base md:text-lg font-semibold mt-1" style="font-family: var(--font-hero);">19.69%</p>
+              </div>
+              <div class="bg-black/45 backdrop-blur border border-white/10 rounded-sm p-4">
+                <p id="ss-r3l" class="text-[10px] font-bold uppercase tracking-widest text-white/50">重用節省</p>
+                <p id="ss-r3" class="text-base md:text-lg font-semibold mt-1 text-accent" style="font-family: var(--font-hero);">$168,516</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Milestones -->
+  <section id="milestones" class="py-24 md:py-32 bg-white">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>發展歷程</span>
+          <h2 class="text-4xl md:text-5xl text-brand leading-[1.1]">公司里程碑</h2>
+        </div>
+        <div class="lg:col-span-5 lg:text-right">
+          <a href="3-Crown%20Sky%20Engineering%20-%20Compan.html" class="arrow-link inline-flex items-center gap-4 text-brand font-bold">查看完整歷程 <span class="arrow-line h-[2px] bg-accent"></span></a>
+        </div>
+      </div>
+
+      <div id="milestone-track" class="relative grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-6">
+        <div class="hidden md:block absolute left-0 right-0 top-[7px] h-px bg-brand/15"></div>
+
+        <div id="ms-2006" class="md:col-span-4 relative">
+          <span class="relative z-10 block w-4 h-4 rounded-full bg-white border-[3px] border-accent mb-8"></span>
+          <div class="text-6xl md:text-7xl font-semibold text-brand/10 leading-none" style="font-family: var(--font-hero);">2006</div>
+          <h3 class="text-2xl text-brand mt-4">創立起源</h3>
+          <p class="text-ink/60 mt-3 leading-relaxed max-w-sm">集團於珠海開展首批業務，專注高品質通風管道及配件製造。</p>
+        </div>
+        <div id="ms-2014" class="md:col-span-4 relative">
+          <span class="relative z-10 block w-4 h-4 rounded-full bg-white border-[3px] border-accent mb-8"></span>
+          <div class="text-6xl md:text-7xl font-semibold text-brand/10 leading-none" style="font-family: var(--font-hero);">2014</div>
+          <h3 class="text-2xl text-brand mt-4">拓展大灣區</h3>
+          <p class="text-ink/60 mt-3 leading-relaxed max-w-sm">進軍澳門市場，為多個大型綜合度假村提供機電工程方案。</p>
+        </div>
+        <div id="ms-2021" class="md:col-span-4 relative">
+          <span class="relative z-10 block w-4 h-4 rounded-full bg-accent border-[3px] border-accent mb-8 ring-8 ring-accent/15"></span>
+          <div class="text-6xl md:text-7xl font-semibold text-accent leading-none" style="font-family: var(--font-hero);">2021</div>
+          <h3 class="text-2xl text-brand mt-4">香港冠天成立</h3>
+          <p class="text-ink/60 mt-3 leading-relaxed max-w-sm">冠天工程有限公司正式於香港註冊成立，服務本港持續增長的基建及發展需求。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects slider -->
+  <section id="projects" class="py-24 md:py-32 bg-brand-light overflow-hidden">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14">
+      <div id="projects-head" class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+        <div>
+          <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>工程實績</span>
+          <h2 class="text-4xl md:text-6xl text-brand leading-[1.05]">探索我們的<br>標誌性工程項目。</h2>
+        </div>
+        <div class="flex items-center gap-6">
+          <span class="text-sm font-bold text-brand tabular-nums"><span id="proj-current" class="text-accent">01</span> / <span id="proj-total">12</span></span>
+          <div class="flex gap-3">
+            <button id="proj-prev" class="w-14 h-14 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors" aria-label="上一個項目"><i class="fa-solid fa-arrow-left"></i></button>
+            <button id="proj-next" class="w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center hover:bg-accent transition-colors" aria-label="下一個項目"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <div id="project-filter" class="flex flex-wrap items-center gap-3 mb-12 pb-8 border-b border-brand/10" role="tablist" aria-label="按行業分類篩選項目">
+        <span class="text-[11px] font-bold uppercase tracking-[0.3em] text-ink/45 mr-3"><i class="fa-solid fa-sliders mr-2 text-accent"></i>行業類別</span>
+        <button type="button" data-filter="all" class="proj-filter active inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors">全部項目 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">12</span></button>
+        <button type="button" data-filter="financial" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-building-columns text-accent text-xs"></i>金融機構 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">5</span></button>
+        <button type="button" data-filter="datacenter" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-server text-accent text-xs"></i>數據中心 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">2</span></button>
+        <button type="button" data-filter="commercial" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-building text-accent text-xs"></i>商業樓宇 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">2</span></button>
+        <button type="button" data-filter="infrastructure" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-road text-accent text-xs"></i>基礎設施 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
+        <button type="button" data-filter="healthcare" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-hospital text-accent text-xs"></i>醫療設施 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
+        <button type="button" data-filter="transport" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-train-subway text-accent text-xs"></i>公共交通 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
+      </div>
+    </div>
+
+    <div id="project-scroller" class="flex gap-6 md:gap-8 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth px-6 lg:px-14 scroll-pl-6 lg:scroll-pl-14">
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p01" id="proj-01" data-sector="financial" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
+          <img src="../Projects/Projects/1.Repair%2C%20Maintenance%2C%20Alteration%20and%20Addition%20Work%20for%20Banks%2C%20Branches%2C%20Data%20Centers.png" alt="銀行、分行及數據中心維修、保養及改動與加建工程" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-building-columns text-accent"></i>金融機構</span>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 border-b border-brand/15 pb-6">
+          <div class="min-w-0">
+            <h3 class="text-2xl text-brand leading-snug">銀行、分行及數據中心維修、保養及改動與加建工程</h3>
+            <p class="text-sm text-ink/55 mt-1">銀行、分行及數據中心</p>
+          </div>
+          <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
+        </div>
+      </a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p02" id="proj-02" data-sector="datacenter" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
+          <img src="../Projects/Projects/2.UPS%20Replacement%20for%20Data%20Centers.png" alt="數據中心不斷電系統（UPS）更換工程" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-server text-accent"></i>數據中心</span>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 border-b border-brand/15 pb-6">
+          <div class="min-w-0">
+            <h3 class="text-2xl text-brand leading-snug">數據中心不斷電系統（UPS）更換工程</h3>
+            <p class="text-sm text-ink/55 mt-1">數據中心</p>
+          </div>
+          <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
+        </div>
+      </a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p03" id="proj-03" data-sector="datacenter" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
+          <img src="../Projects/Permanent%20Busduct%20for%20Temporary%20UPS%20for%20Data%20Centers/PHOTO-2026-02-06-18-33-09.jpg" alt="數據中心臨時不斷電系統永久母線槽安裝工程" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-server text-accent"></i>數據中心</span>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 border-b border-brand/15 pb-6">
+          <div class="min-w-0">
+            <h3 class="text-2xl text-brand leading-snug">數據中心臨時不斷電系統永久母線槽安裝工程</h3>
+            <p class="text-sm text-ink/55 mt-1">數據中心</p>
+          </div>
+          <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
+        </div>
+      </a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p04" id="proj-04" data-sector="financial" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
+          <img src="../images/approved/cctv-engineer.jpg" alt="金融機構閉路電視（CCTV）系統更換工程" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-building-columns text-accent"></i>金融機構</span>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 border-b border-brand/15 pb-6">
+          <div class="min-w-0">
+            <h3 class="text-2xl text-brand leading-snug">金融機構閉路電視（CCTV）系統更換工程</h3>
+            <p class="text-sm text-ink/55 mt-1">金融機構</p>
+          </div>
+          <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
+        </div>
+      </a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p05" id="proj-05" data-sector="financial" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
+          <img src="../Projects/1686014910664340.jpg" alt="後備發電機安裝工程的高壓電纜接駁細節" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-building-columns text-accent"></i>金融機構</span>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 border-b border-brand/15 pb-6">
+          <div class="min-w-0">
+            <h3 class="text-2xl text-brand leading-snug">金融機構後備發電機系統升級連高壓電纜敷設工程</h3>
+            <p class="text-sm text-ink/55 mt-1">金融機構</p>
+          </div>
+          <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
+        </div>
+      </a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p06" id="proj-06" data-sector="commercial" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
+          <img src="../Projects/Projects/6.Emergency%20Lighting%20Installation%20in%20commercial%20buildings.png" alt="商業大廈應急照明系統安裝工程" class="legacy-photo-contained w-full h-full p-[8%] object-contain bg-white">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-building text-accent"></i>商業樓宇</span>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 border-b border-brand/15 pb-6">
+          <div class="min-w-0">
+            <h3 class="text-2xl text-brand leading-snug">商業大廈應急照明系統安裝工程</h3>
+            <p class="text-sm text-ink/55 mt-1">商業大廈</p>
+          </div>
+          <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
+        </div>
+      </a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p07" id="proj-07" data-sector="infrastructure" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
+          <img src="../Projects/Projects/7.Replacement%20of%20Durasteel%20and%20associated%20E%26M%20works%20for%20Builders%20Lift%20in%20Tunnel.png" alt="隧道建造業升降機 Durasteel 防火板更換及相關機電工程" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-road text-accent"></i>基礎設施</span>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 border-b border-brand/15 pb-6">
+          <div class="min-w-0">
+            <h3 class="text-2xl text-brand leading-snug">隧道建造業升降機 Durasteel 防火板更換及相關機電工程</h3>
+            <p class="text-sm text-ink/55 mt-1">隧道工程</p>
+          </div>
+          <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
+        </div>
+      </a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p08" id="proj-08" data-sector="financial" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
+          <img src="../Projects/Projects/8.Escalators%20Replacement%20in%20financial%20institutions.png" alt="金融機構自動扶手電梯更換工程" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-building-columns text-accent"></i>金融機構</span>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 border-b border-brand/15 pb-6">
+          <div class="min-w-0">
+            <h3 class="text-2xl text-brand leading-snug">金融機構自動扶手電梯更換工程</h3>
+            <p class="text-sm text-ink/55 mt-1">金融機構</p>
+          </div>
+          <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
+        </div>
+      </a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p09" id="proj-09" data-sector="commercial" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
+          <img src="../Projects/Typhoon%20Shutter%20Replacement/Shutter%20motor%20test.png" alt="防風捲閘更換工程摩打測試" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-building text-accent"></i>商業樓宇</span>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 border-b border-brand/15 pb-6">
+          <div class="min-w-0">
+            <h3 class="text-2xl text-brand leading-snug">防風捲閘更換工程</h3>
+            <p class="text-sm text-ink/55 mt-1">防風捲閘</p>
+          </div>
+          <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
+        </div>
+      </a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p10" id="proj-10" data-sector="financial" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
+          <img src="../Projects/Main%20Switch%20Board%20Replacement/MSB.png" alt="銀行分行總配電掣櫃更換工程" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-building-columns text-accent"></i>金融機構</span>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 border-b border-brand/15 pb-6">
+          <div class="min-w-0">
+            <h3 class="text-2xl text-brand leading-snug">銀行分行總配電掣櫃更換工程</h3>
+            <p class="text-sm text-ink/55 mt-1">銀行分行</p>
+          </div>
+          <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
+        </div>
+      </a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p11" id="proj-11" data-sector="healthcare" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
+          <img src="../Projects/Projects/11.Main%20Works%28E%26M%29%20%28Superstructure%20and%20Refurbishment%29%20for%20Hospital.png" alt="醫院主體機電工程（上蓋結構及翻新工程）" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-hospital text-accent"></i>醫療設施</span>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 border-b border-brand/15 pb-6">
+          <div class="min-w-0">
+            <h3 class="text-2xl text-brand leading-snug">醫院主體機電工程（上蓋結構及翻新工程）</h3>
+            <p class="text-sm text-ink/55 mt-1">醫院設施</p>
+          </div>
+          <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
+        </div>
+      </a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p12" id="proj-12" data-sector="transport" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
+          <img src="../Projects/Projects/12.Replacement%20of%20AHUs%20and%20PAUs%20in%20railway%20stations.png" alt="鐵路車站空氣處理機組（AHU）及鮮風機組（PAU）更換工程" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-train-subway text-accent"></i>公共交通</span>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 border-b border-brand/15 pb-6">
+          <div class="min-w-0">
+            <h3 class="text-2xl text-brand leading-snug">鐵路車站空氣處理機組（AHU）及鮮風機組（PAU）更換工程</h3>
+            <p class="text-sm text-ink/55 mt-1">鐵路車站</p>
+          </div>
+          <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
+        </div>
+      </a>
+      <div class="shrink-0 w-2 md:w-8"></div>
+    </div>
+    <p id="proj-empty" class="hidden w-full max-w-[1440px] mx-auto px-6 lg:px-14 text-ink/60">此類別暫無工程項目。</p>
+
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 mt-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="w-full sm:max-w-md h-[2px] bg-brand/10"><div id="proj-progress" class="h-full bg-accent w-1/3 transition-all duration-500"></div></div>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="arrow-link inline-flex items-center gap-4 text-brand font-bold">查看所有工程項目 <span class="arrow-line h-[2px] bg-accent"></span></a>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news" class="py-24 md:py-32 bg-white">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+      <div id="news-head" class="lg:col-span-4">
+        <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>最新動態</span>
+        <h2 class="text-4xl md:text-5xl text-brand leading-[1.1]">瀏覽我們的最新資訊與工程動態。</h2>
+        <a href="12-Crown%20Sky%20Engineering%20-%20News%20a.html" class="arrow-link inline-flex items-center gap-4 text-brand font-bold mt-10">查看全部最新動態 <span class="arrow-line h-[2px] bg-accent"></span></a>
+      </div>
+
+      <div id="news-list" class="lg:col-span-8 grid grid-cols-1 md:grid-cols-5 gap-8">
+        <a id="news-featured" href="12-Crown%20Sky%20Engineering%20-%20News%20a.html#lead" class="md:col-span-3 group cursor-pointer block">
+          <div class="overflow-hidden rounded-sm aspect-[4/3]">
+            <img src="../images/approved/hkia-intermodal-terminal.jpg" alt="香港國際機場航拍模擬圖，顯示客運大樓、跑道及鄰近島嶼" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          </div>
+          <div class="flex items-center gap-4 mt-6 text-xs font-bold uppercase tracking-widest">
+            <span class="text-accent">工程項目</span><span class="w-6 h-px bg-brand/20"></span><span class="text-ink/50">2026年5月12日</span>
+          </div>
+          <h3 class="text-2xl text-brand mt-3 leading-snug group-hover:text-accent transition-colors">香港國際機場（HKIA）T2M324：海天中轉大樓暖通空調工程如期推進</h3>
+          <p class="text-ink/60 mt-3 leading-relaxed">團隊持續為機場擴建項目提供暖通空調工程支援，於 24 小時全天候運作的現場環境下高效施工。</p>
+        </a>
+
+        <div class="md:col-span-2 flex flex-col">
+          <a id="news-mtr" href="12-Crown%20Sky%20Engineering%20-%20News%20a.html#mtr-c8508" class="group cursor-pointer pb-8 border-b border-brand/10 block">
+            <div class="overflow-hidden rounded-sm aspect-[16/10]">
+              <img src="../images/approved/What-is-Condenser-Water.jpg" alt="冷卻系統冷凝水運作原理示意圖" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+            </div>
+            <div class="flex items-center gap-4 mt-5 text-xs font-bold uppercase tracking-widest">
+              <span class="text-accent">工程項目</span><span class="w-6 h-px bg-brand/20"></span><span class="text-ink/50">2026年4月15日</span>
+            </div>
+            <h3 class="text-lg text-brand mt-3 leading-snug group-hover:text-accent transition-colors">港鐵（MTR）C8508-21E 冷凍水及冷凝水管道更換工程正式展開</h3>
+          </a>
+          <a id="news-office" href="12-Crown%20Sky%20Engineering%20-%20News%20a.html#featured" class="group cursor-pointer pt-8 block">
+            <div class="flex items-center gap-4 text-xs font-bold uppercase tracking-widest">
+              <span class="text-accent">公司動向</span><span class="w-6 h-px bg-brand/20"></span><span class="text-ink/50">2025年11月27日</span>
+            </div>
+            <h3 class="text-lg text-brand mt-3 leading-snug group-hover:text-accent transition-colors">冠天隆重慶祝火炭新辦公室開幕</h3>
+            <span class="inline-flex items-center gap-2 text-sm font-bold text-brand mt-5">閱讀詳情 <i class="fa-solid fa-arrow-right text-accent text-xs group-hover:translate-x-1 transition-transform"></i></span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact strip -->
+  <section id="contact-strip" class="bg-accent">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-white/70 mb-2">冠天</p>
+        <h2 class="text-3xl md:text-4xl text-white leading-tight">秉持「冠天標準」，呈獻卓越工程。</h2>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="mailto:info@crownsky.hk" class="inline-flex items-center gap-3 bg-white text-brand px-7 py-4 rounded-sm font-bold hover:bg-brand hover:text-white transition-colors"><i class="fa-solid fa-envelope text-accent"></i>info@crownsky.hk</a>
+        <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="inline-flex items-center gap-3 border-2 border-white text-white px-7 py-4 rounded-sm font-bold hover:bg-white hover:text-brand transition-colors">提交工程招標查詢 <i class="fa-solid fa-arrow-right text-xs"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-brand-dark text-white pt-20 pb-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+        <div id="footer-brand" class="lg:col-span-4">
+          <a href="11-Crown%20Sky%20Engineering%20-%20Home%20E.html" class="flex items-center gap-3 mb-6">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Ffb53067c-0efe-4a8d-87ac-62392bb36761.png" alt="冠天工程標誌" class="h-10 w-auto brightness-0 invert">
+            <span class="text-2xl font-black tracking-tighter">冠天工程</span>
+          </a>
+          <p class="text-accent text-sm font-bold tracking-wide mb-3" style="font-family: var(--font-hero);">秉持「冠天標準」，呈獻卓越工程</p>
+          <p class="text-white/50 text-sm max-w-sm leading-relaxed">專營機電（E&amp;M）、暖通空調（HVAC）、屋宇建造、改建及加建（A&amp;A）及室內裝修工程；香港機電工程署（EMSD）、建造業議會（CIC）及屋宇署（BD）註冊承建商。</p>
+          <div id="footer-caring-org" class="mt-8 inline-flex items-center justify-center gap-4 bg-white rounded-sm py-3 px-5">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Fe046e575-9fbe-4200-b64c-acad71927ebc.png" alt="建造業關愛機構標誌" class="h-16 w-auto">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-accent">認可機構</p>
+              <p class="text-sm font-bold text-brand leading-snug mt-0.5">建造業關愛機構</p>
+              <p class="text-[11px] font-semibold text-ink/60 leading-snug">Caring Organisation in Construction</p>
+            </div>
+          </div>
+        </div>
+        <div id="footer-company" class="lg:col-span-2">
+          <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">認識冠天</h4>
+          <ul class="space-y-3 text-sm text-white/60">
+            <li><a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="hover:text-white transition-colors">公司簡介</a></li>
+            <li><a href="10-Crown%20Sky%20Engineering%20-%20Leader.html" class="hover:text-white transition-colors">領導團隊</a></li>
+            <li><a href="3-Crown%20Sky%20Engineering%20-%20Compan.html" class="hover:text-white transition-colors">發展里程碑</a></li>
+            <li><a href="2-Crown%20Sky%20Engineering%20-%20Awards.html" class="hover:text-white transition-colors">獎項與認可</a></li>
+            <li><a href="8-Crown%20Sky%20Engineering%20-%20Career.html" class="hover:text-white transition-colors">人才招募</a></li>
+          </ul>
+        </div>
+        <div id="footer-expertise" class="lg:col-span-2">
+          <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">業務範疇</h4>
+          <ul class="space-y-3 text-sm text-white/60">
+            <li><a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="hover:text-white transition-colors">專業服務</a></li>
+            <li><a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="hover:text-white transition-colors">工程項目</a></li>
+            <li><a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html" class="hover:text-white transition-colors">可持續發展</a></li>
+            <li><a href="12-Crown%20Sky%20Engineering%20-%20News%20a.html" class="hover:text-white transition-colors">最新動態</a></li>
+          </ul>
+        </div>
+        <div id="footer-connect" class="md:col-span-2 lg:col-span-4">
+          <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">聯絡我們</h4>
+          <div class="space-y-4 text-sm text-white/70">
+            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>香港新界火炭坳背灣街 34–36 號威力工業中心 B 座 10 樓 15–16 室</span></div>
+            <div class="flex items-center gap-4"><i class="fa-solid fa-phone text-accent w-4"></i><a href="tel:+85236190396" class="hover:text-white">+852 3619 0396</a></div>
+            <div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a href="mailto:info@crownsky.hk" class="hover:text-white">info@crownsky.hk</a></div>
+          </div>
+          <div class="flex gap-3 mt-6">
+      <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-accent transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-accent transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-accent transition-colors" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <div id="footer-iso" class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-accent shrink-0">ISO 認證</p>
+        <img src="../images/0727-Crown%20Sky%20ISO%20Logo.png" alt="ISO 9001:2015、ISO 14001:2015 及 ISO 45001:2018 認證標誌" class="h-28 sm:h-32 w-auto max-w-full rounded-sm border border-white/10 bg-white object-contain" loading="lazy">
+      </div>
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+        <span>© 2026 冠天工程有限公司。版權所有。
+          <a href="https://galastarmedia.com" class="table mx-auto md:mx-0 mt-2 text-white/70 underline underline-offset-2 hover:text-white transition-colors">網站由 Gala Star Media 提供技術支援</a>
+        </span>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition-colors">私隱政策</a>
+          <a href="#" class="hover:text-white transition-colors">使用條款</a>
+          <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="hover:text-white transition-colors">聯絡我們</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Safety & Certification modal -->
+  <div id="cert-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 md:p-8" role="dialog" aria-modal="true" aria-labelledby="cert-title">
+    <div id="cert-backdrop" class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm"></div>
+    <div id="cert-panel" class="relative w-full max-w-5xl max-h-[88vh] bg-white rounded-sm shadow-2xl overflow-hidden grid grid-cols-1 md:grid-cols-12">
+      <!-- Sidebar -->
+      <aside id="cert-sidebar" class="md:col-span-4 bg-brand text-white p-7 md:p-9 flex flex-col">
+        <span class="inline-flex items-center gap-3 text-accent text-[11px] font-bold uppercase tracking-[0.3em]"><span class="w-6 h-px bg-accent"></span>技術簡報</span>
+        <h2 id="cert-title" class="text-2xl md:text-3xl leading-tight mt-4">安全與認證</h2>
+        <p class="text-white/60 text-sm leading-relaxed mt-3">了解我們的管理體系、政府及業界註冊資格及工地守則如何確保每個項目安全、準時且符合規格要求。</p>
+        <nav id="cert-tabs" class="mt-8 flex md:flex-col gap-2 overflow-x-auto no-scrollbar">
+          <button type="button" data-cert-tab="iso" class="cert-tab shrink-0 flex items-center gap-3 text-left px-4 py-3.5 rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-certificate w-4 text-accent"></i>符合規格標準</button>
+          <button type="button" data-cert-tab="guarantees" class="cert-tab shrink-0 flex items-center gap-3 text-left px-4 py-3.5 rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-scale-balanced w-4 text-accent"></i>「三不保證」</button>
+          <button type="button" data-cert-tab="registrations" class="cert-tab shrink-0 flex items-center gap-3 text-left px-4 py-3.5 rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-id-card w-4 text-accent"></i>專業註冊資格</button>
+        </nav>
+        <div class="hidden md:block mt-auto pt-8 border-t border-white/10">
+          <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-white/40">需要招標用的認證文件？</p>
+          <a href="mailto:info@crownsky.hk" class="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-accent mt-2"><i class="fa-solid fa-envelope text-accent"></i>info@crownsky.hk</a>
+        </div>
+      </aside>
+
+      <!-- Content -->
+      <div id="cert-content" class="md:col-span-8 relative overflow-y-auto max-h-[60vh] md:max-h-[88vh]">
+        <button type="button" id="cert-close" class="absolute top-5 right-5 z-10 w-11 h-11 rounded-full bg-brand-light text-brand flex items-center justify-center hover:bg-accent hover:text-white transition-colors" aria-label="關閉"><i class="fa-solid fa-xmark"></i></button>
+
+        <!-- ISO -->
+        <section data-cert-pane="iso" class="cert-pane p-7 md:p-10">
+          <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent">綜合管理體系</p>
+          <h3 class="text-2xl md:text-3xl text-brand mt-2 pr-14">獲國際認可</h3>
+          <p class="text-ink/65 leading-relaxed mt-3">我們的管理體系每年均通過認可第三方機構審核，並由投標至交付全程嚴格應用於每個工地。</p>
+
+          <div class="mt-8 space-y-4">
+            <article class="border border-brand/10 rounded-sm p-6 border-l-4 border-l-accent">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h4 class="text-lg text-brand flex items-center gap-3"><i class="fa-solid fa-shield-halved text-accent"></i>ISO 45001:2018</h4>
+                <span class="text-[10px] font-bold uppercase tracking-widest bg-accent/10 text-accent px-3 py-1 rounded-sm">職業健康與安全</span>
+              </div>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 mt-4 text-sm text-ink/70">
+                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs"></i>針對各項工序制定風險評估及施工方案</li>
+                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs"></i>嚴格執行熱工序、密閉空間及高空工作許可證制度</li>
+                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs"></i>每日施工前安全簡報及每週工地安全巡查</li>
+                <li class="flex gap-2"><i class="fa-solid fa-check text-accent mt-1 text-xs"></i>推行未遂事故通報機制及根本原因分析</li>
+              </ul>
+            </article>
+            <article class="border border-brand/10 rounded-sm p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h4 class="text-lg text-brand flex items-center gap-3"><i class="fa-solid fa-medal text-accent"></i>ISO 9001:2015</h4>
+                <span class="text-[10px] font-bold uppercase tracking-widest bg-brand-light text-brand px-3 py-1 rounded-sm">品質管理</span>
+              </div>
+              <p class="text-sm text-ink/70 leading-relaxed mt-3">嚴格執行檢驗與測試計劃、物料審批及停檢點制度，確保每項系統安裝於交付前均通過全面驗證。</p>
+            </article>
+            <article class="border border-brand/10 rounded-sm p-6">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h4 class="text-lg text-brand flex items-center gap-3"><i class="fa-solid fa-leaf text-accent"></i>ISO 14001:2015</h4>
+                <span class="text-[10px] font-bold uppercase tracking-widest bg-brand-light text-brand px-3 py-1 rounded-sm">環境管理</span>
+              </div>
+              <p class="text-sm text-ink/70 leading-relaxed mt-3">針對使用中及全天候運作環境制定廢料分類、雪種回收、噪音及防塵控制計劃。</p>
+            </article>
+          </div>
+
+          <div class="mt-8 grid grid-cols-3 gap-px bg-brand/10 rounded-sm overflow-hidden">
+            <div class="bg-brand-light p-5"><p class="text-3xl font-semibold text-brand" style="font-family: var(--font-hero);">100%</p><p class="text-[10px] font-bold uppercase tracking-widest text-ink/50 mt-1">安全評分</p></div>
+            <div class="bg-brand-light p-5"><p class="text-3xl font-semibold text-brand" style="font-family: var(--font-hero);">0</p><p class="text-[10px] font-bold uppercase tracking-widest text-ink/50 mt-1">停工工傷意外</p></div>
+            <div class="bg-brand-light p-5"><p class="text-3xl font-semibold text-brand" style="font-family: var(--font-hero);">每年</p><p class="text-[10px] font-bold uppercase tracking-widest text-ink/50 mt-1">外部獨立審核</p></div>
+          </div>
+        </section>
+
+        <!-- Three Non-Guarantees -->
+        <section data-cert-pane="guarantees" class="cert-pane hidden p-7 md:p-10">
+          <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent">我們的營運承諾</p>
+          <h3 class="text-2xl md:text-3xl text-brand mt-2 pr-14">「三不保證」</h3>
+          <p class="text-ink/65 leading-relaxed mt-3">每位工程師、管工及分判商均須恪守的三項核心原則，並以工地實質管控措施作支援。</p>
+
+          <ol class="mt-8 space-y-4">
+            <li class="grid grid-cols-[auto_1fr] gap-5 border border-brand/10 rounded-sm p-6">
+              <span class="w-12 h-12 rounded-sm bg-brand text-white flex items-center justify-center font-bold" style="font-family: var(--font-hero);">01</span>
+              <div>
+                <h4 class="text-lg text-brand">絕不偷工減料</h4>
+                <p class="text-sm text-ink/70 leading-relaxed mt-1">所有工程均嚴格依照已審批的施工圖則、技術規格及施工方案進行，絕不採用未經批准的替代物料。</p>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <span class="text-[11px] font-bold text-brand bg-brand-light px-3 py-1 rounded-sm">物料審批</span>
+                  <span class="text-[11px] font-bold text-brand bg-brand-light px-3 py-1 rounded-sm">檢驗與測試計劃</span>
+                  <span class="text-[11px] font-bold text-brand bg-brand-light px-3 py-1 rounded-sm">測試及調試紀錄</span>
+                </div>
+              </div>
+            </li>
+            <li class="grid grid-cols-[auto_1fr] gap-5 border border-brand/10 rounded-sm p-6">
+              <span class="w-12 h-12 rounded-sm bg-brand text-white flex items-center justify-center font-bold" style="font-family: var(--font-hero);">02</span>
+              <div>
+                <h4 class="text-lg text-brand">絕不延誤工期</h4>
+                <p class="text-sm text-ink/70 leading-relaxed mt-1">每週按工程里程碑追蹤進度，並由珠海及香港自設風管預製工場穩定供應物料。</p>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <span class="text-[11px] font-bold text-brand bg-brand-light px-3 py-1 rounded-sm">三週前瞻進度規劃</span>
+                  <span class="text-[11px] font-bold text-brand bg-brand-light px-3 py-1 rounded-sm">自設工場預製加工</span>
+                  <span class="text-[11px] font-bold text-brand bg-brand-light px-3 py-1 rounded-sm">每週工程進度報告</span>
+                </div>
+              </div>
+            </li>
+            <li class="grid grid-cols-[auto_1fr] gap-5 border border-accent/40 bg-accent/5 rounded-sm p-6">
+              <span class="w-12 h-12 rounded-sm bg-accent text-white flex items-center justify-center font-bold" style="font-family: var(--font-hero);">03</span>
+              <div>
+                <h4 class="text-lg text-brand">嚴格安全審核</h4>
+                <p class="text-sm text-ink/70 leading-relaxed mt-1">於所有工地全面推行符合 ISO 45001 標準的職業健康與安全管理體系。</p>
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <span class="text-[11px] font-bold text-brand bg-white px-3 py-1 rounded-sm">工作許可證制度</span>
+                  <span class="text-[11px] font-bold text-brand bg-white px-3 py-1 rounded-sm">ISO 45001:2018</span>
+                  <span class="text-[11px] font-bold text-brand bg-white px-3 py-1 rounded-sm">定期安全演習</span>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <!-- Registrations -->
+        <section data-cert-pane="registrations" class="cert-pane hidden p-7 md:p-10">
+          <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent">牌照與註冊資格</p>
+          <h3 class="text-2xl md:text-3xl text-brand mt-2 pr-14">獲香港特區政府及業界機構註冊認可</h3>
+          <p class="text-ink/65 leading-relaxed mt-3">香港機電工程署（EMSD）、建造業議會（CIC）及屋宇署（BD）註冊承辦商。</p>
+          <div class="mt-8 divide-y divide-brand/10 border-y border-brand/10">
+            <div class="flex items-center justify-between gap-6 py-5">
+              <div><h4 class="text-brand">機電工程署（EMSD）</h4><p class="text-sm text-ink/60 mt-1">註冊電業承辦商</p></div>
+              <span class="shrink-0 inline-flex items-center gap-2 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-sm"><i class="fa-solid fa-circle-check"></i>有效</span>
+            </div>
+            <div class="flex items-center justify-between gap-6 py-5">
+              <div><h4 class="text-brand">建造業議會（CIC）</h4><p class="text-sm text-ink/60 mt-1">註冊分包商</p></div>
+              <span class="shrink-0 inline-flex items-center gap-2 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-sm"><i class="fa-solid fa-circle-check"></i>有效</span>
+            </div>
+            <div class="flex items-center justify-between gap-6 py-5">
+              <div><h4 class="text-brand">屋宇署（BD）</h4><p class="text-sm text-ink/60 mt-1">註冊小型工程承建商</p></div>
+              <span class="shrink-0 inline-flex items-center gap-2 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-sm"><i class="fa-solid fa-circle-check"></i>有效</span>
+            </div>
+            <div class="flex items-center justify-between gap-6 py-5">
+              <div><h4 class="text-brand">建造業關愛機構</h4><p class="text-sm text-ink/60 mt-1">認可建造業關愛機構</p></div>
+              <span class="shrink-0 inline-flex items-center gap-2 text-xs font-bold text-accent bg-accent/10 px-3 py-1.5 rounded-sm"><i class="fa-solid fa-award"></i>獲嘉許</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Header state
+    const header = document.getElementById('header');
+    const setHeader = () => {
+      if (window.scrollY > 60) { header.classList.add('scrolled'); header.classList.replace('py-2.5', 'py-2'); }
+      else { header.classList.remove('scrolled'); header.classList.replace('py-2', 'py-2.5'); }
+    };
+    window.addEventListener('scroll', setHeader); setHeader();
+
+    // Mobile menu
+    const menu = document.getElementById('mobile-menu');
+    const openMenu = () => { menu.classList.remove('hidden'); menu.classList.add('flex'); };
+    const closeMenu = () => { menu.classList.add('hidden'); menu.classList.remove('flex'); };
+    document.getElementById('menu-btn').addEventListener('click', openMenu);
+    document.getElementById('menu-close').addEventListener('click', closeMenu);
+    document.querySelectorAll('.nav-acc').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const willOpen = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !willOpen);
+        panel.classList.toggle('flex', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        const icon = btn.querySelector('i');
+        if (icon) icon.classList.toggle('rotate-180', willOpen);
+      });
+    });
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMenu));
+
+    // Hero slideshow
+    const slides = document.querySelectorAll('.hero-slide');
+    const bars = document.querySelectorAll('.hero-bar');
+    let heroIdx = 0, heroTimer;
+    const goSlide = (i) => {
+      heroIdx = i;
+      slides.forEach((s, n) => s.classList.toggle('active', n === i));
+      bars.forEach((b, n) => {
+        b.classList.remove('active', 'done');
+        void b.offsetWidth;
+        if (n < i) b.classList.add('done');
+        if (n === i) b.classList.add('active');
+      });
+      clearTimeout(heroTimer);
+      heroTimer = setTimeout(() => goSlide((heroIdx + 1) % slides.length), 6000);
+    };
+    bars.forEach(b => b.addEventListener('click', () => goSlide(parseInt(b.dataset.slide))));
+    goSlide(0);
+
+    // Service panels
+    const panels = document.querySelectorAll('.svc-panel');
+    const panelWrap = document.getElementById('service-panels');
+    panels.forEach((p, i) => {
+      const activate = () => { panels.forEach(o => o.classList.toggle('active', o === p)); panelWrap.dataset.active = i; };
+      p.addEventListener('mouseenter', activate);
+      p.addEventListener('click', activate);
+    });
+
+    // Project slider
+    const scroller = document.getElementById('project-scroller');
+    const allCards = [...scroller.querySelectorAll('.proj-card')];
+    const current = document.getElementById('proj-current');
+    const total = document.getElementById('proj-total');
+    const progress = document.getElementById('proj-progress');
+    const emptyMsg = document.getElementById('proj-empty');
+    const visibleCards = () => allCards.filter(c => !c.classList.contains('is-hidden'));
+    const cardStep = () => { const v = visibleCards(); return v.length ? v[0].getBoundingClientRect().width + parseFloat(getComputedStyle(scroller).columnGap || 24) : 0; };
+    const updateSlider = () => {
+      const v = visibleCards();
+      const max = scroller.scrollWidth - scroller.clientWidth;
+      const ratio = max > 0 ? scroller.scrollLeft / max : 0;
+      const idx = v.length ? Math.min(v.length - 1, Math.round(ratio * (v.length - 1))) : 0;
+      current.textContent = String(v.length ? idx + 1 : 0).padStart(2, '0');
+      total.textContent = String(v.length).padStart(2, '0');
+      progress.style.width = (v.length ? (idx + 1) / v.length * 100 : 0) + '%';
+    };
+    document.getElementById('proj-next').addEventListener('click', () => scroller.scrollBy({ left: cardStep(), behavior: 'smooth' }));
+    document.getElementById('proj-prev').addEventListener('click', () => scroller.scrollBy({ left: -cardStep(), behavior: 'smooth' }));
+    scroller.addEventListener('scroll', updateSlider);
+
+    // Sector filter
+    const filters = document.querySelectorAll('.proj-filter');
+    filters.forEach(btn => btn.addEventListener('click', () => {
+      const key = btn.dataset.filter;
+      filters.forEach(f => { f.classList.toggle('active', f === btn); f.setAttribute('aria-selected', f === btn); });
+      allCards.forEach(c => {
+        const show = key === 'all' || c.dataset.sector === key;
+        c.classList.toggle('is-hidden', !show);
+        c.classList.remove('is-in');
+        if (show) { void c.offsetWidth; c.classList.add('is-in'); }
+      });
+      emptyMsg.classList.toggle('hidden', visibleCards().length > 0);
+      scroller.scrollTo({ left: 0, behavior: 'auto' });
+      updateSlider();
+    }));
+    updateSlider();
+
+    // Smart site monitor
+    const ssData = [
+      { cam: '數據儀表板', box: ['8%','18%','84%','28%'], label: '廢料總量 · 2,529.56 公噸', r1l: '分流率', r1: '21.83%', r1c: 'text-emerald-400', r2l: '回收率', r2: '19.69%', r3l: '重用節省', r3: '$168,516' },
+      { cam: '中央資料庫', box: ['28%','22%','44%','46%'], label: '收集 · 儲存 · 分析 · 匯報', r1l: '紀錄管理', r1: '集中平台', r1c: 'text-emerald-400', r2l: '堆填處理', r2: '78.17%', r3l: '重用率', r3: '2.08%' },
+      { cam: '流動裝置', box: ['30%','16%','40%','58%'], label: '任何裝置 · 任何地點', r1l: '分流率', r1: '21.83%', r1c: 'text-emerald-400', r2l: '回收率', r2: '19.69%', r3l: '存取方式', r3: '雲端平台' },
+      { cam: '項目工地', box: ['4%','12%','92%','18%'], label: '按工程項目匯報廢料數據', r1l: '分流率', r1: '21.83%', r1c: 'text-emerald-400', r2l: '回收率', r2: '19.69%', r3l: '重用節省', r3: '$168,516' }
+    ];
+    const ssTabs = document.querySelectorAll('.ss-tab');
+    const ssVisuals = document.querySelectorAll('.ss-visual');
+    const ssDetect = document.getElementById('ss-detect');
+    let ssIdx = 0, ssTimer;
+    const showSS = (i) => {
+      ssIdx = i; const d = ssData[i];
+      ssTabs.forEach((t, n) => t.classList.toggle('active', n === i));
+      ssVisuals.forEach((v, n) => v.classList.toggle('active', n === i));
+      document.getElementById('ss-cam').textContent = d.cam;
+      [ssDetect.style.left, ssDetect.style.top, ssDetect.style.width, ssDetect.style.height] = d.box;
+      document.getElementById('ss-detect-label').textContent = d.label;
+      const r1 = document.getElementById('ss-r1');
+      r1.textContent = d.r1; r1.className = 'text-base md:text-lg font-semibold mt-1 ' + d.r1c;
+      document.getElementById('ss-r1l').textContent = d.r1l;
+      document.getElementById('ss-r2l').textContent = d.r2l;
+      document.getElementById('ss-r2').textContent = d.r2;
+      document.getElementById('ss-r3l').textContent = d.r3l;
+      document.getElementById('ss-r3').textContent = d.r3;
+      clearTimeout(ssTimer);
+      ssTimer = setTimeout(() => showSS((ssIdx + 1) % ssData.length), 7000);
+    };
+    ssTabs.forEach((t, i) => t.addEventListener('click', () => showSS(i)));
+    showSS(0);
+    const ssClock = document.getElementById('ss-clock');
+    setInterval(() => { const d = new Date(); ssClock.textContent = d.toTimeString().slice(0, 8); }, 1000);
+
+    // Safety & Certification modal
+    const certModal = document.getElementById('cert-modal');
+    const certTabs = document.querySelectorAll('.cert-tab');
+    const certPanes = document.querySelectorAll('.cert-pane');
+    const showCertTab = (key) => {
+      certTabs.forEach(t => t.classList.toggle('active', t.dataset.certTab === key));
+      certPanes.forEach(p => p.classList.toggle('hidden', p.dataset.certPane !== key));
+      document.getElementById('cert-content').scrollTop = 0;
+    };
+    const openCert = (key) => {
+      showCertTab(key || 'iso');
+      certModal.classList.remove('hidden'); certModal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    };
+    const closeCert = () => {
+      certModal.classList.add('hidden'); certModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    };
+    document.querySelectorAll('[data-open-cert]').forEach(el => el.addEventListener('click', () => openCert(el.dataset.openCert)));
+    certTabs.forEach(t => t.addEventListener('click', () => showCertTab(t.dataset.certTab)));
+    document.getElementById('cert-close').addEventListener('click', closeCert);
+    document.getElementById('cert-backdrop').addEventListener('click', closeCert);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCert(); });
+
+    // Counters
+    const animateCounter = (el) => {
+      const target = parseInt(el.dataset.target);
+      const start = target > 1000 ? target - 40 : 0;
+      const t0 = performance.now(), dur = 1800;
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(start + (target - start) * eased);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { animateCounter(e.target); io.unobserve(e.target); } });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('.counter').forEach(c => io.observe(c));
+  </script>
+</body>
+</html>

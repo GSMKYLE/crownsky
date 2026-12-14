@@ -1,38 +1,42 @@
 /* Shared approved assets also cover images inserted by the existing news galleries. */
 (() => {
-  const base = 'images/approved/';
+  const isZh = (document.documentElement.lang || '').toLowerCase().startsWith('zh');
+  const scriptEl = document.currentScript || document.querySelector('script[src*="site-content.js"]');
+  const scriptSrc = scriptEl ? (scriptEl.getAttribute('src') || '') : '';
+  const rootPrefix = (scriptSrc.startsWith('../') || isZh || location.pathname.includes('/zh/')) ? '../' : '';
+  const base = rootPrefix + 'images/approved/';
   const replacements = {
-    'hero-engineering.png': ['cctv-engineer.jpg', 'Crown Sky engineer wearing gloves and a fastened helmet chin strap'],
-    'hero-infra.png': ['bonding.jpg', 'Tunnel bonding and associated electrical works'],
-    'elec.png': ['switchboard.jpg', 'Crown Sky main switchboard installation'],
-    'aa.png': ['busduct.jpg', 'Building services installation and electrical equipment'],
-    'svc-maint.png': ['motor-test.jpg', 'Shutter motor maintenance and testing'],
-    'safety.png': ['safety-monitor.jpg', 'Gloved safety inspection using a gas detection monitor'],
-    'mep.png': ['cctv-engineer.jpg', 'Crown Sky engineer wearing gloves and a fastened helmet chin strap'],
-    'workshop.png': ['ahu-plant.jpg', 'Air handling and ventilation equipment'],
-    'plant.png': ['ahu-plant.jpg', 'Air handling and ventilation equipment'],
-    'maint.png': ['cctv-engineer.jpg', 'Crown Sky engineer wearing gloves and a fastened helmet chin strap'],
-    'tunnel.png': ['load-test.jpg', 'Tunnel equipment load testing'],
-    'eng-team.png': ['cctv-engineer.jpg', 'Crown Sky engineer wearing gloves and a fastened helmet chin strap'],
-    'detail.png': ['cctv-engineer.jpg', 'Crown Sky engineer wearing gloves and a fastened helmet chin strap'],
-    'career.png': ['annual-dinner.jpg', 'Crown Sky team at the company annual dinner'],
-    'corridor.png': ['annual-dinner.jpg', 'Crown Sky team at the company annual dinner'],
-    'toast.png': ['office-toast.jpg', 'Reception at the Crown Sky office opening'],
-    'gen_5734c89653_923491c031749afb.png': ['busduct.jpg', 'Crown Sky electrical installation'],
-    'gen_a2be35c460_08a34e92f4c18628.png': ['ahu-plant.jpg', 'Air handling equipment for railway station building services'],
-    'gen_54bec2570f_af50601a4d8c49e3.png': ['annual-backdrop.jpg', 'Crown Sky anniversary gala backdrop'],
-    'gen_c545d13cac_5299a02c2cbcfad8.png': ['office-meeting.jpg', 'Crown Sky office meeting area'],
-    '1b4755a1-09db-40f1-9175-bff22ef427ce.png': ['office-meeting.jpg', 'Crown Sky office meeting area'],
-    'a0e5a73a-69b8-4d56-a9f2-b3f60810c1f8.png': ['otto-law.jpg', 'Otto Law'],
-    'e2e86c11-60db-4e58-81e0-33b78af928d1.png': ['otto-law.jpg', 'Otto Law, Managing Director'],
+    'hero-engineering.png': ['cctv-engineer.jpg', isZh ? '佩戴手套並扣好安全帽帽帶的冠天工程師' : 'Crown Sky engineer wearing gloves and a fastened helmet chin strap'],
+    'hero-infra.png': ['bonding.jpg', isZh ? '隧道等電位聯結及相關機電工程' : 'Tunnel bonding and associated electrical works'],
+    'elec.png': ['switchboard.jpg', isZh ? '冠天總配電掣櫃安裝工程' : 'Crown Sky main switchboard installation'],
+    'aa.png': ['busduct.jpg', isZh ? '屋宇裝備安裝及電力設備工程' : 'Building services installation and electrical equipment'],
+    'svc-maint.png': ['motor-test.jpg', isZh ? '捲閘摩打維修保養及測試' : 'Shutter motor maintenance and testing'],
+    'safety.png': ['safety-monitor.jpg', isZh ? '佩戴手套進行氣體檢測安全巡查' : 'Gloved safety inspection using a gas detection monitor'],
+    'mep.png': ['cctv-engineer.jpg', isZh ? '佩戴手套並扣好安全帽帽帶的冠天工程師' : 'Crown Sky engineer wearing gloves and a fastened helmet chin strap'],
+    'workshop.png': ['ahu-plant.jpg', isZh ? '空氣處理及通風設備' : 'Air handling and ventilation equipment'],
+    'plant.png': ['ahu-plant.jpg', isZh ? '空氣處理及通風設備' : 'Air handling and ventilation equipment'],
+    'maint.png': ['cctv-engineer.jpg', isZh ? '佩戴手套並扣好安全帽帽帶的冠天工程師' : 'Crown Sky engineer wearing gloves and a fastened helmet chin strap'],
+    'tunnel.png': ['load-test.jpg', isZh ? '隧道設備負載測試' : 'Tunnel equipment load testing'],
+    'eng-team.png': ['cctv-engineer.jpg', isZh ? '佩戴手套並扣好安全帽帽帶的冠天工程師' : 'Crown Sky engineer wearing gloves and a fastened helmet chin strap'],
+    'detail.png': ['cctv-engineer.jpg', isZh ? '佩戴手套並扣好安全帽帽帶的冠天工程師' : 'Crown Sky engineer wearing gloves and a fastened helmet chin strap'],
+    'career.png': ['annual-dinner.jpg', isZh ? '冠天團隊於公司週年晚宴合照' : 'Crown Sky team at the company annual dinner'],
+    'corridor.png': ['annual-dinner.jpg', isZh ? '冠天團隊於公司週年晚宴合照' : 'Crown Sky team at the company annual dinner'],
+    'toast.png': ['office-toast.jpg', isZh ? '冠天新辦公室開幕酒會' : 'Reception at the Crown Sky office opening'],
+    'gen_5734c89653_923491c031749afb.png': ['busduct.jpg', isZh ? '冠天電力安裝工程' : 'Crown Sky electrical installation'],
+    'gen_a2be35c460_08a34e92f4c18628.png': ['ahu-plant.jpg', isZh ? '鐵路車站屋宇裝備空氣處理設備' : 'Air handling equipment for railway station building services'],
+    'gen_54bec2570f_af50601a4d8c49e3.png': ['annual-backdrop.jpg', isZh ? '冠天週年晚宴佈景板' : 'Crown Sky anniversary gala backdrop'],
+    'gen_c545d13cac_5299a02c2cbcfad8.png': ['office-meeting.jpg', isZh ? '冠天辦公室會議區' : 'Crown Sky office meeting area'],
+    '1b4755a1-09db-40f1-9175-bff22ef427ce.png': ['office-meeting.jpg', isZh ? '冠天辦公室會議區' : 'Crown Sky office meeting area'],
+    'a0e5a73a-69b8-4d56-a9f2-b3f60810c1f8.png': ['otto-law.jpg', isZh ? '羅家俊（Otto Law）' : 'Otto Law'],
+    'e2e86c11-60db-4e58-81e0-33b78af928d1.png': ['otto-law.jpg', isZh ? '羅家俊（Otto Law），董事總經理' : 'Otto Law, Managing Director'],
     '71ce27b7-43bb-44a6-b559-c73566db322d.png': ['kan-leung.jpg', 'Kan Leung'],
     '1bf44496-aa49-476b-8bfc-83c4cd965901.png': ['keith-chow.jpg', 'Keith Chow'],
     '799aec1a-25ea-49db-838e-a456edd72f26.png': ['keith-chow.jpg', 'Keith Chow'],
     '5773b060-efac-4896-b8da-f0beeeaec1a3.png': ['bobo-li.jpg', 'Bobo Li'],
-    'fb53067c-0efe-4a8d-87ac-62392bb36761.png': ['crown-sky-colour.png', 'Crown Sky full colour logo'],
-    'e046e575-9fbe-4200-b64c-acad71927ebc.png': ['caring-construction.jpg', 'Caring Organisation in Construction'],
-    'crown-sky-logo.png': ['crown-sky-colour.png', 'Crown Sky full colour logo'],
-    '0727-Crown Sky ISO Logo.png': ['iso-accreditation.jpg', 'ISO 9001, ISO 14001 and ISO 45001 accreditation logos']
+    'fb53067c-0efe-4a8d-87ac-62392bb36761.png': ['crown-sky-colour.png', isZh ? '冠天工程彩色標誌' : 'Crown Sky full colour logo'],
+    'e046e575-9fbe-4200-b64c-acad71927ebc.png': ['caring-construction.jpg', isZh ? '建造業關愛機構' : 'Caring Organisation in Construction'],
+    'crown-sky-logo.png': ['crown-sky-colour.png', isZh ? '冠天工程彩色標誌' : 'Crown Sky full colour logo'],
+    '0727-Crown Sky ISO Logo.png': ['iso-accreditation.jpg', isZh ? 'ISO 9001、ISO 14001 及 ISO 45001 認證標誌' : 'ISO 9001, ISO 14001 and ISO 45001 accreditation logos']
   };
   function approveImage(img) {
     const src = decodeURIComponent(img.getAttribute('src') || '');
@@ -55,18 +59,18 @@
     }
   }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
   const campaigns = [
-    ['Heart caring.png', 'Heart Caring Charter'],
-    ['cpas-white.png', 'Construction Industry Integrity Charter 2.0'],
-    ['harmony.jpg', 'Harmony@Workplace Organisation — 融合職場機構'],
-    ['heart-caring-plus.jpg', 'Heart Caring Company Plus'],
-    ['joyful.jpg', 'Joyful@Healthy Workplace'],
-    ['outdoor-lighting.jpg', 'Energy Saving Charter on No Incandescent Light Bulbs'],
-    ['energy-saving.jpg', 'Energy Saving Charter 2026'],
-    ['mental-health.jpg', 'Mental Health Friendly Organisation'],
-    ['connected.jpg', 'Connected@Workplace Organisation'],
-    ['racial-diversity.jpg', 'Racial Diversity and Inclusion in the Workplace'],
-    ['caring-construction-trimmed.webp', '建造業關愛機構 — Caring Organisation in Construction'],
-    ['inclusive-organisation.jpg', '共融機構 — Inclusive Organisation']
+    ['Heart caring.png', isZh ? '心連心關愛約章' : 'Heart Caring Charter'],
+    ['cpas-white.png', isZh ? '建造業「誠建約章」2.0' : 'Construction Industry Integrity Charter 2.0'],
+    ['harmony.jpg', isZh ? '融合職場機構 — Harmony@Workplace Organisation' : 'Harmony@Workplace Organisation — 融合職場機構'],
+    ['heart-caring-plus.jpg', isZh ? '「心」關懷公司 Plus' : 'Heart Caring Company Plus'],
+    ['joyful.jpg', isZh ? '「好心情@健康工作間」約章' : 'Joyful@Healthy Workplace'],
+    ['outdoor-lighting.jpg', isZh ? '《戶外燈光約章》／「無鎢絲燈泡」節能約章' : 'Energy Saving Charter on No Incandescent Light Bulbs'],
+    ['energy-saving.jpg', isZh ? '《節能約章 2026》' : 'Energy Saving Charter 2026'],
+    ['mental-health.jpg', isZh ? '精神健康友善機構' : 'Mental Health Friendly Organisation'],
+    ['connected.jpg', isZh ? '同行職場機構 — Connected@Workplace Organisation' : 'Connected@Workplace Organisation'],
+    ['racial-diversity.jpg', isZh ? '職場種族多元共融' : 'Racial Diversity and Inclusion in the Workplace'],
+    ['caring-construction-trimmed.webp', isZh ? '建造業關愛機構 — Caring Organisation in Construction' : '建造業關愛機構 — Caring Organisation in Construction'],
+    ['inclusive-organisation.jpg', isZh ? '共融機構 — Inclusive Organisation' : '共融機構 — Inclusive Organisation']
   ];
   document.addEventListener('DOMContentLoaded', () => {
     scan(document.documentElement);
@@ -79,7 +83,7 @@
       const heading = document.createElement('h4');
       heading.id = 'campaigns-title';
       heading.className = 'campaign-logos-title';
-      heading.textContent = 'Our Campaigns & Commitments';
+      heading.textContent = isZh ? '我們的約章與承諾' : 'Our Campaigns & Commitments';
       const grid = document.createElement('div');
       grid.className = 'campaign-logos';
       campaigns.forEach(([src, alt]) => {
@@ -103,6 +107,19 @@
       section.append(heading, grid);
       iso.before(section);
     }
+    const mobileNav = document.querySelector('#mobile-menu nav');
+    if (mobileNav && !mobileNav.querySelector('.mobile-lang-switch')) {
+      const currentFile = decodeURIComponent(location.pathname.split('/').pop() || 'index.html') || 'index.html';
+      const encodedFile = encodeURIComponent(currentFile);
+      const langRow = document.createElement('div');
+      langRow.className = 'mobile-lang-switch flex items-center gap-3 pt-5 text-sm font-bold tracking-widest';
+      if (isZh) {
+        langRow.innerHTML = `<a href="../${encodedFile}" class="text-white/70 hover:text-white transition-colors">EN</a><span class="text-white/30">/</span><span class="text-accent" aria-current="page">繁體中文</span>`;
+      } else {
+        langRow.innerHTML = `<span class="text-accent" aria-current="page">EN</span><span class="text-white/30">/</span><a href="zh/${encodedFile}" class="text-white/70 hover:text-white transition-colors">繁體中文</a>`;
+      }
+      mobileNav.append(langRow);
+    }
     const whatsapp = document.querySelector('#footer-connect a[aria-label="WhatsApp"]');
     if (whatsapp) {
       whatsapp.setAttribute('aria-label', 'Instagram');
@@ -117,7 +134,7 @@
       const link = document.querySelector(`#footer-connect a[aria-label="${name}"]`);
       if (!link) return;
       link.href = url;
-      link.title = `Crown Sky Engineering Limited on ${name}`;
+      link.title = isZh ? `冠天工程有限公司 ${name}` : `Crown Sky Engineering Limited on ${name}`;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
     });

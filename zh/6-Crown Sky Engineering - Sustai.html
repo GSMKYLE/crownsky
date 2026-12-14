@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="../images/favicon-crown.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../site-content.css?v=20261215-1">
+  <script src="../site-content.js?v=20261215-1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>可持續發展 - 冠天</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&family=Maven+Pro:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { 'brand': '#0f3557', 'brand-dark': '#0a2740', 'brand-light': '#f4f6f8', 'accent': '#c9973f', 'ink': '#0f3557' } } }
+    };
+  </script>
+  <style>
+    :root {
+      --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      --font-hero: 'Maven Pro', var(--font-brand);
+    }
+    html, body { font-family: var(--font-brand); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    h1, h2, h3, h4, #hero, .font-hero { font-family: var(--font-hero); }
+    h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
+    h3, h4 { font-weight: 600; }
+    #hero h1 { font-weight: 500; letter-spacing: -0.025em; line-height: 1.04; }
+    #hero p { font-weight: 400; }
+
+    #header { transition: background-color .4s ease, box-shadow .4s ease, padding .4s ease; }
+    #header .hdr-text { color: #fff; transition: color .3s ease; }
+    #header .hdr-logo { filter: brightness(0) invert(1); height: 3rem; width: auto; transition: filter .3s ease, height .35s ease; }
+    @media (min-width: 1280px) { #header .hdr-logo { height: 4rem; } }
+    #header .hdr-tag { margin-top: 0.35rem; white-space: nowrap; }
+    #header .hdr-line { background: rgba(255,255,255,.25); }
+    #header.scrolled { background: #fff; box-shadow: 0 10px 30px -18px rgba(15,53,87,.35); }
+    #header.scrolled .hdr-text { color: #0f3557; }
+    #header.scrolled .hdr-logo { filter: none; height: 2.75rem; }
+    #header.scrolled .hdr-line { background: rgba(15,53,87,.15); }
+    .nav-link { position: relative; white-space: nowrap; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px; background: #c9973f; transition: width .3s ease; }
+    .nav-link:hover::after, .nav-link.is-current::after { width: 100%; }
+
+    .hero-img { animation: kenburns 12s ease-out forwards; }
+    @keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
+    .rise { opacity: 0; transform: translateY(30px); animation: rise 1.1s cubic-bezier(.22,1,.36,1) forwards; }
+    .rise-2 { animation-delay: .15s; } .rise-3 { animation-delay: .3s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+    .scroll-dot { animation: scrolldot 2s ease-in-out infinite; }
+    @keyframes scrolldot { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(44px); opacity: 0; } 100% { opacity: 0; } }
+
+    .arrow-link .arrow-line { width: 2.5rem; transition: width .35s ease; }
+    .arrow-link:hover .arrow-line { width: 4rem; }
+
+    .tab { color: #0f3557; border-color: rgba(15,53,87,.15); }
+    .tab:hover { border-color: #c9973f; }
+    .tab[aria-selected="true"] { background: #0f3557; color: #fff; border-color: #0f3557; }
+    .tab[aria-selected="true"] i { color: #c9973f; }
+    .panel { animation: fadeUp .5s cubic-bezier(.22,1,.36,1); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+    .opt span { display: flex; align-items: center; gap: .6rem; padding: .85rem 1rem; border: 1px solid rgba(15,53,87,.15); border-radius: 2px; background: #fff; font-weight: 700; font-size: .875rem; color: #0f3557; cursor: pointer; transition: all .2s ease; }
+    .opt span i { color: #c9973f; }
+    .opt span:hover { border-color: #c9973f; }
+    .opt input:checked + span { background: #0f3557; color: #fff; border-color: #0f3557; }
+    .opt input:focus-visible + span { box-shadow: 0 0 0 3px rgba(201,151,63,.35); }
+    .measure input:checked ~ .m-box { background: #0f3557; border-color: #0f3557; }
+    .measure input:checked ~ .m-box i { opacity: 1; }
+    .measure:has(input:checked) { border-color: #c9973f; }
+
+    /* Page navigator */
+    .pn-link { position: relative; }
+    .pn-link::after { content: ''; position: absolute; left: 1rem; right: 1rem; bottom: 0; height: 2px; background: #c9973f; transform: scaleX(0); transition: transform .3s ease; }
+    .pn-link.active { color: #0f3557; }
+    #pn-links { justify-content: space-between; }
+    @media (min-width: 1024px) { .pn-link { padding-left: .75rem !important; padding-right: .75rem !important; } .pn-link::after { left: .75rem; right: .75rem; } }
+    .pn-link.active .pn-num { color: #c9973f; }
+    .pn-link.active::after { transform: scaleX(1); }
+    section[id] { scroll-margin-top: 140px; }
+
+    /* News filter */
+    .news-chip { color: #0f3557; border-color: rgba(15,53,87,.15); }
+    .news-chip:hover { border-color: #c9973f; }
+    .news-chip[aria-pressed="true"] { background: #0f3557; color: #fff; border-color: #0f3557; }
+    .news-row.is-hidden { display: none; }
+    .news-row { animation: fadeUp .45s cubic-bezier(.22,1,.36,1); }
+
+    .partner-tile { transition: background-color .3s ease; }
+    .partner-tile:hover { background: #f4f6f8; }
+    .partner-tile:hover .p-mark { color: #0f3557; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-white text-ink overflow-x-hidden selection:bg-accent selection:text-white">
+
+  <!-- Header -->
+  <header id="header" class="fixed top-0 inset-x-0 z-50 py-2.5">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 flex items-center justify-between">
+      <a href="11-Crown%20Sky%20Engineering%20-%20Home%20E.html" class="hdr-brand flex flex-col items-center shrink-0">
+        <img src="../images/crown-sky-logo.png" alt="冠天" class="hdr-logo">
+        <span class="hdr-tag text-[10px] xl:text-[11px] font-bold tracking-[0.18em] uppercase text-accent">冠天工程有限公司</span>
+      </a>
+      <nav class="hidden xl:flex items-center gap-3 2xl:gap-5">
+        <div class="relative group">
+        <a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 py-2">關於冠天 <i class="fa-solid fa-chevron-down text-[9px] opacity-70 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"></i></a>
+        <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-200 z-[70]">
+          <div class="bg-white rounded-sm shadow-xl border border-brand/10 py-2">
+            <a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">公司簡介</a>
+            <a href="1-Crown%20Sky%20Engineering%20-%20About.html#values" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">核心價值</a>
+            <a href="1-Crown%20Sky%20Engineering%20-%20About.html#leadership" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">管理層致辭</a>
+            <a href="10-Crown%20Sky%20Engineering%20-%20Leader.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">領導團隊</a>
+            <a href="2-Crown%20Sky%20Engineering%20-%20Awards.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">獎項與認可</a>
+            <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html#partners" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">策略夥伴</a>
+            <a href="3-Crown%20Sky%20Engineering%20-%20Compan.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">公司里程碑</a>
+          </div>
+        </div>
+      </div>
+        <a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">專業服務</a>
+        <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">工程項目</a>
+        <a href="12-Crown%20Sky%20Engineering%20-%20News%20a.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">最新動態</a>
+        <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap is-current">可持續發展</a>
+        <a href="8-Crown%20Sky%20Engineering%20-%20Career.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">加入我們</a>
+        <span class="hdr-line w-px h-5 shrink-0"></span>
+        <div class="hdr-text text-[12px] font-bold tracking-widest flex items-center gap-2 shrink-0"><a href="../6-Crown%20Sky%20Engineering%20-%20Sustai.html" lang="en" class="opacity-70 hover:opacity-100">EN</a><span class="opacity-40">/</span><a href="#" class="text-accent" aria-current="page">繁</a></div>
+        <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="bg-accent text-white px-4 2xl:px-5 py-2.5 rounded-sm text-[12px] 2xl:text-[13px] font-bold hover:bg-brand transition-colors whitespace-nowrap shrink-0">聯絡我們</a>
+      </nav>
+      <button id="menu-btn" class="xl:hidden hdr-text w-11 h-11 inline-flex items-center justify-center text-xl shrink-0" aria-label="開啟選單"><i class="fa-solid fa-bars-staggered"></i></button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-[60] bg-brand-dark text-white px-6 py-6 hidden flex-col">
+    <div class="flex items-center justify-between">
+      <span class="text-xl font-extrabold tracking-tighter">冠天</span>
+      <button id="menu-close" class="text-2xl" aria-label="關閉選單"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="mt-6 flex-1 overflow-y-auto flex flex-col font-hero pb-8">
+      <div class="border-b border-white/10 pb-3 mb-2">
+        <p class="pt-1 text-[11px] font-bold uppercase tracking-[0.22em] text-accent">本頁目錄</p>
+        <ul class="mt-1">
+          <li><a href="#commitment" class="mobile-link block py-2 text-[15px] text-white/80">我們的承諾</a></li>
+          <li><a href="#pillars" class="mobile-link block py-2 text-[15px] text-white/80">OROKO</a></li>
+          <li><a href="#calculator" class="mobile-link block py-2 text-[15px] text-white/80">廢物數據</a></li>
+          <li><a href="#roadmap" class="mobile-link block py-2 text-[15px] text-white/80">發展路線圖</a></li>
+          <li><a href="#governance" class="mobile-link block py-2 text-[15px] text-white/80">系統管治</a></li>
+          <li><a href="#case-studies" class="mobile-link block py-2 text-[15px] text-white/80">數據儀表板</a></li>
+          <li><a href="#sus-news" class="mobile-link block py-2 text-[15px] text-white/80">最新資訊</a></li>
+        </ul>
+      </div>
+      <div class="border-b border-white/10">
+        <button type="button" class="nav-acc w-full flex items-center justify-between py-3.5 text-left text-lg font-semibold text-white" aria-expanded="false">
+          <span>關於冠天</span>
+          <i class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+        </button>
+        <div class="nav-acc-panel hidden flex-col pb-3 pl-4 ml-1 border-l border-accent/40">
+          <a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="mobile-link block py-2 text-[15px] text-white/75">公司簡介</a>
+          <a href="1-Crown%20Sky%20Engineering%20-%20About.html#values" class="mobile-link block py-2 text-[15px] text-white/75">核心價值</a>
+          <a href="1-Crown%20Sky%20Engineering%20-%20About.html#leadership" class="mobile-link block py-2 text-[15px] text-white/75">管理層致辭</a>
+          <a href="10-Crown%20Sky%20Engineering%20-%20Leader.html" class="mobile-link block py-2 text-[15px] text-white/75">領導團隊</a>
+          <a href="2-Crown%20Sky%20Engineering%20-%20Awards.html" class="mobile-link block py-2 text-[15px] text-white/75">獎項與認可</a>
+          <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html#partners" class="mobile-link block py-2 text-[15px] text-white/75">策略夥伴</a>
+          <a href="3-Crown%20Sky%20Engineering%20-%20Compan.html" class="mobile-link block py-2 text-[15px] text-white/75">公司里程碑</a>
+        </div>
+      </div>
+      <a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">專業服務</a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">工程項目</a>
+      <a href="12-Crown%20Sky%20Engineering%20-%20News%20a.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">最新動態</a>
+      <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-accent">可持續發展</a>
+      <a href="8-Crown%20Sky%20Engineering%20-%20Career.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">加入我們</a>
+      <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-accent">聯絡我們</a>
+    </nav>
+  </div>
+
+  <!-- Hero -->
+  <section id="hero" class="relative h-[640px] md:h-[760px] overflow-hidden bg-brand-dark">
+    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_14457c9257_34b42837c9dccfbd.png" alt="附有水滴的綠葉特寫" class="hero-img absolute inset-0 w-full h-full object-cover opacity-70">
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/45 to-brand-dark/30"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/40 to-transparent"></div>
+
+    <div class="relative z-10 h-full w-full max-w-[1440px] mx-auto px-6 lg:px-14 flex flex-col justify-end pb-14 md:pb-20">
+      <nav class="rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="導覽路徑">
+        <a href="11-Crown%20Sky%20Engineering%20-%20Home%20E.html" class="hover:text-white">首頁</a><i class="fa-solid fa-chevron-right text-[9px]"></i><span class="text-accent">可持續發展</span>
+      </nav>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-8">
+          <span class="rise inline-flex items-center gap-4 text-accent font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-7"><span class="w-10 h-px bg-accent"></span>可持續發展</span>
+          <h1 class="rise rise-2 text-5xl sm:text-6xl md:text-7xl xl:text-[5.25rem] text-white">建設更潔淨、<span class="text-accent">更具韌性</span>的社區。</h1>
+        </div>
+        <div class="lg:col-span-4 rise rise-3">
+          <p class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">我們將業務目標與聯合國可持續發展目標接軌，並積極響應《香港氣候行動藍圖 2030+》。</p>
+          <div class="flex flex-wrap gap-3 mt-7">
+      <a href="#commitment" class="inline-flex items-center gap-3 bg-white text-brand px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-accent hover:text-white transition-colors">我們的方法</a>
+      <a href="#pillars" class="inline-flex items-center gap-3 border border-white/30 text-white px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-white/10 transition-colors">OROKO</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="page-nav" class="mt-12 md:mt-16 pt-6 border-t border-white/15 flex items-end justify-end gap-8">
+        <div class="hidden flex-1 gap-x-8 gap-y-3 overflow-x-auto text-xs font-bold tracking-widest uppercase">
+          <a href="#commitment" class="shrink-0 flex items-center gap-3 text-white/60 hover:text-white"><span class="text-accent">01</span>承諾願景</a>
+          <a href="#pillars" class="shrink-0 flex items-center gap-3 text-white/60 hover:text-white"><span class="text-accent">02</span>OROKO</a>
+          <a href="#case-studies" class="shrink-0 flex items-center gap-3 text-white/60 hover:text-white"><span class="text-accent">03</span>儀表板</a>
+          <a href="#footprint" class="shrink-0 flex items-center gap-3 text-white/60 hover:text-white"><span class="text-accent">04</span>數據概覽</a>
+          <a href="#calculator" class="shrink-0 flex items-center gap-3 text-white/60 hover:text-white"><span class="text-accent">05</span>廢物數據</a>
+          <a href="#roadmap" class="shrink-0 flex items-center gap-3 text-white/60 hover:text-white"><span class="text-accent">06</span>路線圖</a>
+          <a href="#governance" class="shrink-0 flex items-center gap-3 text-white/60 hover:text-white"><span class="text-accent">07</span>系統管治</a>
+          <a href="#sus-news" class="shrink-0 flex items-center gap-3 text-white/60 hover:text-white"><span class="text-accent">08</span>最新資訊</a>
+        </div>
+        <a href="#commitment" class="hidden md:flex flex-col items-center gap-3 text-white/60 hover:text-white">
+          <span class="text-[10px] font-bold tracking-[0.3em] uppercase">向下瀏覽</span>
+          <span class="relative w-px h-14 bg-white/25 overflow-hidden"><span class="scroll-dot absolute top-0 left-0 w-px h-3 bg-accent"></span></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky page navigator -->
+  <nav id="page-navigator" class="sticky top-[64px] z-40 bg-white/95 backdrop-blur border-b border-brand/10" aria-label="本頁目錄">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 flex items-center gap-6">
+      <span class="hidden 2xl:inline-flex items-center gap-3 shrink-0 text-[11px] font-bold uppercase tracking-[0.3em] text-ink/45 py-5 pr-6 border-r border-brand/10"><i class="fa-solid fa-list-ul text-accent"></i>本頁目錄</span>
+      <div id="pn-links" class="flex-1 flex items-stretch gap-1 overflow-x-auto no-scrollbar">
+        <a href="#commitment" class="pn-link shrink-0 flex items-center gap-2.5 px-4 py-5 text-[13px] font-bold text-brand/55 hover:text-brand transition-colors"><span class="pn-num text-[11px] text-brand/30">01</span>承諾願景</a>
+        <a href="#pillars" class="pn-link shrink-0 flex items-center gap-2.5 px-4 py-5 text-[13px] font-bold text-brand/55 hover:text-brand transition-colors"><span class="pn-num text-[11px] text-brand/30">02</span>OROKO</a>
+        <a href="#case-studies" class="pn-link shrink-0 flex items-center gap-2.5 px-4 py-5 text-[13px] font-bold text-brand/55 hover:text-brand transition-colors"><span class="pn-num text-[11px] text-brand/30">03</span>儀表板</a>
+        <a href="#footprint" class="pn-link shrink-0 flex items-center gap-2.5 px-4 py-5 text-[13px] font-bold text-brand/55 hover:text-brand transition-colors"><span class="pn-num text-[11px] text-brand/30">04</span>數據概覽</a>
+        <a href="#calculator" class="pn-link shrink-0 flex items-center gap-2.5 px-4 py-5 text-[13px] font-bold text-brand/55 hover:text-brand transition-colors"><span class="pn-num text-[11px] text-brand/30">05</span>廢物數據</a>
+        <a href="#roadmap" class="pn-link shrink-0 flex items-center gap-2.5 px-4 py-5 text-[13px] font-bold text-brand/55 hover:text-brand transition-colors"><span class="pn-num text-[11px] text-brand/30">06</span>路線圖</a>
+        <a href="#governance" class="pn-link shrink-0 flex items-center gap-2.5 px-4 py-5 text-[13px] font-bold text-brand/55 hover:text-brand transition-colors"><span class="pn-num text-[11px] text-brand/30">07</span>系統管治</a>
+        <a href="#sus-news" class="pn-link shrink-0 flex items-center gap-2.5 px-4 py-5 text-[13px] font-bold text-brand/55 hover:text-brand transition-colors"><span class="pn-num text-[11px] text-brand/30">08</span>最新資訊</a>
+      </div>
+      <a href="#calculator" class="hidden md:inline-flex shrink-0 items-center gap-2 bg-accent text-white px-5 py-2.5 rounded-sm text-[13px] font-bold hover:bg-brand transition-colors"><i class="fa-solid fa-chart-pie"></i>廢物數據</a>
+    </div>
+    <div class="h-[2px] bg-brand/5"><div id="pn-progress" class="h-full bg-accent w-0 transition-[width] duration-150"></div></div>
+  </nav>
+
+  <!-- Commitment -->
+  <section id="commitment" class="py-24 md:py-36 bg-white scroll-mt-20">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-start">
+      <div class="lg:col-span-5">
+        <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>我們的承諾</span>
+        <h2 class="text-4xl md:text-5xl text-brand leading-[1.1]">可持續發展是我們使命的核心。</h2>
+        <p class="text-ink/70 text-lg leading-relaxed mt-8">我們透過<span class="text-brand font-bold">雙軌策略</span>，將業務目標與聯合國可持續發展目標接軌，並積極支持《香港氣候行動藍圖 2030+》。</p>
+      </div>
+      <div class="lg:col-span-7">
+        <div role="tablist" aria-label="氣候策略" class="flex gap-2 mb-6">
+          <button role="tab" id="tab-mit" aria-selected="true" aria-controls="panel-mit" class="tab inline-flex items-center gap-3 px-6 py-3.5 rounded-sm border text-sm font-bold transition-colors"><i class="fa-solid fa-leaf text-accent"></i>氣候行動</button>
+          <button role="tab" id="tab-ada" aria-selected="false" aria-controls="panel-ada" class="tab inline-flex items-center gap-3 px-6 py-3.5 rounded-sm border text-sm font-bold transition-colors"><i class="fa-solid fa-recycle text-accent"></i>廢物管理</button>
+        </div>
+        <div id="panel-mit" role="tabpanel" aria-labelledby="tab-mit" class="panel bg-brand-light rounded-sm p-8 md:p-10">
+          <div class="flex items-start gap-6">
+            <span class="w-14 h-14 shrink-0 rounded-sm bg-brand text-accent flex items-center justify-center text-xl"><i class="fa-solid fa-leaf"></i></span>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent">策略一 · 氣候行動</p>
+              <h3 class="text-2xl md:text-3xl text-brand mt-2">助力香港實現 2030 年減碳目標</h3>
+              <p class="text-ink/70 mt-3 leading-relaxed">我們致力提升能源效益並降低營運碳足跡，協助香港達成 2030 年減碳目標。</p>
+            </div>
+          </div>
+          <ul class="mt-8 border-t border-brand/10">
+            <li class="flex items-center justify-between py-4 border-b border-brand/10"><span class="font-semibold text-brand flex items-center gap-3"><i class="fa-solid fa-check text-accent"></i>聯合國可持續發展目標（UN SDGs）</span><span class="text-accent text-sm font-bold">01</span></li>
+            <li class="flex items-center justify-between py-4 border-b border-brand/10"><span class="font-semibold text-brand flex items-center gap-3"><i class="fa-solid fa-check text-accent"></i>《香港氣候行動藍圖 2030+》</span><span class="text-accent text-sm font-bold">02</span></li>
+            <li class="flex items-center justify-between py-4 border-b border-brand/10"><span class="font-semibold text-brand flex items-center gap-3"><i class="fa-solid fa-check text-accent"></i>能源效益提升</span><span class="text-accent text-sm font-bold">03</span></li>
+            <li class="flex items-center justify-between py-4"><span class="font-semibold text-brand flex items-center gap-3"><i class="fa-solid fa-check text-accent"></i>減低營運碳足跡</span><span class="text-accent text-sm font-bold">04</span></li>
+          </ul>
+        </div>
+        <div id="panel-ada" role="tabpanel" aria-labelledby="tab-ada" class="panel bg-brand-dark text-white rounded-sm p-8 md:p-10" hidden>
+          <div class="flex items-start gap-6">
+            <span class="w-14 h-14 shrink-0 rounded-sm bg-white/10 text-accent flex items-center justify-center text-xl"><i class="fa-solid fa-recycle"></i></span>
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent">策略二 · 廢物管理</p>
+              <h3 class="text-2xl md:text-3xl mt-2">運用 OROKO 管理建築廢物</h3>
+              <p class="text-white/70 mt-3 leading-relaxed">OROKO 支援我們在各施工活動中規劃並落實環境管理計劃。</p>
+            </div>
+          </div>
+          <ul class="mt-8 border-t border-white/15">
+            <li class="flex items-center justify-between py-4 border-b border-white/15"><span class="font-semibold flex items-center gap-3"><i class="fa-solid fa-check text-accent"></i>收集建築廢物數據</span><span class="text-accent text-sm font-bold">01</span></li>
+            <li class="flex items-center justify-between py-4 border-b border-white/15"><span class="font-semibold flex items-center gap-3"><i class="fa-solid fa-check text-accent"></i>集中儲存於單一資料庫</span><span class="text-accent text-sm font-bold">02</span></li>
+            <li class="flex items-center justify-between py-4 border-b border-white/15"><span class="font-semibold flex items-center gap-3"><i class="fa-solid fa-check text-accent"></i>數據分析及匯報</span><span class="text-accent text-sm font-bold">03</span></li>
+            <li class="flex items-center justify-between py-4"><span class="font-semibold flex items-center gap-3"><i class="fa-solid fa-check text-accent"></i>本地技術支援與指導</span><span class="text-accent text-sm font-bold">04</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pillars -->
+  <section id="pillars" class="py-24 md:py-32 bg-brand-light scroll-mt-20">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>OROKO</span>
+          <h2 class="text-4xl md:text-6xl text-brand leading-[1.05]">我們如何管理<br>建築廢物。</h2>
+        </div>
+      </div>
+
+      <article id="pillar-01" class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div class="lg:col-span-7 relative">
+          <div class="overflow-hidden rounded-sm bg-white">
+            <img src="../Sustainability/SaaS.png" alt="雲端 SaaS 建築廢物管理方案" class="w-full aspect-[16/10] object-cover hover:scale-105 transition-transform duration-1000">
+          </div>
+          <div class="absolute -bottom-8 right-6 md:right-10 bg-brand text-white px-8 py-6 rounded-sm shadow-2xl">
+            <div class="text-4xl text-accent leading-none font-hero" style="font-weight: 600;">SaaS</div>
+            <div class="text-[11px] font-bold tracking-[0.25em] uppercase text-white/60 mt-2">雲端平台</div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 pt-8 lg:pt-0">
+          <div class="flex items-center gap-4"><span class="text-sm font-bold text-accent">01</span><span class="h-px flex-1 bg-brand/15"></span></div>
+          <h3 class="text-3xl md:text-4xl text-brand mt-5">雲端建築廢物管理</h3>
+          <p class="text-ink/70 text-lg leading-relaxed mt-5">OROKO 是一款雲端軟件即服務（SaaS）方案，協助我們高效管理工地建築廢物，兼具操作簡便、安全、可擴展及可靠穩定的優勢。</p>
+          <a href="#calculator" class="arrow-link inline-flex items-center gap-4 text-brand font-bold mt-8">查看數據儀表板 <span class="arrow-line h-[2px] bg-accent"></span></a>
+        </div>
+      </article>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-20 md:mt-24">
+        <article id="pillar-02" class="lg:col-span-5 relative overflow-hidden rounded-sm bg-brand-dark text-white p-8 md:p-10 flex flex-col">
+          <img src="../Sustainability/SingleRepository.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-30">
+          <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/85 to-brand-dark/45"></div>
+          <div class="relative flex items-center justify-between">
+            <span class="text-sm font-bold text-accent">02</span>
+            <span class="w-12 h-12 rounded-sm bg-white/10 text-accent flex items-center justify-center text-lg"><i class="fa-solid fa-database"></i></span>
+          </div>
+          <div class="relative mt-auto pt-24">
+            <h3 class="text-2xl md:text-3xl leading-tight">單一集中資料庫</h3>
+            <p class="text-white/70 mt-4 leading-relaxed">將建築廢物數據的收集、儲存、分析與報告整合於同一平台處理。</p>
+            <div class="mt-6 flex flex-wrap gap-2">
+              <span class="px-3 py-1.5 bg-white/10 border border-white/15 rounded-sm text-xs font-bold">收集</span>
+              <span class="px-3 py-1.5 bg-white/10 border border-white/15 rounded-sm text-xs font-bold">儲存</span>
+              <span class="px-3 py-1.5 bg-white/10 border border-white/15 rounded-sm text-xs font-bold">分析</span>
+              <span class="px-3 py-1.5 bg-accent rounded-sm text-xs font-bold">報告</span>
+            </div>
+          </div>
+        </article>
+        <article id="pillar-03" class="lg:col-span-7 group">
+          <div class="overflow-hidden rounded-sm aspect-[16/9] bg-[#f7f7f8]">
+            <img src="../Sustainability/Mobile2.jpg" alt="OROKO 流動裝置廢物數據儀表板" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-1000">
+          </div>
+          <div class="grid grid-cols-[auto_1fr] gap-6 pt-6 pb-6 border-b border-brand/15">
+            <span class="text-sm font-bold text-accent pt-1">03</span>
+            <div>
+              <h3 class="text-2xl md:text-3xl text-brand">跨裝置存取及本地支援</h3>
+              <p class="text-ink/65 mt-3 leading-relaxed">只要連接互聯網，即可隨時隨地透過任何裝置登入 OROKO；系統亦提供本地支援及使用指導。</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Case studies carousel -->
+  <section id="case-studies" class="py-24 md:py-32 bg-white overflow-hidden">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-14">
+        <div>
+          <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>OROKO 實踐應用</span>
+          <h2 class="text-4xl md:text-6xl text-brand leading-[1.05]">廢物數據，<br>一目了然。</h2>
+          <p class="text-ink/65 text-lg mt-5 max-w-xl leading-relaxed">以下數據均取自 OROKO 建築廢物管理儀表板。</p>
+        </div>
+        <div class="flex items-center gap-6">
+          <span class="text-sm font-bold text-brand tabular-nums"><span id="cs-current" class="text-accent">01</span> / 05</span>
+          <div class="flex gap-3">
+            <button id="cs-prev" class="w-14 h-14 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors" aria-label="上一項實例"><i class="fa-solid fa-arrow-left"></i></button>
+            <button id="cs-next" class="w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center hover:bg-accent transition-colors" aria-label="下一項實例"><i class="fa-solid fa-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="cs-track" class="flex gap-6 md:gap-8 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth px-6 lg:px-14 scroll-pl-6 lg:scroll-pl-14">
+      <article class="cs-card snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3] bg-white">
+          <img src="../Sustainability/Dashboard.png" alt="OROKO 建築廢物數據儀表板" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-chart-pie text-accent"></i>儀表板</span>
+          <div class="absolute bottom-4 right-4 bg-brand text-white rounded-sm px-4 py-3 text-right"><div class="text-2xl text-accent leading-none font-hero" style="font-weight: 600;">2,529.56</div><div class="text-[10px] font-bold uppercase tracking-widest text-white/60 mt-1">總廢物量（公噸）</div></div>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 pb-6 border-b border-brand/15">
+          <div><p class="text-accent font-bold text-[11px] uppercase tracking-[0.25em]">廢物儀表板</p><h3 class="text-2xl text-brand mt-2">已記錄總廢物量</h3><p class="text-ink/60 mt-1">分流率 21.83%，堆填率 78.17%。</p></div>
+          <a href="#calculator" class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand hover:bg-accent hover:border-accent hover:text-white transition-colors" aria-label="廢物數據"><i class="fa-solid fa-arrow-right -rotate-45"></i></a>
+        </div>
+      </article>
+      <article class="cs-card snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3] bg-[#f7f7f8]">
+          <img src="../Sustainability/Mobile2.jpg" alt="OROKO 流動裝置廢物分佈圖表" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-mobile-screen text-accent"></i>跨裝置</span>
+          <div class="absolute bottom-4 right-4 bg-brand text-white rounded-sm px-4 py-3 text-right"><div class="text-2xl text-accent leading-none font-hero" style="font-weight: 600;">21.83%</div><div class="text-[10px] font-bold uppercase tracking-widest text-white/60 mt-1">分流率</div></div>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 pb-6 border-b border-brand/15">
+          <div><p class="text-accent font-bold text-[11px] uppercase tracking-[0.25em]">流動平台</p><h3 class="text-2xl text-brand mt-2">隨時隨地查閱廢物分佈</h3><p class="text-ink/60 mt-1">於任何具備網絡連線的地點及裝置均可即時查閱。</p></div>
+          <a href="#pillars" class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand hover:bg-accent hover:border-accent hover:text-white transition-colors" aria-label="OROKO"><i class="fa-solid fa-arrow-right -rotate-45"></i></a>
+        </div>
+      </article>
+      <article class="cs-card snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3] bg-white">
+          <img src="../Sustainability/SingleRepository.jpg" alt="廢物數據單一資料庫" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-database text-accent"></i>資料庫</span>
+          <div class="absolute bottom-4 right-4 bg-brand text-white rounded-sm px-4 py-3 text-right"><div class="text-2xl text-accent leading-none font-hero" style="font-weight: 600;">19.69%</div><div class="text-[10px] font-bold uppercase tracking-widest text-white/60 mt-1">回收率</div></div>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 pb-6 border-b border-brand/15">
+          <div><p class="text-accent font-bold text-[11px] uppercase tracking-[0.25em]">單一紀錄</p><h3 class="text-2xl text-brand mt-2">收集、儲存、分析、報告</h3><p class="text-ink/60 mt-1">所有建築廢物數據集中保存於同一資料庫。</p></div>
+          <a href="#pillars" class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand hover:bg-accent hover:border-accent hover:text-white transition-colors" aria-label="資料庫"><i class="fa-solid fa-arrow-right -rotate-45"></i></a>
+        </div>
+      </article>
+      <article class="cs-card snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3] bg-white">
+          <img src="../Sustainability/Screenshot-pm.jpg" alt="OROKO 工程項目工地管理介面" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-table-list text-accent"></i>項目管理</span>
+          <div class="absolute bottom-4 right-4 bg-brand text-white rounded-sm px-4 py-3 text-right"><div class="text-2xl text-accent leading-none font-hero" style="font-weight: 600;">2.08%</div><div class="text-[10px] font-bold uppercase tracking-widest text-white/60 mt-1">重用率</div></div>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 pb-6 border-b border-brand/15">
+          <div><p class="text-accent font-bold text-[11px] uppercase tracking-[0.25em]">數據匯報</p><h3 class="text-2xl text-brand mt-2">按工程項目劃分廢物報告</h3><p class="text-ink/60 mt-1">儀表板顯示重用節省金額達 $168,516.00。</p></div>
+          <a href="#calculator" class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand hover:bg-accent hover:border-accent hover:text-white transition-colors" aria-label="數據匯報"><i class="fa-solid fa-arrow-right -rotate-45"></i></a>
+        </div>
+      </article>
+      <article class="cs-card snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group">
+        <div class="relative overflow-hidden rounded-sm aspect-[4/3] bg-white">
+          <img src="../Sustainability/oroko-logo-stacked-full-color-rgb-900px-w-72ppi.png" alt="OROKO" class="w-full h-full object-contain p-10 group-hover:scale-105 transition-transform duration-1000">
+          <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-leaf text-accent"></i>OROKO</span>
+          <div class="absolute bottom-4 right-4 bg-brand text-white rounded-sm px-4 py-3 text-right"><div class="text-2xl text-accent leading-none font-hero" style="font-weight: 600;">$168k</div><div class="text-[10px] font-bold uppercase tracking-widest text-white/60 mt-1">重用節省金額</div></div>
+        </div>
+        <div class="flex items-start justify-between gap-6 pt-6 pb-6 border-b border-brand/15">
+          <div><p class="text-accent font-bold text-[11px] uppercase tracking-[0.25em]">系統平台</p><h3 class="text-2xl text-brand mt-2">安全、可擴展、可靠</h3><p class="text-ink/60 mt-1">提供本地支援與指導，協助團隊有效善用 OROKO。</p></div>
+          <a href="#governance" class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand hover:bg-accent hover:border-accent hover:text-white transition-colors" aria-label="系統平台"><i class="fa-solid fa-arrow-right -rotate-45"></i></a>
+        </div>
+      </article>
+      <div class="shrink-0 w-2 md:w-8"></div>
+    </div>
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 mt-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+      <div class="w-full sm:max-w-md h-[2px] bg-brand/10"><div id="cs-bar" class="h-full bg-accent w-1/5 transition-all duration-500"></div></div>
+      <a href="#calculator" class="arrow-link inline-flex items-center gap-4 text-brand font-bold">查看廢物統計數據 <span class="arrow-line h-[2px] bg-accent"></span></a>
+    </div>
+  </section>
+
+  <!-- Footprint stats -->
+  <section id="footprint" class="bg-white border-b border-brand/10 scroll-mt-20">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 pt-20 md:pt-24">
+      <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>數據實證</span>
+      <h2 class="text-4xl md:text-5xl text-brand leading-[1.1]">OROKO 儀表板實時統計。</h2>
+    </div>
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-2 lg:grid-cols-4 mt-10">
+      <div class="py-12 md:py-16 pr-6 border-r border-t border-brand/10">
+        <div class="text-5xl max-[374px]:text-3xl lg:text-6xl text-brand font-hero" style="font-weight: 600;">2,529<span class="text-accent text-3xl max-[374px]:text-xl">公噸</span></div>
+        <div class="text-[11px] font-bold text-accent tracking-[0.25em] uppercase mt-3">總廢物量</div>
+        <p class="text-sm text-ink/55 mt-2">OROKO 儀表板記錄共 2,529.56 公噸</p>
+      </div>
+      <div class="py-12 md:py-16 px-6 lg:border-r border-t border-brand/10">
+        <div class="text-5xl max-[374px]:text-3xl lg:text-6xl text-brand font-hero" style="font-weight: 600;">21.83<span class="text-accent">%</span></div>
+        <div class="text-[11px] font-bold text-accent tracking-[0.25em] uppercase mt-3">分流率</div>
+        <p class="text-sm text-ink/55 mt-2">堆填率為 78.17%</p>
+      </div>
+      <div class="py-12 md:py-16 pr-6 lg:px-6 border-r border-t border-brand/10">
+        <div class="text-5xl max-[374px]:text-3xl lg:text-6xl text-brand font-hero" style="font-weight: 600;">19.69<span class="text-accent">%</span></div>
+        <div class="text-[11px] font-bold text-accent tracking-[0.25em] uppercase mt-3">回收率</div>
+        <p class="text-sm text-ink/55 mt-2">重用率為 2.08%</p>
+      </div>
+      <div class="py-12 md:py-16 px-6 border-t-2 border-accent">
+        <div class="text-5xl max-[374px]:text-3xl lg:text-6xl text-accent font-hero" style="font-weight: 600;">$168k</div>
+        <div class="text-[11px] font-bold text-accent tracking-[0.25em] uppercase mt-3">重用節省金額</div>
+        <p class="text-sm text-ink/55 mt-2">儀表板顯示節省 $168,516.00</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section id="calculator" class="py-24 md:py-32 bg-white scroll-mt-20">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>廢物數據</span>
+          <h2 class="text-4xl md:text-5xl text-brand leading-[1.1]">儀表板數據報告一覽。</h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-ink/65 text-lg leading-relaxed">OROKO 於單一資料庫中全面收集、儲存、分析並匯報建築廢物數據。</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-5 bg-brand-light rounded-sm p-7 md:p-9">
+          <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-ink/55 mb-4"><span class="text-accent">01</span> · 儀表板總計</p>
+          <ul class="border-t border-brand/10">
+            <li class="flex items-center justify-between py-4 border-b border-brand/10"><span class="font-semibold text-brand">總廢物量</span><span class="text-accent font-bold tabular-nums">2,529.56 公噸</span></li>
+            <li class="flex items-center justify-between py-4 border-b border-brand/10"><span class="font-semibold text-brand">分流率</span><span class="text-accent font-bold tabular-nums">21.83%</span></li>
+            <li class="flex items-center justify-between py-4 border-b border-brand/10"><span class="font-semibold text-brand">堆填率</span><span class="text-accent font-bold tabular-nums">78.17%</span></li>
+            <li class="flex items-center justify-between py-4 border-b border-brand/10"><span class="font-semibold text-brand">回收率</span><span class="text-accent font-bold tabular-nums">19.69%</span></li>
+            <li class="flex items-center justify-between py-4 border-b border-brand/10"><span class="font-semibold text-brand">重用率</span><span class="text-accent font-bold tabular-nums">2.08%</span></li>
+            <li class="flex items-center justify-between py-4"><span class="font-semibold text-brand">重用節省金額</span><span class="text-accent font-bold tabular-nums">$168,516</span></li>
+          </ul>
+        </div>
+
+        <div class="lg:col-span-7 relative overflow-hidden bg-brand-dark text-white rounded-sm p-8 md:p-12">
+          <img src="../Sustainability/Dashboard.png" alt="OROKO 建築廢物數據儀表板" class="absolute inset-0 w-full h-full object-cover opacity-20">
+          <div class="absolute inset-0 bg-brand-dark/80"></div>
+          <div class="relative">
+            <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent">總廢物量</p>
+            <p class="mt-4 flex flex-wrap items-end gap-x-4 gap-y-1"><span class="text-7xl md:text-[6.5rem] tabular-nums leading-none font-hero" style="font-weight: 600;">2,529.56</span><span class="text-xl font-bold text-accent pb-3">公噸</span></p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 mt-10 border-t border-white/15">
+              <div class="py-6 sm:pr-6 sm:border-r border-white/15"><p class="text-[11px] font-bold uppercase tracking-[0.25em] text-white/50">分流比例</p><p class="text-3xl mt-2 tabular-nums font-hero" style="font-weight: 600;">21.83%</p><p class="text-xs text-white/50">佔總記錄廢物量</p></div>
+              <div class="py-6 sm:px-6 sm:border-r border-white/15"><p class="text-[11px] font-bold uppercase tracking-[0.25em] text-white/50">回收處理</p><p class="text-3xl mt-2 tabular-nums font-hero" style="font-weight: 600;">19.69%</p><p class="text-xs text-white/50">回收率</p></div>
+              <div class="py-6 sm:pl-6"><p class="text-[11px] font-bold uppercase tracking-[0.25em] text-white/50">重用節省金額</p><p class="text-3xl mt-2 tabular-nums font-hero" style="font-weight: 600;">$168,516</p><p class="text-xs text-white/50">重用率 2.08%</p></div>
+            </div>
+            <div class="mt-6 space-y-5">
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-2"><span class="text-white/70">堆填處置</span><span class="tabular-nums">78.17%</span></div>
+                <div class="h-3 bg-white/10 rounded-sm"><div class="h-full bg-white/35 rounded-sm" style="width:78.17%"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-2"><span class="text-white/70">分流處理</span><span class="tabular-nums text-accent">21.83%</span></div>
+                <div class="h-3 bg-white/10 rounded-sm"><div class="h-full bg-accent rounded-sm" style="width:21.83%"></div></div>
+              </div>
+            </div>
+            <div class="mt-10 pt-6 border-t border-white/15 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+              <p class="text-xs text-white/50 max-w-sm leading-relaxed">數據摘自本公司可持續發展資料所載的 OROKO 廢物儀表板。</p>
+              <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="shrink-0 bg-accent text-white px-6 py-4 rounded-sm text-sm font-bold hover:bg-white hover:text-brand transition-colors inline-flex items-center gap-3">聯絡我們團隊 <i class="fa-solid fa-arrow-right text-xs"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section id="roadmap" class="relative overflow-hidden bg-brand-dark text-white scroll-mt-20">
+    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_14457c9257_34b42837c9dccfbd.png" alt="" class="absolute inset-0 w-full h-full object-cover opacity-15">
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/90 to-brand-dark/70"></div>
+    <div class="relative w-full max-w-[1440px] mx-auto px-6 lg:px-14 py-24 md:py-32">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>發展路線圖</span>
+                    <h2 class="text-4xl md:text-6xl leading-[1.05]">邁向香港 <span class="text-accent">2030</span> 年目標。</h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-white/65 text-lg leading-relaxed">我們積極對接聯合國可持續發展目標，並全面支持《香港氣候行動藍圖 2030+》。</p>
+        </div>
+      </div>
+
+      <ol id="roadmap-track" class="relative grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-8">
+        <div class="hidden md:block absolute left-0 right-0 top-[21px] h-px bg-white/15"></div>
+        <div class="hidden md:block absolute left-0 top-[21px] h-[2px] w-[28%] bg-accent"></div>
+        <li class="relative">
+          <span class="relative z-10 w-11 h-11 rounded-full bg-accent text-white flex items-center justify-center"><i class="fa-solid fa-check"></i></span>
+          <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent mt-7">接軌方向</p>
+          <h3 class="text-2xl mt-2">聯合國可持續發展目標</h3>
+          <p class="text-white/60 mt-2 leading-relaxed">將企業業務目標與聯合國可持續發展目標保持一致。</p>
+        </li>
+        <li class="relative">
+          <span class="relative z-10 w-11 h-11 rounded-full border-2 border-accent bg-brand-dark text-accent flex items-center justify-center"><i class="fa-solid fa-leaf"></i></span>
+          <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-white/50 mt-7">積極支持</p>
+          <h3 class="text-2xl mt-2">氣候行動藍圖 2030+</h3>
+          <p class="text-white/60 mt-2 leading-relaxed">全力推動並實踐《香港氣候行動藍圖 2030+》的願景。</p>
+        </li>
+        <li class="relative">
+          <span class="relative z-10 w-11 h-11 rounded-full bg-accent text-white flex items-center justify-center"><i class="fa-solid fa-check"></i></span>
+          <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent mt-7">全面應用</p>
+          <h3 class="text-2xl mt-2">OROKO 廢物管理系統</h3>
+          <p class="text-white/60 mt-2 leading-relaxed">將建築廢物數據集中於單一資料庫進行收集、儲存、分析與匯報。</p>
+        </li>
+        <li class="relative">
+          <span class="relative z-10 w-11 h-11 rounded-full border-2 border-white/30 bg-brand-dark text-white/60 flex items-center justify-center"><i class="fa-solid fa-flag"></i></span>
+          <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-white/50 mt-7">2030 年願景</p>
+          <h3 class="text-2xl mt-2">減碳目標</h3>
+          <p class="text-white/60 mt-2 leading-relaxed">提升能源效益、減少廢物並降低營運碳足跡，邁向香港 2030 年目標。</p>
+        </li>
+      </ol>
+
+    </div>
+  </section>
+
+  <!-- Governance -->
+  <section id="governance" class="py-24 md:py-36 bg-white scroll-mt-20">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+      <div class="lg:col-span-6">
+        <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>管治制度</span>
+                <h2 class="text-4xl md:text-5xl text-brand leading-[1.1]">操作簡便、安全、可擴展且穩定可靠。</h2>
+        <p class="text-ink/70 text-lg leading-relaxed mt-6">OROKO 專為建築工地的日常運作而設，並備有本地技術支援及使用指導，協助團隊充分發揮系統效能。</p>
+        <ul class="mt-10 border-t border-brand/15">
+          <li class="group flex items-center gap-8 py-6 border-b border-brand/15"><span class="text-2xl text-brand group-hover:text-accent transition-colors w-28 shrink-0 font-hero" style="font-weight: 600;">安全</span><div><p class="text-lg font-bold text-brand">安全與穩定可靠</p><p class="text-xs font-bold text-ink/50 mt-0.5 uppercase tracking-widest">廢物數據整合於單一系統</p></div></li>
+          <li class="group flex items-center gap-8 py-6 border-b border-brand/15"><span class="text-2xl text-brand group-hover:text-accent transition-colors w-28 shrink-0 font-hero" style="font-weight: 600;">擴展</span><div><p class="text-lg font-bold text-brand">可擴展雲端 SaaS 平台</p><p class="text-xs font-bold text-ink/50 mt-0.5 uppercase tracking-widest">操作簡便易用</p></div></li>
+          <li class="group flex items-center gap-8 py-6 border-b border-brand/15"><span class="text-2xl text-brand group-hover:text-accent transition-colors w-28 shrink-0 font-hero" style="font-weight: 600;">支援</span><div><p class="text-lg font-bold text-brand">本地支援及指導</p><p class="text-xs font-bold text-ink/50 mt-0.5 uppercase tracking-widest">指導如何高效使用 OROKO</p></div></li>
+        </ul>
+      </div>
+      <div class="lg:col-span-6 relative">
+        <div class="overflow-hidden rounded-sm bg-white">
+          <img src="../Sustainability/Screenshot-pm.jpg" alt="OROKO 工程項目工地" class="w-full aspect-[5/4] object-contain hover:scale-105 transition-transform duration-1000">
+        </div>
+        <a href="../Sustainability/Dashboard.png" target="_blank" rel="noopener" class="group absolute -bottom-8 left-6 right-6 md:left-auto md:right-10 md:w-[360px] bg-brand text-white rounded-sm p-6 shadow-2xl flex items-center gap-5 hover:bg-brand-dark transition-colors">
+          <span class="w-12 h-14 shrink-0 rounded-sm bg-white text-accent flex items-center justify-center"><i class="fa-solid fa-chart-pie text-lg"></i></span>
+          <div class="flex-1">
+            <p class="font-bold leading-snug font-hero">OROKO 數據儀表板</p>
+            <p class="text-xs text-white/60 mt-1">廢物總量、分流及重用統計</p>
+          </div>
+          <span class="w-10 h-10 rounded-full bg-accent flex items-center justify-center group-hover:bg-white group-hover:text-brand transition-colors"><i class="fa-solid fa-arrow-up-right-from-square text-sm"></i></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners / frameworks -->
+  <section id="partners" class="pt-24 md:pt-28 pb-20 bg-white">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-10">
+        <div class="lg:col-span-7">
+          <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>可持續發展夥伴</span>
+                    <h2 class="text-3xl md:text-4xl text-brand leading-[1.15]">推動我們可持續發展工作的承諾與系統。</h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-ink/65 leading-relaxed">納入本公司可持續發展聲明的核心框架與系統：聯合國可持續發展目標（UN SDGs）、《香港氣候行動藍圖 2030+》及 OROKO。</p>
+        </div>
+      </div>
+      <div id="partner-grid" class="grid grid-cols-2 md:grid-cols-4 border-t border-l border-brand/10">
+        <div class="partner-tile border-r border-b border-brand/10 h-36 flex flex-col items-center justify-center text-center px-4">
+          <span class="p-mark text-3xl text-brand/70 font-hero tracking-wide transition-colors" style="font-weight: 600;">UN <span class="text-accent">SDGs</span></span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/45 mt-2">聯合國可持續發展目標</span>
+        </div>
+        <div class="partner-tile border-r border-b border-brand/10 h-36 flex flex-col items-center justify-center text-center px-4">
+          <span class="p-mark text-2xl text-brand/70 font-hero transition-colors" style="font-weight: 600;">2030<span class="text-accent">+</span></span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/45 mt-2">香港氣候行動藍圖</span>
+        </div>
+        <div class="partner-tile border-r border-b border-brand/10 h-36 flex flex-col items-center justify-center text-center px-4">
+          <img src="../Sustainability/oroko-logo-stacked-full-color-rgb-900px-w-72ppi.png" alt="OROKO" class="h-16 w-auto bg-white">
+        </div>
+        <div class="partner-tile border-r border-b border-brand/10 h-36 flex flex-col items-center justify-center text-center px-4">
+          <span class="p-mark text-3xl text-brand/70 font-hero transition-colors" style="font-weight: 600;">2030</span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/45 mt-2">減碳目標</span>
+        </div>
+        <div class="partner-tile border-r border-b border-brand/10 h-36 flex flex-col items-center justify-center text-center px-4">
+          <span class="p-mark text-2xl text-brand/70 font-hero transition-colors flex items-center gap-2" style="font-weight: 600;"><i class="fa-solid fa-bolt text-accent text-lg"></i>能源</span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/45 mt-2">效益提升</span>
+        </div>
+        <div class="partner-tile border-r border-b border-brand/10 h-36 flex flex-col items-center justify-center text-center px-4">
+          <span class="p-mark text-2xl text-brand/70 font-hero transition-colors flex items-center gap-2" style="font-weight: 600;"><i class="fa-solid fa-recycle text-accent text-lg"></i>廢物</span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/45 mt-2">減量處理</span>
+        </div>
+        <div class="partner-tile border-r border-b border-brand/10 h-36 flex flex-col items-center justify-center text-center px-4">
+          <span class="p-mark text-2xl text-brand/70 font-hero transition-colors" style="font-weight: 600;">單一<span class="text-accent">紀錄</span></span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/45 mt-2">集中資料庫</span>
+        </div>
+        <div class="partner-tile border-r border-b border-brand/10 h-36 flex flex-col items-center justify-center text-center px-4">
+          <span class="p-mark text-2xl text-brand/70 font-hero transition-colors" style="font-weight: 600;">本地</span>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-ink/45 mt-2">技術支援與指導</span>
+        </div>
+      </div>
+      <p class="text-xs text-ink/45 mt-4">OROKO 為我們日常施工活動中採用的建築廢物管理系統。</p>
+    </div>
+  </section>
+
+  <!-- Sustainability news -->
+  <section id="sus-news" class="py-24 md:py-32 bg-brand-light">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+        <div>
+          <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>最新資訊 · 可持續發展</span>
+                    <h2 class="text-4xl md:text-6xl text-brand leading-[1.05]">OROKO，<br>實戰應用。</h2>
+        </div>
+        <div class="flex flex-col items-start lg:items-end gap-4">
+          <div class="flex flex-wrap gap-2" role="group" aria-label="篩選可持續發展資訊">
+            <button class="news-chip px-4 py-2 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="true" data-topic="all">全部</button>
+            <button class="news-chip px-4 py-2 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="false" data-topic="waste">廢物</button>
+            <button class="news-chip px-4 py-2 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="false" data-topic="platform">平台</button>
+            <button class="news-chip px-4 py-2 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="false" data-topic="reporting">報告</button>
+          </div>
+          <a href="#pillars" class="arrow-link inline-flex items-center gap-4 text-brand font-bold text-sm">了解 OROKO <span class="arrow-line h-[2px] bg-accent"></span></a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+        <a href="#calculator" id="news-featured" class="lg:col-span-5 group block">
+          <div class="relative overflow-hidden rounded-sm aspect-[4/3] bg-white">
+            <img src="../Sustainability/Dashboard.png" alt="OROKO 建築廢物數據儀表板" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-1000">
+            <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-accent text-white text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-leaf"></i>OROKO</span>
+          </div>
+          <div class="pt-6 pb-6 border-b border-brand/15">
+            <div class="flex items-center gap-4 text-[11px] font-bold uppercase tracking-[0.2em]"><span class="text-accent">廢物管理</span><span class="w-6 h-px bg-brand/20"></span><span class="text-ink/50">儀表板</span></div>
+            <h3 class="text-2xl md:text-3xl text-brand mt-3 leading-snug group-hover:text-accent transition-colors">建築廢物數據，整合於單一儀表板</h3>
+            <p class="text-ink/60 mt-3 leading-relaxed">已記錄達 2,529.56 公噸廢物，分流率達 21.83%。</p>
+          </div>
+        </a>
+
+        <ul id="news-list" class="lg:col-span-7 border-t border-brand/15">
+          <li class="news-row" data-topic="waste">
+            <a href="#case-studies" class="group grid grid-cols-[auto_1fr_auto] gap-6 items-center py-6 border-b border-brand/15">
+              <div class="w-24 h-20 rounded-sm overflow-hidden bg-[#f7f7f8]"><img src="../Sustainability/Mobile2.jpg" alt="" class="w-full h-full object-contain"></div>
+              <div><div class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em]"><span class="text-accent">廢物</span><span class="text-ink/45">流動平台</span></div><h3 class="text-lg text-brand mt-1.5 leading-snug group-hover:text-accent transition-colors">透過任何裝置即時查閱廢物分佈</h3></div>
+              <span class="w-11 h-11 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right text-xs"></i></span>
+            </a>
+          </li>
+          <li class="news-row" data-topic="platform">
+            <a href="#pillars" class="group grid grid-cols-[auto_1fr_auto] gap-6 items-center py-6 border-b border-brand/15">
+              <div class="w-24 h-20 rounded-sm overflow-hidden bg-white"><img src="../Sustainability/SingleRepository.jpg" alt="" class="w-full h-full object-contain"></div>
+              <div><div class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em]"><span class="text-accent">平台</span><span class="text-ink/45">資料庫</span></div><h3 class="text-lg text-brand mt-1.5 leading-snug group-hover:text-accent transition-colors">單一資料庫全面涵蓋收集、儲存、分析與報告</h3></div>
+              <span class="w-11 h-11 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right text-xs"></i></span>
+            </a>
+          </li>
+          <li class="news-row" data-topic="reporting">
+            <a href="#calculator" class="group grid grid-cols-[auto_1fr_auto] gap-6 items-center py-6 border-b border-brand/15">
+              <div class="w-24 h-20 rounded-sm overflow-hidden bg-white"><img src="../Sustainability/Screenshot-pm.jpg" alt="" class="w-full h-full object-contain"></div>
+              <div><div class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em]"><span class="text-accent">報告</span><span class="text-ink/45">工程項目</span></div><h3 class="text-lg text-brand mt-1.5 leading-snug group-hover:text-accent transition-colors">按工地項目匯報建築廢物分流情況</h3></div>
+              <span class="w-11 h-11 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right text-xs"></i></span>
+            </a>
+          </li>
+          <li class="news-row" data-topic="platform">
+            <a href="#governance" class="group grid grid-cols-[auto_1fr_auto] gap-6 items-center py-6 border-b border-brand/15">
+              <div class="w-24 h-20 rounded-sm overflow-hidden bg-white"><img src="../Sustainability/oroko-logo-stacked-full-color-rgb-900px-w-72ppi.png" alt="" class="w-full h-full object-contain p-2"></div>
+              <div><div class="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.2em]"><span class="text-accent">平台</span><span class="text-ink/45">技術支援</span></div><h3 class="text-lg text-brand mt-1.5 leading-snug group-hover:text-accent transition-colors">提供使用 OROKO 的本地支援與指導</h3></div>
+              <span class="w-11 h-11 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right text-xs"></i></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA strip -->
+  <section id="contact-strip" class="bg-accent">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-white/75 mb-2">冠天 · 秉持「冠天標準」，呈獻卓越工程</p>
+        <h2 class="text-3xl md:text-4xl text-white leading-tight">正為工地規劃建築廢物數據匯報？歡迎與我們洽談。</h2>
+      </div>
+      <div class="flex flex-wrap gap-4">
+        <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="inline-flex items-center gap-3 bg-white text-brand px-7 py-4 rounded-sm font-bold hover:bg-brand hover:text-white transition-colors">聯絡我們 <i class="fa-solid fa-arrow-right text-xs text-accent"></i></a>
+        <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="inline-flex items-center gap-3 border-2 border-white text-white px-7 py-4 rounded-sm font-bold hover:bg-white hover:text-brand transition-colors">瀏覽工程項目</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="bg-brand-dark text-white pt-20 pb-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+        <div id="footer-brand" class="lg:col-span-4">
+          <a href="11-Crown%20Sky%20Engineering%20-%20Home%20E.html" class="flex items-center gap-3 mb-6">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Ffb53067c-0efe-4a8d-87ac-62392bb36761.png" alt="冠天工程標誌" class="h-10 w-auto brightness-0 invert">
+            <span class="text-2xl font-black tracking-tighter">冠天工程</span>
+          </a>
+          <p class="text-accent text-sm font-bold tracking-wide mb-3" style="font-family: var(--font-hero);">秉持「冠天標準」，呈獻卓越工程</p>
+          <p class="text-white/50 text-sm max-w-sm leading-relaxed">專營機電（E&amp;M）、暖通空調（HVAC）、屋宇建造、改建及加建（A&amp;A）及室內裝修工程；香港機電工程署（EMSD）、建造業議會（CIC）及屋宇署（BD）註冊承建商。</p>
+          <div id="footer-caring-org" class="mt-8 inline-flex items-center justify-center gap-4 bg-white rounded-sm py-3 px-5">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Fe046e575-9fbe-4200-b64c-acad71927ebc.png" alt="建造業關愛機構標誌" class="h-16 w-auto">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-accent">認可機構</p>
+              <p class="text-sm font-bold text-brand leading-snug mt-0.5">建造業關愛機構</p>
+              <p class="text-[11px] font-semibold text-ink/60 leading-snug">Caring Organisation in Construction</p>
+            </div>
+          </div>
+        </div>
+        <div id="footer-company" class="lg:col-span-2">
+          <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">認識冠天</h4>
+          <ul class="space-y-3 text-sm text-white/60">
+            <li><a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="hover:text-white transition-colors">公司簡介</a></li>
+            <li><a href="10-Crown%20Sky%20Engineering%20-%20Leader.html" class="hover:text-white transition-colors">領導團隊</a></li>
+            <li><a href="3-Crown%20Sky%20Engineering%20-%20Compan.html" class="hover:text-white transition-colors">發展里程碑</a></li>
+            <li><a href="2-Crown%20Sky%20Engineering%20-%20Awards.html" class="hover:text-white transition-colors">獎項與認可</a></li>
+            <li><a href="8-Crown%20Sky%20Engineering%20-%20Career.html" class="hover:text-white transition-colors">人才招募</a></li>
+          </ul>
+        </div>
+        <div id="footer-expertise" class="lg:col-span-2">
+          <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">業務範疇</h4>
+          <ul class="space-y-3 text-sm text-white/60">
+            <li><a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="hover:text-white transition-colors">專業服務</a></li>
+            <li><a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="hover:text-white transition-colors">工程項目</a></li>
+            <li><a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html" class="hover:text-white transition-colors">可持續發展</a></li>
+            <li><a href="12-Crown%20Sky%20Engineering%20-%20News%20a.html" class="hover:text-white transition-colors">最新動態</a></li>
+          </ul>
+        </div>
+        <div id="footer-connect" class="md:col-span-2 lg:col-span-4">
+          <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">聯絡我們</h4>
+          <div class="space-y-4 text-sm text-white/70">
+            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>香港新界火炭坳背灣街 34–36 號威力工業中心 B 座 10 樓 15–16 室</span></div>
+            <div class="flex items-center gap-4"><i class="fa-solid fa-phone text-accent w-4"></i><a href="tel:+85236190396" class="hover:text-white">+852 3619 0396</a></div>
+            <div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a href="mailto:info@crownsky.hk" class="hover:text-white">info@crownsky.hk</a></div>
+          </div>
+          <div class="flex gap-3 mt-6">
+      <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-accent transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-accent transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-accent transition-colors" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <div id="footer-iso" class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-accent shrink-0">ISO 認證</p>
+        <img src="../images/0727-Crown%20Sky%20ISO%20Logo.png" alt="ISO 9001:2015、ISO 14001:2015 及 ISO 45001:2018 認證標誌" class="h-28 sm:h-32 w-auto max-w-full rounded-sm border border-white/10 bg-white object-contain" loading="lazy">
+      </div>
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+        <span>© 2026 冠天工程有限公司。版權所有。
+          <a href="https://galastarmedia.com" class="table mx-auto md:mx-0 mt-2 text-white/70 underline underline-offset-2 hover:text-white transition-colors">網站由 Gala Star Media 提供技術支援</a>
+        </span>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition-colors">私隱政策</a>
+          <a href="#" class="hover:text-white transition-colors">使用條款</a>
+          <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="hover:text-white transition-colors">聯絡我們</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    const setHeader = () => {
+      if (window.scrollY > 60) { header.classList.add('scrolled'); header.classList.replace('py-2.5', 'py-2'); }
+      else { header.classList.remove('scrolled'); header.classList.replace('py-2', 'py-2.5'); }
+    };
+    window.addEventListener('scroll', setHeader); setHeader();
+
+    const menu = document.getElementById('mobile-menu');
+    document.getElementById('menu-btn').addEventListener('click', () => { menu.classList.remove('hidden'); menu.classList.add('flex'); });
+    const closeMenu = () => { menu.classList.add('hidden'); menu.classList.remove('flex'); };
+    document.getElementById('menu-close').addEventListener('click', closeMenu);
+    document.querySelectorAll('.nav-acc').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const willOpen = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !willOpen);
+        panel.classList.toggle('flex', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        const icon = btn.querySelector('i');
+        if (icon) icon.classList.toggle('rotate-180', willOpen);
+      });
+    });
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMenu));
+
+    document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1 && document.querySelector(id)) { e.preventDefault(); document.querySelector(id).scrollIntoView({ behavior: 'smooth' }); }
+    }));
+
+    // Tabs
+    const tabs = document.querySelectorAll('[role="tab"]');
+    tabs.forEach(t => t.addEventListener('click', () => {
+      tabs.forEach(o => {
+        const on = o === t;
+        o.setAttribute('aria-selected', on);
+        const p = document.getElementById(o.getAttribute('aria-controls'));
+        p.hidden = !on;
+        if (on) { p.classList.remove('panel'); void p.offsetWidth; p.classList.add('panel'); }
+      });
+    }));
+
+    // Page navigator: scroll-spy + progress
+    const pnLinks = [...document.querySelectorAll('.pn-link')];
+    const pnSecs = pnLinks.map(l => document.querySelector(l.getAttribute('href')));
+    const pnProgress = document.getElementById('pn-progress');
+    const pnWrap = document.getElementById('pn-links');
+    let pnActive = -1;
+    const spy = () => {
+      let cur = -1;
+      pnSecs.forEach((s, i) => { if (s.getBoundingClientRect().top < 200) cur = i; });
+      if (cur !== pnActive) {
+        pnActive = cur;
+        pnLinks.forEach((l, i) => l.classList.toggle('active', i === cur));
+        if (cur > -1) { const l = pnLinks[cur]; pnWrap.scrollTo({ left: l.offsetLeft - 40, behavior: 'smooth' }); }
+      }
+      const start = pnSecs[0].offsetTop - 200;
+      const end = document.getElementById('contact-strip').offsetTop - window.innerHeight;
+      const p = Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
+      pnProgress.style.width = (p * 100) + '%';
+    };
+    window.addEventListener('scroll', spy, { passive: true }); spy();
+
+    // Case studies carousel
+    const csTrack = document.getElementById('cs-track');
+    const csCards = [...csTrack.querySelectorAll('.cs-card')];
+    const csStep = () => csCards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(csTrack).columnGap || 24);
+    document.getElementById('cs-next').addEventListener('click', () => csTrack.scrollBy({ left: csStep(), behavior: 'smooth' }));
+    document.getElementById('cs-prev').addEventListener('click', () => csTrack.scrollBy({ left: -csStep(), behavior: 'smooth' }));
+    csTrack.addEventListener('scroll', () => {
+      const max = csTrack.scrollWidth - csTrack.clientWidth;
+      const i = Math.min(csCards.length - 1, Math.round((max > 0 ? csTrack.scrollLeft / max : 0) * (csCards.length - 1)));
+      document.getElementById('cs-current').textContent = String(i + 1).padStart(2, '0');
+      document.getElementById('cs-bar').style.width = ((i + 1) / csCards.length * 100) + '%';
+    }, { passive: true });
+
+    // Sustainability news filter
+    const newsChips = document.querySelectorAll('.news-chip');
+    const newsRows = document.querySelectorAll('.news-row');
+    newsChips.forEach(ch => ch.addEventListener('click', () => {
+      newsChips.forEach(c => c.setAttribute('aria-pressed', c === ch));
+      const t = ch.dataset.topic;
+      newsRows.forEach(r => {
+        const show = t === 'all' || r.dataset.topic === t;
+        r.classList.toggle('is-hidden', !show);
+        if (show) { r.style.animation = 'none'; void r.offsetWidth; r.style.animation = ''; }
+      });
+    }));
+
+    // Waste figures are stated in the page; no estimated calculator.
+  </script>
+</body>
+</html>

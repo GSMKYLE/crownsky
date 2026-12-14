@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <script>
+        window.FontAwesomeConfig = {
+          autoReplaceSvg: 'nest'
+        };
+      </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="../images/favicon-crown.png">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="stylesheet" href="../site-content.css?v=20261215-1">
+  <script src="../site-content.js?v=20261215-1"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>最新動態 - 冠天</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&family=Maven+Pro:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap">
+  <script>
+    tailwind.config = {
+      theme: { extend: { colors: { 'brand': '#0f3557', 'brand-dark': '#0a2740', 'brand-light': '#f4f6f8', 'accent': '#c9973f', 'ink': '#0f3557' } } }
+    };
+  </script>
+  <style>
+    :root {
+      --font-brand: 'Avenir Next', 'Avenir', 'Nunito Sans', 'Helvetica Neue', Arial, 'PingFang HK', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      --font-hero: 'Maven Pro', var(--font-brand);
+    }
+    html, body { font-family: var(--font-brand); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+    h1, h2, h3, h4, #hero, .font-hero { font-family: var(--font-hero); }
+    h1, h2 { font-weight: 600; letter-spacing: -0.02em; }
+    h3, h4 { font-weight: 600; }
+    #hero h1 { font-weight: 500; letter-spacing: -0.025em; line-height: 1.04; }
+    #hero p { font-weight: 400; }
+
+    #header { transition: background-color .4s ease, box-shadow .4s ease, padding .4s ease; }
+    #header .hdr-text { color: #fff; transition: color .3s ease; }
+    #header .hdr-logo { filter: brightness(0) invert(1); height: 3rem; width: auto; transition: filter .3s ease, height .35s ease; }
+    @media (min-width: 1280px) { #header .hdr-logo { height: 4rem; } }
+    #header .hdr-tag { margin-top: 0.35rem; white-space: nowrap; }
+    #header .hdr-line { background: rgba(255,255,255,.25); }
+    #header.scrolled { background: #fff; box-shadow: 0 10px 30px -18px rgba(15,53,87,.35); }
+    #header.scrolled .hdr-text { color: #0f3557; }
+    #header.scrolled .hdr-logo { filter: none; height: 2.75rem; }
+    #header.scrolled .hdr-line { background: rgba(15,53,87,.15); }
+    .nav-link { position: relative; white-space: nowrap; }
+    .nav-link::after { content: ''; position: absolute; left: 0; bottom: -6px; width: 0; height: 2px; background: #c9973f; transition: width .3s ease; }
+    .nav-link:hover::after, .nav-link.is-current::after { width: 100%; }
+
+    .hero-img { animation: kenburns 12s ease-out forwards; }
+    @keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
+    .rise { opacity: 0; transform: translateY(30px); animation: rise 1.1s cubic-bezier(.22,1,.36,1) forwards; }
+    .rise-2 { animation-delay: .15s; } .rise-3 { animation-delay: .3s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    .arrow-link .arrow-line { width: 2.5rem; transition: width .35s ease; }
+    .arrow-link:hover .arrow-line { width: 4rem; }
+
+    .meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .meta .tag { color: #c9973f; }
+    .meta .rt i { margin-right: .35rem; }
+    @media (max-width: 374px) {
+      #rel-wrap .related-list-item { gap: .75rem; }
+      #rel-wrap .related-thumbnail { width: 4.5rem; }
+    }
+
+    .chip { color: #0f3557; border-color: rgba(15,53,87,.15); }
+    .chip:hover { border-color: #c9973f; }
+    .chip[aria-pressed="true"] { background: #0f3557; color: #fff; border-color: #0f3557; }
+
+    .card.is-hidden { display: none; }
+    .pop { animation: pop .5s cubic-bezier(.22,1,.36,1); }
+    @keyframes pop { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    .card .zoom { transition: transform 1s ease; }
+    .card:hover .zoom { transform: scale(1.05); }
+
+    .slide { opacity: 0; transition: opacity .8s ease; pointer-events: none; }
+    .slide.active { opacity: 1; pointer-events: auto; }
+    .seg { flex: 1; height: 2px; background: rgba(255,255,255,.25); overflow: hidden; }
+    .seg i { display: block; height: 100%; width: 0; background: #c9973f; }
+    .seg.done i { width: 100%; }
+    .seg.active i { animation: segfill 6s linear forwards; }
+    @keyframes segfill { to { width: 100%; } }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="bg-white text-ink overflow-x-hidden selection:bg-accent selection:text-white">
+
+  <!-- Header -->
+  <header id="header" class="fixed top-0 inset-x-0 z-50 py-2.5">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 flex items-center justify-between">
+      <a href="11-Crown%20Sky%20Engineering%20-%20Home%20E.html" class="hdr-brand flex flex-col items-center shrink-0">
+        <img src="../images/crown-sky-logo.png" alt="冠天" class="hdr-logo">
+        <span class="hdr-tag text-[10px] xl:text-[11px] font-bold tracking-[0.18em] uppercase text-accent">冠天工程有限公司</span>
+      </a>
+      <nav class="hidden xl:flex items-center gap-3 2xl:gap-5">
+        <div class="relative group">
+        <a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap inline-flex items-center gap-1.5 py-2">關於冠天 <i class="fa-solid fa-chevron-down text-[9px] opacity-70 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180"></i></a>
+        <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible pointer-events-none translate-y-1 group-hover:opacity-100 group-hover:visible group-hover:pointer-events-auto group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:translate-y-0 transition-all duration-200 z-[70]">
+          <div class="bg-white rounded-sm shadow-xl border border-brand/10 py-2">
+            <a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">公司簡介</a>
+            <a href="1-Crown%20Sky%20Engineering%20-%20About.html#values" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">核心價值</a>
+            <a href="1-Crown%20Sky%20Engineering%20-%20About.html#leadership" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">管理層致辭</a>
+            <a href="10-Crown%20Sky%20Engineering%20-%20Leader.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">領導團隊</a>
+            <a href="2-Crown%20Sky%20Engineering%20-%20Awards.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">獎項與認可</a>
+            <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html#partners" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">策略夥伴</a>
+            <a href="3-Crown%20Sky%20Engineering%20-%20Compan.html" class="block px-5 py-2.5 text-[13px] font-semibold text-ink/75 hover:bg-brand-light hover:text-brand transition-colors">公司里程碑</a>
+          </div>
+        </div>
+      </div>
+        <a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">專業服務</a>
+        <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">工程項目</a>
+        <a href="12-Crown%20Sky%20Engineering%20-%20News%20a.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap is-current">最新動態</a>
+        <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">可持續發展</a>
+        <a href="8-Crown%20Sky%20Engineering%20-%20Career.html" class="nav-link hdr-text text-[12px] 2xl:text-[13px] font-semibold whitespace-nowrap">加入我們</a>
+        <span class="hdr-line w-px h-5 shrink-0"></span>
+        <div class="hdr-text text-[12px] font-bold tracking-widest flex items-center gap-2 shrink-0"><a href="../12-Crown%20Sky%20Engineering%20-%20News%20a.html" lang="en" class="opacity-70 hover:opacity-100">EN</a><span class="opacity-40">/</span><a href="#" class="text-accent" aria-current="page">繁</a></div>
+        <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="bg-accent text-white px-4 2xl:px-5 py-2.5 rounded-sm text-[12px] 2xl:text-[13px] font-bold hover:bg-brand transition-colors whitespace-nowrap shrink-0">聯絡我們</a>
+      </nav>
+      <button id="menu-btn" class="xl:hidden hdr-text w-11 h-11 inline-flex items-center justify-center text-xl shrink-0" aria-label="開啟選單"><i class="fa-solid fa-bars-staggered"></i></button>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-[60] bg-brand-dark text-white px-6 py-6 hidden flex-col">
+    <div class="flex items-center justify-between">
+      <span class="text-xl font-extrabold tracking-tighter">冠天</span>
+      <button id="menu-close" class="text-2xl" aria-label="關閉選單"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <nav class="mt-6 flex-1 overflow-y-auto flex flex-col font-hero pb-8">
+      <div class="border-b border-white/10 pb-3 mb-2">
+        <p class="pt-1 text-[11px] font-bold uppercase tracking-[0.22em] text-accent">本頁內容</p>
+        <ul class="mt-1">
+          <li><a href="#lead" class="mobile-link block py-2 text-[15px] text-white/80">焦點報道</a></li>
+          <li><a href="#newsroom" class="mobile-link block py-2 text-[15px] text-white/80">新聞動態</a></li>
+          <li><a href="#insights" class="mobile-link block py-2 text-[15px] text-white/80">工程洞察</a></li>
+          <li><a href="#newsletter" class="mobile-link block py-2 text-[15px] text-white/80">訂閱資訊</a></li>
+        </ul>
+      </div>
+      <div class="border-b border-white/10">
+        <button type="button" class="nav-acc w-full flex items-center justify-between py-3.5 text-left text-lg font-semibold text-white" aria-expanded="false">
+          <span>關於冠天</span>
+          <i class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+        </button>
+        <div class="nav-acc-panel hidden flex-col pb-3 pl-4 ml-1 border-l border-accent/40">
+          <a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="mobile-link block py-2 text-[15px] text-white/75">公司簡介</a>
+          <a href="1-Crown%20Sky%20Engineering%20-%20About.html#values" class="mobile-link block py-2 text-[15px] text-white/75">核心價值</a>
+          <a href="1-Crown%20Sky%20Engineering%20-%20About.html#leadership" class="mobile-link block py-2 text-[15px] text-white/75">管理層致辭</a>
+          <a href="10-Crown%20Sky%20Engineering%20-%20Leader.html" class="mobile-link block py-2 text-[15px] text-white/75">領導團隊</a>
+          <a href="2-Crown%20Sky%20Engineering%20-%20Awards.html" class="mobile-link block py-2 text-[15px] text-white/75">獎項與認可</a>
+          <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html#partners" class="mobile-link block py-2 text-[15px] text-white/75">策略夥伴</a>
+          <a href="3-Crown%20Sky%20Engineering%20-%20Compan.html" class="mobile-link block py-2 text-[15px] text-white/75">公司里程碑</a>
+        </div>
+      </div>
+      <a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">專業服務</a>
+      <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">工程項目</a>
+      <a href="12-Crown%20Sky%20Engineering%20-%20News%20a.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-accent">最新動態</a>
+      <a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">可持續發展</a>
+      <a href="8-Crown%20Sky%20Engineering%20-%20Career.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-white">加入我們</a>
+      <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="mobile-link py-3.5 text-lg font-semibold border-b border-white/10 text-accent">聯絡我們</a>
+    </nav>
+  </div>
+
+  <!-- Hero -->
+  <section id="hero" class="relative h-[620px] md:h-[720px] overflow-hidden bg-brand-dark">
+    <img src="../images/people/mep.png?v=3" alt="地盤上的工程師團隊" class="hero-img absolute inset-0 w-full h-full object-cover opacity-60">
+    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/55 to-brand-dark/40"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/85 via-brand-dark/30 to-transparent"></div>
+
+    <div class="relative z-10 h-full w-full max-w-[1440px] mx-auto px-6 lg:px-14 flex flex-col justify-end pb-12 md:pb-16">
+      <nav class="rise flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-white/50 mb-8" aria-label="麵包屑導覽">
+        <a href="11-Crown%20Sky%20Engineering%20-%20Home%20E.html" class="hover:text-white">主頁</a><i class="fa-solid fa-chevron-right text-[9px]"></i><span class="text-accent">最新動態</span>
+      </nav>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
+        <div class="lg:col-span-8">
+          <span class="rise inline-flex items-center gap-4 text-accent font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-7"><span class="w-10 h-px bg-accent"></span>最新動態</span>
+          <h1 class="rise rise-2 text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] text-white">來自<span class="text-accent">工程</span>前線的實地紀錄。</h1>
+        </div>
+        <div class="lg:col-span-4 rise rise-3">
+          <p class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">源自 2006 年的大灣區工程承建商，擁有超過 100 名技術專才——為您呈獻最新項目進展、資歷認證及工程觀點。</p>
+        </div>
+      </div>
+
+      <!-- Latest strip -->
+      <div id="latest" class="mt-12 md:mt-14 pt-6 border-t border-white/15">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[11px] font-bold uppercase tracking-[0.3em] text-white/60">最新消息</span>
+          <span class="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-white/50"><span class="w-2 h-2 rounded-full bg-accent animate-pulse"></span>定期更新</span>
+        </div>
+        <ol class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-8">
+          <li><a href="#article-preview" data-story="electrical" class="group flex gap-4"><span class="text-2xl text-white/25 group-hover:text-accent transition-colors font-hero leading-none" style="font-weight: 600;">01</span><span><span class="meta text-white/50"><span class="tag">資歷認證</span><span class="rt"><i class="fa-regular fa-clock"></i>2 分鐘</span></span><span class="block text-white font-semibold mt-1.5 leading-snug group-hover:underline underline-offset-4">註冊電業承辦商牌照成功續期</span></span></a></li>
+          <li class="hidden md:block"><a href="#article-preview" data-story="mtr" class="group flex gap-4"><span class="text-2xl text-white/25 group-hover:text-accent transition-colors font-hero leading-none" style="font-weight: 600;">02</span><span><span class="meta text-white/50"><span class="tag">工程項目</span><span class="rt"><i class="fa-regular fa-clock"></i>3 分鐘</span></span><span class="block text-white font-semibold mt-1.5 leading-snug group-hover:underline underline-offset-4">港鐵（MTR）C8508-21E 水管更換工程正式展開</span></span></a></li>
+          <li class="hidden md:block"><a href="#article-preview" data-story="safety-drill" class="group flex gap-4"><span class="text-2xl text-white/25 group-hover:text-accent transition-colors font-hero leading-none" style="font-weight: 600;">03</span><span><span class="meta text-white/50"><span class="tag">安全文化</span><span class="rt"><i class="fa-regular fa-clock"></i>2 分鐘</span></span><span class="block text-white font-semibold mt-1.5 leading-snug group-hover:underline underline-offset-4">地盤安全演習日進一步鞏固零意外目標</span></span></a></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lead story -->
+  <section id="lead" class="py-24 md:py-32 bg-white scroll-mt-20">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      <a href="#article-preview" data-story="hkia" id="lead-story" class="lg:col-span-7 relative group block">
+        <div class="overflow-hidden rounded-sm aspect-[16/11]">
+          <img src="../images/approved/hkia-intermodal-terminal.jpg" alt="香港國際機場航拍模擬圖，展示客運大樓、跑道及周邊島嶼" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+        </div>
+        <span class="absolute top-5 left-5 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-star text-accent"></i>焦點報道</span>
+        <div class="absolute -bottom-8 right-6 md:right-10 bg-brand text-white px-7 py-5 rounded-sm shadow-2xl">
+          <div class="text-3xl text-accent leading-none font-hero" style="font-weight: 600;">T2M324</div>
+          <div class="text-[10px] font-bold tracking-[0.25em] uppercase text-white/60 mt-2">HKIA · 航空基建</div>
+        </div>
+      </a>
+      <div class="lg:col-span-5 pt-8 lg:pt-0">
+        <div class="meta text-ink/50"><span class="tag">工程項目</span><span>2026 年 5 月 12 日</span><span class="rt"><i class="fa-regular fa-clock"></i>4 分鐘閱讀</span></div>
+        <h2 class="text-3xl md:text-[2.6rem] text-brand mt-5 leading-[1.15]">香港國際機場（HKIA）T2M324：海天中轉大樓暖通空調（HVAC）工程如期推進</h2>
+        <p class="text-ink/65 text-lg leading-relaxed mt-6">我們的團隊持續於 24 小時全天候運作的機場環境中，全力支援香港國際機場（HKIA）擴建項目的暖通空調（HVAC）工程。</p>
+        <div class="mt-10 flex flex-wrap items-center gap-x-10 gap-y-5">
+          <a href="#article-preview" data-story="hkia" class="inline-flex items-center gap-3 bg-brand text-white px-7 py-4 rounded-sm font-bold hover:bg-accent transition-colors">閱讀全文 <i class="fa-solid fa-arrow-right text-xs"></i></a>
+          <a href="#newsroom" class="arrow-link inline-flex items-center gap-4 text-brand font-bold">全部新聞 <span class="arrow-line h-[2px] bg-accent"></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter bar -->
+  <section id="filters" class="sticky top-[72px] z-40 bg-white/95 backdrop-blur border-y border-brand/10">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto no-scrollbar" role="group" aria-label="按分類篩選新聞">
+        <span class="hidden md:inline text-[11px] font-bold uppercase tracking-[0.3em] text-ink/45 mr-3"><i class="fa-solid fa-sliders mr-2 text-accent"></i>主題</span>
+        <button class="chip shrink-0 px-4 py-2 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="true" data-filter="all">全部</button>
+        <button class="chip shrink-0 px-4 py-2 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="false" data-filter="projects">工程項目</button>
+        <button class="chip shrink-0 px-4 py-2 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="false" data-filter="certifications">資歷認證</button>
+        <button class="chip shrink-0 px-4 py-2 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="false" data-filter="safety">安全文化</button>
+        <button class="chip shrink-0 px-4 py-2 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="false" data-filter="company">公司動向</button>
+      </div>
+      <div class="flex items-center gap-4">
+        <span id="count" class="text-xs font-bold text-ink/50 whitespace-nowrap uppercase tracking-widest" aria-live="polite">10 篇文章</span>
+        <label class="relative flex-1 md:w-64 block">
+          <span class="sr-only">搜尋新聞</span>
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-ink/40 text-xs"></i>
+          <input id="search" type="search" placeholder="搜尋新聞" class="w-full border border-brand/15 rounded-sm pl-10 pr-4 py-2.5 text-sm focus:outline-none focus:border-accent">
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsroom -->
+  <section id="newsroom" class="py-20 md:py-24 bg-white scroll-mt-40">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14">
+      <div class="flex items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>新聞動態</span>
+          <h2 class="text-4xl md:text-6xl text-brand leading-[1.05]">探索更多<br>近期動向。</h2>
+        </div>
+      </div>
+
+      <div id="cards" class="grid grid-cols-1 md:grid-cols-12 gap-6 grid-flow-dense">
+
+        <!-- Featured carousel -->
+        <div id="featured" class="card md:col-span-5 md:row-span-2 relative min-h-[520px] md:min-h-[620px] rounded-sm overflow-hidden bg-brand-dark scroll-mt-48" role="region" aria-roledescription="carousel" aria-label="精選動態">
+          <a href="#article-preview" data-story="office" class="slide active absolute inset-0 block" data-cat="company" data-text="冠天 新辦公室 開幕 火炭 總部 慶祝 香檳 祝酒 crown sky grand opening new office fo tan celebration champagne toast">
+            <img src="../images/people/toast.png?v=3" alt="冠天新辦公室開幕典禮上的香檳祝酒時刻" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-brand-dark/20"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-7 md:p-9 pb-32">
+              <div class="flex gap-2 mb-4"><span class="bg-accent text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-sm">盛大開幕</span><span class="bg-white/10 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-sm border border-white/20">火炭總部</span></div>
+              <div class="meta text-white/70"><span class="tag">公司動向</span><span>2025 年 11 月 27 日</span><span class="rt"><i class="fa-regular fa-clock"></i>3 分鐘</span></div>
+              <h3 class="text-2xl md:text-3xl text-white mt-3 leading-tight">冠天隆重慶祝火炭全新總部盛大開幕</h3>
+              <p class="text-white/70 mt-3 leading-relaxed">團隊同仁、合作夥伴與友好賓客聚首一堂，共同舉杯迎向冠天工程的新篇章。</p>
+            </div>
+          </a>
+          <a href="#article-preview" data-story="gifts" class="slide absolute inset-0 block" data-cat="company" data-text="開幕 賀禮 合作夥伴 祝賀 感謝 grand opening gifts partners congratulations kdf engineering">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Fb0cdf926-6644-4b88-b34f-3b43e39a4b30.png" alt="合作夥伴送來的祝賀禮籃" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-brand-dark/20"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-7 md:p-9 pb-32">
+              <div class="meta text-white/70"><span class="tag">公司動向</span><span>2025 年 11 月 27 日</span><span class="rt"><i class="fa-regular fa-clock"></i>2 分鐘</span></div>
+              <h3 class="text-2xl md:text-3xl text-white mt-3 leading-tight">衷心感謝各界合作夥伴的熱烈祝賀</h3>
+              <p class="text-white/70 mt-3 leading-relaxed">客戶及業界夥伴紛紛送上誠摯祝福，與我們共同慶祝喬遷新址的喜悅。</p>
+            </div>
+          </a>
+          <a href="#article-preview" data-story="workspace" class="slide absolute inset-0 block" data-cat="company" data-text="新辦公室 工作空間 茶水間 室內設計 團隊 協作 new office workspace pantry interior design team">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2F97b46ad9-48e1-4b78-9a6e-3ac0f451335a.png" alt="冠天新辦公室內的茶水間環境" class="absolute inset-0 w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/60 to-brand-dark/20"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-7 md:p-9 pb-32">
+              <div class="meta text-white/70"><span class="tag">公司動向</span><span>2025 年 11 月 27 日</span><span class="rt"><i class="fa-regular fa-clock"></i>3 分鐘</span></div>
+              <h3 class="text-2xl md:text-3xl text-white mt-3 leading-tight">走進專為團隊打造的全新協作工作空間</h3>
+              <p class="text-white/70 mt-3 leading-relaxed">更明亮、更具互動感的辦公環境，配合設備齊全的茶水間，支援每日團隊協作。</p>
+            </div>
+          </a>
+          <div class="absolute top-0 left-0 right-0 p-6 flex flex-col gap-4 z-10 pointer-events-none">
+            <div class="flex gap-1.5" id="fc-segs"><span class="seg active"><i></i></span><span class="seg"><i></i></span><span class="seg"><i></i></span></div>
+            <div class="flex items-center justify-between">
+              <span class="bg-white text-brand text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-star text-accent mr-1.5"></i>精選動態</span>
+              <span id="fc-count" class="text-xs font-bold text-white/80 tabular-nums">01 / 03</span>
+            </div>
+          </div>
+          <div class="absolute bottom-7 left-7 md:left-9 right-7 md:right-9 flex items-center justify-between z-10 pointer-events-none">
+            <a id="featured-read" href="#article-preview" data-story="office" class="inline-flex items-center gap-3 text-white font-bold text-sm pointer-events-auto">了解更多 <span class="w-8 h-[2px] bg-accent"></span></a>
+            <div class="flex gap-2 pointer-events-auto">
+              <button id="fc-prev" class="w-11 h-11 rounded-full border border-white/30 text-white flex items-center justify-center hover:bg-accent hover:border-accent transition-colors" aria-label="上一則精選動態"><i class="fa-solid fa-arrow-left text-xs"></i></button>
+              <button id="fc-next" class="w-11 h-11 rounded-full bg-accent text-white flex items-center justify-center hover:bg-white hover:text-brand transition-colors" aria-label="下一則精選動態"><i class="fa-solid fa-arrow-right text-xs"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Electrical renewal -->
+        <a href="#article-preview" data-story="electrical" class="card group md:col-span-4 min-h-[280px] md:min-h-[298px] rounded-sm bg-brand p-8 flex flex-col justify-between" data-cat="certifications" data-text="註冊電業承辦商 續期 機電工程署 emsd 035303 electrical contractor registration renewed 2027">
+          <div class="flex items-start justify-between gap-4">
+            <div class="meta text-white/55"><span class="tag">資歷認證</span><span>4 月 28 日</span><span class="rt"><i class="fa-regular fa-clock"></i>2 分鐘</span></div>
+            <i class="fa-solid fa-bolt text-accent text-xl"></i>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-white/40">註冊編號</p>
+            <p class="text-5xl text-white tabular-nums font-hero mt-1" style="font-weight: 600;">035303</p>
+            <h3 class="text-lg text-white mt-4 leading-snug pt-4 border-t border-white/15">註冊電業承辦商牌照成功續期</h3>
+          </div>
+        </a>
+
+        <!-- Stat -->
+        <a href="#article-preview" data-story="team" class="card group md:col-span-3 min-h-[280px] md:min-h-[298px] rounded-sm bg-accent p-8 flex flex-col justify-between text-white" data-cat="company" data-text="集團里程碑 大灣區 100 技術專才 團隊擴展 group milestone greater bay area 100 technical staff expansion">
+          <div class="meta text-white/85"><span class="text-white">公司動向</span><span>3 月 8 日</span><span class="rt"><i class="fa-regular fa-clock"></i>2 分鐘</span></div>
+          <div>
+            <p class="text-7xl leading-none font-hero" style="font-weight: 600;">100<span class="text-4xl">+</span></p>
+            <h3 class="text-base mt-4 leading-snug">逾 100 名專業工程人員立足大灣區</h3>
+          </div>
+        </a>
+
+        <!-- MTR -->
+        <a href="#article-preview" id="mtr-c8508" data-story="mtr" class="card group md:col-span-7 min-h-[298px] rounded-sm overflow-hidden bg-brand-light grid grid-cols-1 sm:grid-cols-5 scroll-mt-48" data-cat="projects" data-text="港鐵 冷凍水 冷凝水 水管更換 維修保養 mtr c8508-21e chilled water condenser pipe replacement">
+          <div class="sm:col-span-2 relative min-h-[220px] overflow-hidden">
+            <img src="../images/approved/What-is-Condenser-Water.jpg" alt="製冷系統冷凝水運作原理示意圖" class="zoom absolute inset-0 w-full h-full object-cover">
+          </div>
+          <div class="sm:col-span-3 p-8 flex flex-col justify-center">
+            <div class="meta text-ink/50"><span class="tag">工程項目</span><span>2026 年 4 月 15 日</span><span class="rt"><i class="fa-regular fa-clock"></i>3 分鐘</span></div>
+            <h3 class="text-2xl text-brand mt-3 leading-snug">港鐵（MTR）C8508-21E 冷凍水及冷凝水喉管更換工程正式展開</h3>
+            <p class="text-ink/60 mt-3 leading-relaxed">為港鐵（MTR）網絡提供長期機電維修保養支援。</p>
+            <span class="arrow-link inline-flex items-center gap-4 text-brand font-bold text-sm mt-6">了解更多 <span class="arrow-line h-[2px] bg-accent"></span></span>
+          </div>
+        </a>
+
+        <!-- Safety quote -->
+        <a href="#article-preview" data-story="safety-drill" class="card group md:col-span-5 min-h-[300px] md:min-h-[360px] rounded-sm border border-brand/15 p-8 md:p-10 flex flex-col justify-between hover:border-accent transition-colors" data-cat="safety" data-text="地盤安全演習 零意外 早操 安全文化 site safety drill day zero accident morning exercise iso 45001">
+          <div class="flex items-center justify-between gap-4">
+            <div class="meta text-ink/50"><span class="tag">安全文化</span><span>4 月 2 日</span><span class="rt"><i class="fa-regular fa-clock"></i>2 分鐘</span></div>
+            <span class="w-11 h-11 shrink-0 rounded-sm bg-brand-light flex items-center justify-center text-accent"><i class="fa-solid fa-helmet-safety"></i></span>
+          </div>
+          <div>
+            <i class="fa-solid fa-quote-left text-3xl text-accent/40"></i>
+            <p class="text-3xl md:text-4xl text-brand leading-tight mt-3 font-hero" style="font-weight: 500;">「零意外是一種日常習慣，而非單純指標。」</p>
+            <h3 class="text-sm text-ink/70 mt-6 pt-5 border-t border-brand/10">地盤安全演習日深化前線人員安全意識</h3>
+          </div>
+        </a>
+
+        <!-- Banking -->
+        <a href="#article-preview" data-story="cooling-tower" class="card group md:col-span-7 block" data-cat="projects" data-text="國際銀行 後備冷卻塔 更換 喉管 商業項目 global banking clients standby cooling tower replacement pipework">
+          <div class="relative overflow-hidden rounded-sm h-[260px] md:h-[270px]">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_a5781dbf5f_df81fd61a57ef38d.png" alt="冷卻塔" class="zoom w-full h-full object-cover">
+            <span class="absolute top-4 left-4 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-building text-accent"></i>商業樓宇</span>
+          </div>
+          <div class="flex items-start justify-between gap-6 pt-5 pb-5 border-b border-brand/15">
+            <div>
+              <div class="meta text-ink/50"><span class="tag">工程項目</span><span>2 月 18 日</span><span class="rt"><i class="fa-regular fa-clock"></i>3 分鐘</span></div>
+              <h3 class="text-xl md:text-2xl text-brand mt-2 leading-snug">為國際銀行客戶更換後備冷卻塔機組</h3>
+            </div>
+            <span class="w-11 h-11 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
+          </div>
+        </a>
+
+        <!-- Production line -->
+        <a href="#article-preview" data-story="ductwork" class="card group md:col-span-8 min-h-[320px] relative rounded-sm overflow-hidden" data-cat="company" data-text="珠海廠房 香港工場 生產線 風管 金屬配件 zhuhai factory hong kong workshop production line ductwork metal fittings">
+          <img src="../images/approved/ductwork-production.jpg" alt="用於風管加工的鈑金成形設備" class="zoom absolute inset-0 w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-dark/70 to-brand-dark/10"></div>
+          <div class="absolute inset-y-0 left-0 p-8 md:p-10 flex flex-col justify-center max-w-md">
+            <div class="meta text-white/70"><span class="tag">公司動向</span><span>2026 年 1 月 30 日</span><span class="rt"><i class="fa-regular fa-clock"></i>4 分鐘</span></div>
+            <h3 class="text-2xl md:text-3xl text-white mt-3 leading-tight">珠海廠房與香港工場協同確保風管供應穩定</h3>
+            <p class="text-white/70 mt-3 leading-relaxed">自設暖通空調（HVAC）風管及金屬配件生產線，全面支援各前線工程進度。</p>
+            <span class="inline-flex items-center gap-4 text-white font-bold text-sm mt-6">了解更多 <span class="w-10 h-[2px] bg-accent"></span></span>
+          </div>
+        </a>
+
+        <!-- GBA milestone -->
+        <a href="#article-preview" data-story="macau" class="card group md:col-span-4 min-h-[320px] rounded-sm bg-brand-dark p-8 flex flex-col justify-between" data-cat="company" data-text="大灣區 里程碑 澳門 2006 發展 gba greater bay area milestone macau 2006 expansion">
+          <div class="meta text-white/55"><span class="tag">公司動向</span><span class="rt"><i class="fa-regular fa-clock"></i>3 分鐘</span></div>
+          <div>
+            <span class="text-7xl text-accent leading-none font-hero" style="font-weight: 600;">'06</span>
+            <h3 class="text-xl text-white mt-5 leading-snug pt-5 border-t border-white/15">由 2006 年澳門起步，發展成為覆蓋大灣區的工程集團</h3>
+          </div>
+        </a>
+      </div>
+      <p id="empty" class="hidden text-center py-20 text-ink/50">沒有符合篩選條件的文章。<button id="reset" class="text-brand font-bold underline underline-offset-4">清除篩選</button></p>
+
+      <!-- Related -->
+      <div id="related" class="mt-24 pt-14 border-t border-brand/15">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-4"><span class="w-8 h-px bg-accent"></span>延伸閱讀</span>
+            <h2 class="text-3xl md:text-4xl text-brand">相關文章</h2>
+          </div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-ink/50">精選主題：<span id="rel-topic" class="text-accent">全部主題</span></p>
+        </div>
+        <div id="rel-wrap" class="grid grid-cols-1 lg:grid-cols-12 gap-8"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Insights -->
+  <section id="insights" class="relative overflow-hidden bg-brand-dark text-white scroll-mt-20">
+    <img src="../images/people/career.png?v=3" alt="" class="absolute inset-0 w-full h-full object-cover opacity-15">
+    <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/92 to-brand-dark/70"></div>
+    <div class="relative w-full max-w-[1440px] mx-auto px-6 lg:px-14 py-24 md:py-36 grid grid-cols-1 lg:grid-cols-12 gap-14 items-start">
+      <div class="lg:col-span-4 lg:sticky lg:top-40">
+        <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>工程洞察</span>
+        <h2 class="text-4xl md:text-5xl leading-[1.1]">來自我們<span class="text-accent">工程師的觀點。</span></h2>
+        <p class="text-white/65 text-lg mt-6 leading-relaxed">在全天候無休運作的場所交付屋宇設備工程的實戰經驗分享。</p>
+        <span class="hidden lg:block text-8xl text-white/10 mt-10 font-hero leading-none" style="font-weight: 600;">03</span>
+      </div>
+      <div class="lg:col-span-8">
+        <ul class="border-t border-white/15">
+          <li>
+      <a href="#article-preview" data-story="railway-insight" class="group grid grid-cols-1 sm:grid-cols-[14rem_1fr_auto] gap-6 items-center py-8 border-b border-white/15">
+              <div class="h-40 rounded-sm overflow-hidden"><img src="../images/approved/railway-pipework.jpg" alt="金鐘站屋宇設備喉管工程" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"></div>
+              <div>
+                <div class="meta text-white/50"><span class="tag">技術專題</span><span class="rt"><i class="fa-regular fa-clock"></i>7 分鐘閱讀</span></div>
+                <h3 class="text-2xl mt-2 leading-snug">在不影響鐵路運作下更換冷凍水喉管</h3>
+                <p class="text-white/60 mt-2 leading-relaxed">如何透過分段封路施工、預製管段及臨時旁通系統，維持製冷運作不間斷。</p>
+              </div>
+              <span class="hidden sm:flex w-12 h-12 rounded-full border border-white/20 items-center justify-center group-hover:bg-accent group-hover:border-accent transition-colors"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+          </li>
+          <li>
+      <a href="#article-preview" data-story="safety-insight" class="group grid grid-cols-1 sm:grid-cols-[14rem_1fr_auto] gap-6 items-center py-8 border-b border-white/15">
+              <div class="h-40 rounded-sm overflow-hidden"><img src="../images/approved/Briefing.jpeg" alt="地盤安全簡報會" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"></div>
+              <div>
+                <div class="meta text-white/50"><span class="tag">安全文化</span><span class="rt"><i class="fa-regular fa-clock"></i>5 分鐘閱讀</span></div>
+                <h3 class="text-2xl mt-2 leading-snug">每日早會演習、險失事故通報，以及微小習慣如何預防重大意外</h3>
+              </div>
+              <span class="hidden sm:flex w-12 h-12 rounded-full border border-white/20 items-center justify-center group-hover:bg-accent group-hover:border-accent transition-colors"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+          </li>
+          <li>
+      <a href="#article-preview" data-story="retrofit" class="group grid grid-cols-1 sm:grid-cols-[14rem_1fr_auto] gap-6 items-center py-8 border-b border-white/15">
+              <div class="h-40 rounded-sm overflow-hidden"><img src="../images/approved/What-is-Condenser-Water.jpg" alt="冷凝水系統" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"></div>
+              <div>
+                <div class="meta text-white/50"><span class="tag">可持續發展</span><span class="rt"><i class="fa-regular fa-clock"></i>6 分鐘閱讀</span></div>
+                <h3 class="text-2xl mt-2 leading-snug">為現有暖通空調（HVAC）機房進行節能改造</h3>
+                <p class="text-white/60 mt-2 leading-relaxed">發掘現有商業大廈中最快見效的節能升級方案。</p>
+              </div>
+              <span class="hidden sm:flex w-12 h-12 rounded-full border border-white/20 items-center justify-center group-hover:bg-accent group-hover:border-accent transition-colors"><i class="fa-solid fa-arrow-right"></i></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter strip -->
+  <section id="newsletter" class="bg-accent scroll-mt-20">
+    <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 py-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-6">
+        <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-white/75 mb-2">緊貼最新資訊 · 秉持「冠天標準」，呈獻卓越工程</p>
+        <h2 class="text-3xl md:text-4xl text-white leading-tight">留下您的聯絡資料。</h2>
+      </div>
+      <form id="nl-form" action="mailto:info@crownsky.hk" class="lg:col-span-6 flex flex-col sm:flex-row flex-wrap gap-3">
+        <label for="nl-email" class="sr-only">電郵地址</label>
+        <input id="nl-email" type="email" required placeholder="you@company.com" class="flex-1 bg-white rounded-sm px-5 py-4 text-sm text-brand placeholder-brand/40 focus:outline-none focus:ring-2 focus:ring-brand">
+        <button class="bg-brand text-white px-8 py-4 rounded-sm text-sm font-bold hover:bg-white hover:text-brand transition-colors">以電郵訂閱</button>
+        <p id="nl-msg" role="status" class="hidden basis-full text-sm text-white font-bold">請在您的電郵應用程式中傳送草稿，以完成登記。</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="footer" class="bg-brand-dark text-white pt-20 pb-8">
+    <div class="max-w-7xl mx-auto px-6 lg:px-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 mb-14 border-b border-white/10 pb-14">
+        <div id="footer-brand" class="lg:col-span-4">
+          <a href="11-Crown%20Sky%20Engineering%20-%20Home%20E.html" class="flex items-center gap-3 mb-6">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Ffb53067c-0efe-4a8d-87ac-62392bb36761.png" alt="冠天工程標誌" class="h-10 w-auto brightness-0 invert">
+            <span class="text-2xl font-black tracking-tighter">冠天工程</span>
+          </a>
+          <p class="text-accent text-sm font-bold tracking-wide mb-3" style="font-family: var(--font-hero);">秉持「冠天標準」，呈獻卓越工程</p>
+          <p class="text-white/50 text-sm max-w-sm leading-relaxed">專營機電（E&amp;M）、暖通空調（HVAC）、屋宇建造、改建及加建（A&amp;A）及室內裝修工程；香港機電工程署（EMSD）、建造業議會（CIC）及屋宇署（BD）註冊承建商。</p>
+          <div id="footer-caring-org" class="mt-8 inline-flex items-center justify-center gap-4 bg-white rounded-sm py-3 px-5">
+            <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Fe046e575-9fbe-4200-b64c-acad71927ebc.png" alt="建造業關愛機構標誌" class="h-16 w-auto">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-accent">認可機構</p>
+              <p class="text-sm font-bold text-brand leading-snug mt-0.5">建造業關愛機構</p>
+              <p class="text-[11px] font-semibold text-ink/60 leading-snug">Caring Organisation in Construction</p>
+            </div>
+          </div>
+        </div>
+        <div id="footer-company" class="lg:col-span-2">
+          <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">認識冠天</h4>
+          <ul class="space-y-3 text-sm text-white/60">
+            <li><a href="1-Crown%20Sky%20Engineering%20-%20About.html" class="hover:text-white transition-colors">公司簡介</a></li>
+            <li><a href="10-Crown%20Sky%20Engineering%20-%20Leader.html" class="hover:text-white transition-colors">領導團隊</a></li>
+            <li><a href="3-Crown%20Sky%20Engineering%20-%20Compan.html" class="hover:text-white transition-colors">發展里程碑</a></li>
+            <li><a href="2-Crown%20Sky%20Engineering%20-%20Awards.html" class="hover:text-white transition-colors">獎項與認可</a></li>
+            <li><a href="8-Crown%20Sky%20Engineering%20-%20Career.html" class="hover:text-white transition-colors">人才招募</a></li>
+          </ul>
+        </div>
+        <div id="footer-expertise" class="lg:col-span-2">
+          <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">業務範疇</h4>
+          <ul class="space-y-3 text-sm text-white/60">
+            <li><a href="4-Crown%20Sky%20Engineering%20-%20Our%20Se.html" class="hover:text-white transition-colors">專業服務</a></li>
+            <li><a href="5-Crown%20Sky%20Engineering%20-%20Projec.html" class="hover:text-white transition-colors">工程項目</a></li>
+            <li><a href="6-Crown%20Sky%20Engineering%20-%20Sustai.html" class="hover:text-white transition-colors">可持續發展</a></li>
+            <li><a href="12-Crown%20Sky%20Engineering%20-%20News%20a.html" class="hover:text-white transition-colors">最新動態</a></li>
+          </ul>
+        </div>
+        <div id="footer-connect" class="md:col-span-2 lg:col-span-4">
+          <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">聯絡我們</h4>
+          <div class="space-y-4 text-sm text-white/70">
+            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>香港新界火炭坳背灣街 34–36 號威力工業中心 B 座 10 樓 15–16 室</span></div>
+            <div class="flex items-center gap-4"><i class="fa-solid fa-phone text-accent w-4"></i><a href="tel:+85236190396" class="hover:text-white">+852 3619 0396</a></div>
+            <div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a href="mailto:info@crownsky.hk" class="hover:text-white">info@crownsky.hk</a></div>
+          </div>
+          <div class="flex gap-3 mt-6">
+      <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-accent transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-accent transition-colors" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" class="w-10 h-10 bg-white/10 rounded-sm flex items-center justify-center hover:bg-accent transition-colors" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+          </div>
+        </div>
+      </div>
+      <div id="footer-iso" class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
+        <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-accent shrink-0">ISO 認證</p>
+        <img src="../images/0727-Crown%20Sky%20ISO%20Logo.png" alt="ISO 9001:2015、ISO 14001:2015 及 ISO 45001:2018 認證標誌" class="h-28 sm:h-32 w-auto max-w-full rounded-sm border border-white/10 bg-white object-contain" loading="lazy">
+      </div>
+      <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
+        <span>© 2026 冠天工程有限公司。版權所有。
+          <a href="https://galastarmedia.com" class="table mx-auto md:mx-0 mt-2 text-white/70 underline underline-offset-2 hover:text-white transition-colors">網站由 Gala Star Media 提供技術支援</a>
+        </span>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white transition-colors">私隱政策</a>
+          <a href="#" class="hover:text-white transition-colors">使用條款</a>
+          <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html" class="hover:text-white transition-colors">聯絡我們</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="article-preview" aria-labelledby="preview-title" class="m-auto w-[calc(100%_-_2rem)] max-w-2xl max-h-[85vh] overflow-auto rounded-sm bg-white text-ink shadow-2xl backdrop:bg-brand-dark/80">
+    <div class="p-6 md:p-8">
+      <div class="flex items-start justify-between gap-4">
+        <h2 id="preview-title" class="text-2xl md:text-3xl text-brand leading-tight"></h2>
+        <form method="dialog">
+          <button type="submit" autofocus class="w-11 h-11 rounded-full border border-brand/20 text-brand hover:bg-brand hover:text-white" aria-label="關閉文章"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+        </form>
+      </div>
+      <img id="preview-image" alt="" class="mt-5 w-full max-h-72 object-contain rounded-sm bg-brand-light" hidden>
+      <p id="preview-copy" class="mt-5 text-ink/75 leading-relaxed"></p>
+      <a id="preview-link" class="text-brand font-bold underline underline-offset-4"></a>
+    </div>
+  </dialog>
+
+  <script>
+    const header = document.getElementById('header');
+    const setHeader = () => {
+      if (window.scrollY > 60) { header.classList.add('scrolled'); header.classList.replace('py-2.5', 'py-2'); }
+      else { header.classList.remove('scrolled'); header.classList.replace('py-2', 'py-2.5'); }
+    };
+    window.addEventListener('scroll', setHeader); setHeader();
+
+    const menu = document.getElementById('mobile-menu');
+    document.getElementById('menu-btn').addEventListener('click', () => { menu.classList.remove('hidden'); menu.classList.add('flex'); });
+    const closeMenu = () => { menu.classList.add('hidden'); menu.classList.remove('flex'); };
+    document.getElementById('menu-close').addEventListener('click', closeMenu);
+    document.querySelectorAll('.nav-acc').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const panel = btn.nextElementSibling;
+        const willOpen = panel.classList.contains('hidden');
+        panel.classList.toggle('hidden', !willOpen);
+        panel.classList.toggle('flex', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        const icon = btn.querySelector('i');
+        if (icon) icon.classList.toggle('rotate-180', willOpen);
+      });
+    });
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeMenu));
+
+    document.querySelectorAll('a[href^="#"]:not([data-story])').forEach(a => a.addEventListener('click', (e) => {
+      const id = a.getAttribute('href');
+      if (id.length > 1 && document.querySelector(id)) { e.preventDefault(); document.querySelector(id).scrollIntoView({ behavior: 'smooth' }); }
+    }));
+
+    document.getElementById('nl-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('nl-email').value.trim();
+      window.location.href = `${e.currentTarget.action}?subject=${encodeURIComponent('冠天最新動態及資訊')}&body=${encodeURIComponent(`請將冠天最新動態及工程資訊發送至 ${email}。`)}`;
+      document.getElementById('nl-msg').classList.remove('hidden');
+    });
+
+    /* Featured carousel */
+    const featured = document.getElementById('featured');
+    const slides = [...featured.querySelectorAll('.slide')];
+    const segs = [...featured.querySelectorAll('.seg')];
+    const fcCount = document.getElementById('fc-count');
+    let pool = slides.map((_, i) => i), cur = 0;
+    const show = (i) => {
+      cur = i;
+      slides.forEach((s, k) => {
+        s.classList.toggle('active', k === i);
+        s.inert = k !== i;
+      });
+      document.getElementById('featured-read').dataset.story = slides[i].dataset.story;
+      const pos = pool.indexOf(i);
+      segs.forEach((sg, k) => {
+        sg.style.display = k < pool.length ? '' : 'none';
+        sg.classList.remove('active', 'done'); void sg.offsetWidth;
+        if (k < pos) sg.classList.add('done');
+        if (k === pos) sg.classList.add('active');
+      });
+      fcCount.textContent = String(pos + 1).padStart(2, '0') + ' / ' + String(pool.length).padStart(2, '0');
+    };
+    const step = (dir) => { const pos = pool.indexOf(cur); show(pool[(pos + dir + pool.length) % pool.length]); };
+    document.getElementById('fc-prev').addEventListener('click', () => step(-1));
+    document.getElementById('fc-next').addEventListener('click', () => step(1));
+    segs.forEach(sg => sg.querySelector('i').addEventListener('animationend', () => { if (sg.classList.contains('active') && pool.length > 1) step(1); }));
+
+    /* Filters + search */
+    const chips = document.querySelectorAll('.chip');
+    const cards = [...document.querySelectorAll('#cards > .card')].filter(c => c !== featured);
+    const search = document.getElementById('search');
+    const count = document.getElementById('count');
+    const empty = document.getElementById('empty');
+    let current = 'all';
+    const apply = () => {
+      const q = search.value.trim().toLowerCase();
+      const match = el => (current === 'all' || el.dataset.cat === current) && (!q || el.dataset.text.includes(q));
+      let n = 0;
+      cards.forEach(c => { const ok = match(c); c.classList.toggle('is-hidden', !ok); c.classList.remove('pop'); if (ok) { n++; void c.offsetWidth; c.classList.add('pop'); } });
+      pool = slides.map((s, i) => match(s) ? i : -1).filter(i => i > -1);
+      featured.classList.toggle('is-hidden', pool.length === 0);
+      if (pool.length) { n += pool.length; show(pool.includes(cur) ? cur : pool[0]); }
+      count.textContent = n + ' 篇文章';
+      empty.classList.toggle('hidden', n > 0);
+      renderRelated();
+    };
+    chips.forEach(ch => ch.addEventListener('click', () => {
+      chips.forEach(x => x.setAttribute('aria-pressed', 'false'));
+      ch.setAttribute('aria-pressed', 'true');
+      current = ch.dataset.filter; apply();
+    }));
+    search.addEventListener('input', apply);
+    document.getElementById('reset').addEventListener('click', () => {
+      search.value = ''; current = 'all';
+      chips.forEach(x => x.setAttribute('aria-pressed', x.dataset.filter === 'all' ? 'true' : 'false'));
+      apply();
+    });
+
+    /* Related articles */
+    const related = [
+      { cat: 'company', label: '公司動向', title: '冠天簽署《有能者・聘之約章》', time: 1, img: '../images/approved/office-meeting.jpg', url: 'https://www.instagram.com/crownskyhk/p/DfROi5UM99I/', excerpt: '冠天參與勞工及福利局推出的約章計劃，致力營造共融友善的工作環境。' },
+      { cat: 'projects', label: '工程項目', title: '港鐵（MTR）M1099：兩年屋宇設備維修保養回顧', time: 4, img: '../images/approved/railway-pipework.jpg', imageAlt: '屋宇設備喉管系統', detail: '屋宇設備維修保養涵蓋定期巡檢、保養及協調工作，以確保鐵路設施正常運作。圖示為屋宇設備喉管，並非 M1099 合約的現場實景照片。' },
+      { cat: 'certifications', label: '資歷認證', title: 'ISO 45001 為工地運作帶來的實際改變', time: 4, img: '../images/approved/safety-moment.webp', imageAlt: '冠天安全時刻', excerpt: '職安健管理體系為前線工程人員帶來的實質保障。', detail: 'ISO 45001 提供系統化框架，協助團隊於動工前識別危害、諮詢前線人員的安全意見、記錄事故並檢視控制措施成效。該標準強調持續改進，而非一次性檢查。', link: ['2-Crown%20Sky%20Engineering%20-%20Awards.html#iso-ledger', '查看 ISO 認證紀錄'] },
+      { cat: 'certifications', label: '資歷認證', title: '為客戶拆解 CPAS 承建商表現評核制度', time: 3, img: '../images/approved/grand-opening-136.webp', imageAlt: '2025 年 11 月冠天新辦公室開幕典禮', detail: '承建商表現評核制度讓客戶了解合約工程的交付質素，具體評核準則視乎計劃及合約要求而定。冠天的建造業議會（CIC）註冊分包商制度註冊資格及廉政公署《誠信約章》均為獨立認可，並非 CPAS 評分。圖片攝於辦公室開幕典禮，並非評核現場照片。', link: ['2-Crown%20Sky%20Engineering%20-%20Awards.html#cpas', '查看建造業議會（CIC）註冊詳情'] },
+      { cat: 'safety', label: '安全文化', title: '險失事故通報：首年推行的數據成果', time: 3, img: '../images/people/career.png?v=3', excerpt: '簡單而持續的通報習慣，如何有效減少各地盤重複出現的隱患。' },
+      { cat: 'safety', label: '安全文化', title: '於擠迫機房內進行高空工作的安全要點', time: 5, img: '../images/people/mep.png?v=3', detail: '預先圍繞固定設備及其他工種規劃動線，選用合適的工作平台，並時刻確保逃生通道暢通無阻。' },
+      { cat: 'company', label: '公司動向', title: '認識我們的珠海風管加工團隊', time: 4, img: '../images/approved/ductwork-production.jpg', excerpt: '每一段運抵香港地盤的優質風管背後，都有這支專業製造團隊的默默付出。' },
+      { cat: 'company', label: '公司動向', title: '2026 年度見習工程師計劃現正接受申請', time: 2, img: '../images/people/aa.png?v=3', detail: '歡迎瀏覽「加入我們」頁面，了解最新空缺及申請方法，查閱現行招聘職位及入職要求。', link: ['8-Crown%20Sky%20Engineering%20-%20Career.html', '瀏覽現正招聘職位'] }
+    ];
+    const topicNames = { all: '全部主題', projects: '工程項目', certifications: '資歷認證', safety: '安全文化', company: '公司動向' };
+    function renderRelated() {
+      const picks = related.filter(r => current === 'all' || r.cat === current);
+      const list = picks.concat(related.filter(r => !picks.includes(r))).slice(0, 4);
+      document.getElementById('rel-topic').textContent = topicNames[current];
+      const [lead, ...others] = list;
+      const meta = (r, dark) => `<div class="meta ${dark ? 'text-white/60' : 'text-ink/50'}"><span class="tag">${r.label}</span><span class="rt"><i class="fa-regular fa-clock"></i>${r.time} 分鐘閱讀</span></div>`;
+      document.getElementById('rel-wrap').innerHTML =
+        `<a ${relatedLink(lead)} class="pop group lg:col-span-5 block">
+           <div class="overflow-hidden rounded-sm aspect-[16/11]"><img src="${lead.img}" alt="${lead.imageAlt || ''}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"></div>
+           <div class="pt-6 pb-6 border-b border-brand/15">${meta(lead)}
+             <h3 class="text-2xl text-brand mt-3 leading-tight">${lead.title}</h3>
+             ${lead.excerpt ? `<p class="text-ink/60 mt-2 leading-relaxed">${lead.excerpt}</p>` : ''}
+           </div>
+         </a>
+         <div class="lg:col-span-7 flex flex-col border-t border-brand/15">` +
+        others.map((r, i) =>
+          `<a ${relatedLink(r)} class="related-list-item pop group flex items-center gap-6 py-6 border-b border-brand/15" style="animation-delay:${(i + 1) * 80}ms">
+             <span class="text-sm font-bold text-accent w-6">${String(i + 2).padStart(2, '0')}</span>
+             <div class="related-thumbnail w-28 h-20 shrink-0 rounded-sm overflow-hidden"><img src="${r.img}" alt="${r.imageAlt || ''}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"></div>
+             <div class="flex-1 min-w-0">${meta(r)}<h3 class="text-lg text-brand mt-2 leading-snug group-hover:text-accent transition-colors">${r.title}</h3></div>
+             <span class="hidden sm:flex w-11 h-11 shrink-0 rounded-full border border-brand/20 items-center justify-center text-brand group-hover:bg-accent group-hover:text-white group-hover:border-accent transition-colors"><i class="fa-solid fa-arrow-right text-xs"></i></span>
+           </a>`).join('') + `</div>`;
+    }
+
+    function relatedLink(article) {
+      return article.url ? `href="${article.url}"` : `href="#article-preview" data-related="${related.indexOf(article)}" aria-haspopup="dialog"`;
+    }
+
+    const details = {
+      hkia: 'T2M324 工程支援香港國際機場（HKIA）海天中轉大樓項目。在運作中的機場內進行暖通空調（HVAC）工程，必須配合客運大樓的日常營運妥善協調。圖示為機場航拍模擬效果圖，並非施工現場實景照片。',
+      electrical: '冠天於香港機電工程署（EMSD）的註冊電業承辦商牌照註冊編號為 035303。',
+      mtr: 'C8508-21E 項目負責更換港鐵（MTR）網絡內的冷凍水及冷凝水喉管。冷凍水將製冷效能輸送至大廈設備系統，而冷凝水則負責將熱量從冷水機組帶走。圖示為系統原理示意圖，並非工地實景照片。',
+      office: '2025 年 11 月 27 日，冠天邀請團隊成員及業界夥伴蒞臨火炭全新辦公室共賀喬遷。「公司里程碑」相冊內收錄了開幕當日的精彩照片。',
+      gifts: '客戶與業界合作夥伴紛紛送上花籃及賀禮，祝賀冠天火炭新辦公室隆重開幕。',
+      workspace: '全新火炭辦公室設有寬敞的共享協作空間及設備齊全的茶水間，方便團隊日常溝通交流。',
+      team: '冠天擁有超過 100 名專業人員，為大灣區各地的屋宇設備、項目交付及維修保養工程提供堅實支援。',
+      'safety-drill': '實戰安全演習讓前線人員重溫地盤安全程序，並在事故發生前熟習應變處理方法。',
+      'cooling-tower': '後備冷卻塔是建築物散熱系統的重要一環，更換工程需配合大廈持續的製冷需求協調通道及安裝安排。',
+      ductwork: '冠天位於珠海的廠房及香港工場自行加工暖通空調（HVAC）風管及金屬配件，廠內預製有助靈活配合前線安裝進度。',
+      macau: '冠天的發展歷程於 2006 年在澳門展開，其後逐步擴展業務至整個大灣區。',
+      'railway-insight': '在運作中的鐵路環境內，透過分段封路施工時段、預製管段及臨時旁通管道，可在更換部分喉管的同時維持製冷服務不中斷。',
+      'safety-insight': '安全簡報與定期演習有助人員及早識別風險，而險失事故通報機制則讓監督人員在意外發生前處理重複出現的隱患。',
+      retrofit: '節能改造應由量度機組實際效能及檢視運作時間表入手；控制系統、水泵運行及設備狀況均會直接影響製冷能耗。'
+    };
+    const destinations = {
+      office: ['3-Crown%20Sky%20Engineering%20-%20Compan.html#gallery', '查看公司相冊'],
+      macau: ['3-Crown%20Sky%20Engineering%20-%20Compan.html#ms-2006', '查看澳門里程碑']
+    };
+    const preview = document.getElementById('article-preview');
+    const previewImage = document.getElementById('preview-image');
+    const previewLink = document.getElementById('preview-link');
+    previewImage.addEventListener('error', () => { previewImage.hidden = true; });
+    let opener;
+    document.querySelectorAll('[data-story]').forEach(link => link.setAttribute('aria-haspopup', 'dialog'));
+    document.addEventListener('click', event => {
+      const trigger = event.target.closest('a[data-story], a[data-related]');
+      if (!trigger) return;
+      const key = trigger.dataset.story;
+      const article = related[trigger.dataset.related];
+      const card = key === 'hkia' ? document.getElementById('lead-story') : document.querySelector(`#cards [data-story="${key}"]:not(#featured-read), #insights [data-story="${key}"]`);
+      if (!article && !card) return;
+      event.preventDefault();
+      opener = trigger;
+      const image = (card || trigger).querySelector('img');
+      document.getElementById('preview-title').textContent = article?.title || (key === 'hkia' ? document.querySelector('#lead h2') : card.querySelector('h3')).textContent;
+      document.getElementById('preview-copy').textContent = article ? (article.detail || article.excerpt) : details[key];
+      const src = image?.getAttribute('src') || article?.img;
+      previewImage.hidden = !src;
+      if (src) {
+        previewImage.alt = article?.imageAlt || image?.alt || '';
+        previewImage.src = src;
+      } else {
+        previewImage.removeAttribute('src');
+      }
+      const destination = article?.link || destinations[key];
+      previewLink.hidden = !destination;
+      if (destination) {
+        [previewLink.href, previewLink.textContent] = destination;
+      } else {
+        previewLink.removeAttribute('href');
+      }
+      preview.showModal();
+    });
+    preview.addEventListener('click', event => { if (event.target === preview) preview.close(); });
+    preview.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+
+    show(0);
+    renderRelated();
+  </script>
+</body>
+</html>
