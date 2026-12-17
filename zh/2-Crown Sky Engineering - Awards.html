@@ -67,6 +67,11 @@
     @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .marquee { animation: marquee 34s linear infinite; }
 
+    .cs-slide { transition: opacity .35s ease; }
+    .cs-slide.is-dim { opacity: .55; }
+    .cs-slide.is-dim:hover { opacity: .9; }
+    .cs-slide.is-active .cert-card-frame { box-shadow: 0 0 0 2px #c9973f, 0 22px 42px -24px rgba(15,53,87,.35); }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -216,7 +221,6 @@
                 <div class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent mb-2">ISO 9001:2015</div>
                 <h3 class="text-2xl text-brand">品質管理體系</h3>
                 <p class="text-ink/60 mt-2 leading-relaxed">從設計到交付，每個暖通空調（HVAC）及改動與加建（A&amp;A）工程項目均遵循有據可查、可量化的品質管理流程。</p>
-                <div class="flex flex-wrap gap-x-6 gap-y-1 mt-4 text-xs font-bold text-ink/55"><span><i class="fa-regular fa-calendar-check text-accent mr-1.5"></i>最近審核 · 2026年7月</span><span><i class="fa-regular fa-hourglass-half text-accent mr-1.5"></i>有效期至 · 2027年7月</span></div>
               </div>
               <div class="col-span-2 flex justify-end"><span class="ledger-arrow w-12 h-12 rounded-full border border-brand/20 text-brand flex items-center justify-center transition-all"><i class="fa-solid fa-arrow-right"></i></span></div>
             </button>
@@ -228,7 +232,6 @@
                 <div class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent mb-2">ISO 14001:2015</div>
                 <h3 class="text-2xl text-brand">環境管理體系</h3>
                 <p class="text-ink/60 mt-2 leading-relaxed">施工期間的工地廢物、噪音及排放均經過周詳規劃、嚴密監測並持續減排。</p>
-                <div class="flex flex-wrap gap-x-6 gap-y-1 mt-4 text-xs font-bold text-ink/55"><span><i class="fa-regular fa-calendar-check text-accent mr-1.5"></i>最近審核 · 2026年7月</span><span><i class="fa-regular fa-hourglass-half text-accent mr-1.5"></i>有效期至 · 2027年7月</span></div>
               </div>
               <div class="col-span-2 flex justify-end"><span class="ledger-arrow w-12 h-12 rounded-full border border-brand/20 text-brand flex items-center justify-center transition-all"><i class="fa-solid fa-arrow-right"></i></span></div>
             </button>
@@ -240,7 +243,6 @@
                 <div class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent mb-2">ISO 45001:2018</div>
                 <h3 class="text-2xl text-brand">職業健康與安全管理體系</h3>
                 <p class="text-ink/60 mt-2 leading-relaxed">系統化的風險管控措施，全面保障工地上每位工程師、管工及工友的安全與健康。</p>
-                <div class="flex flex-wrap gap-x-6 gap-y-1 mt-4 text-xs font-bold text-ink/55"><span><i class="fa-regular fa-calendar-check text-accent mr-1.5"></i>最近審核 · 2026年7月</span><span><i class="fa-regular fa-hourglass-half text-accent mr-1.5"></i>有效期至 · 2027年7月</span></div>
               </div>
               <div class="col-span-2 flex justify-end"><span class="ledger-arrow w-12 h-12 rounded-full border border-brand/20 text-brand flex items-center justify-center transition-all"><i class="fa-solid fa-arrow-right"></i></span></div>
             </button>
@@ -274,9 +276,8 @@
           <li class="flex items-center justify-between py-4 border-b border-brand/10"><span class="font-semibold text-brand flex items-center gap-3"><i class="fa-solid fa-ruler-combined text-accent w-4"></i>工作經驗及施工執行</span><span class="text-accent text-sm font-bold">02</span></li>
           <li class="flex items-center justify-between py-4 border-b border-brand/10"><span class="font-semibold text-brand flex items-center gap-3"><i class="fa-solid fa-calendar-check text-accent w-4"></i>財務及誠信管理</span><span class="text-accent text-sm font-bold">03</span></li>
         </ul>
-        <div class="flex flex-wrap gap-x-6 gap-y-1 mt-5 text-xs font-bold text-ink/55"><span><i class="fa-regular fa-calendar-check text-accent mr-1.5"></i>最近評核 · 2025年第四季</span><span><i class="fa-regular fa-hourglass-half text-accent mr-1.5"></i>有效期至 · 2028年第四季</span></div>
         <blockquote class="mt-10 pl-6 border-l-2 border-accent">
-          <p class="text-xl md:text-2xl text-brand leading-snug font-hero" style="font-weight: 500;">「證書只是一刻的定格，卓越表現卻是一種習慣——在每個工地日復一日、腳踏實地贏得。」</p>
+          <p class="text-xl md:text-2xl text-brand leading-snug font-hero" style="font-weight: 500;">「證書只是一刻的定格，卓越表現卻是一種習慣<span style="font-family: 'Noto Sans TC', 'PingFang HK', sans-serif;">──</span>在每個工地日復一日、腳踏實地贏得。」</p>
           <footer class="text-xs font-bold uppercase tracking-widest text-ink/55 mt-4">羅家俊（Otto Law），董事總經理</footer>
         </blockquote>
       </div>
@@ -292,7 +293,7 @@
           <h2 class="text-4xl md:text-6xl text-brand leading-[1.05]">減輕環境足跡，<br>點亮綠色工地。</h2>
         </div>
         <div class="lg:col-span-5">
-          <p class="text-ink/65 text-lg leading-relaxed">兩項節能約章，體現我們在辦公室與工地減低能源消耗的決心——從頭頂照明到日常工作習慣，全面實踐綠色營運。</p>
+          <p class="text-ink/65 text-lg leading-relaxed">兩項節能約章，體現我們在辦公室與工地減低能源消耗的決心<span style="font-family: 'Noto Sans TC', 'PingFang HK', sans-serif;">──</span>從頭頂照明到日常工作習慣，全面實踐綠色營運。</p>
         </div>
       </div>
 
@@ -389,11 +390,14 @@
           <p class="text-ink/65 text-lg mt-5 max-w-xl">瀏覽我們的各類證書及約章——點擊任何證書即可放大查閱完整內容。</p>
 
         </div>
-        <div class="flex items-center gap-6">
-          <span class="text-sm font-bold text-brand tabular-nums" aria-live="polite"><span id="cs-current" class="text-accent">01</span> / <span id="cs-total">07</span></span>
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-bold text-brand tabular-nums shrink-0" aria-live="polite"><span id="cs-current" class="text-accent">01</span> / <span id="cs-total">07</span></span>
+            <span id="cs-active-title" class="text-xs font-bold text-brand/75 border-l border-brand/15 pl-3 truncate max-w-[200px] sm:max-w-[280px]">《節能約章》</span>
+          </div>
           <div class="flex gap-3">
-            <button id="cs-prev" class="w-14 h-14 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors" aria-label="上一張證書"><i class="fa-solid fa-arrow-left"></i></button>
-            <button id="cs-next" class="w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center hover:bg-accent transition-colors" aria-label="下一張證書"><i class="fa-solid fa-arrow-right"></i></button>
+            <button id="cs-prev" class="w-14 h-14 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors disabled:opacity-35 disabled:pointer-events-none" aria-label="上一張證書"><i class="fa-solid fa-arrow-left"></i></button>
+            <button id="cs-next" class="w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center hover:bg-accent transition-colors disabled:opacity-35 disabled:pointer-events-none" aria-label="下一張證書"><i class="fa-solid fa-arrow-right"></i></button>
           </div>
         </div>
       </div>
@@ -438,7 +442,7 @@
             <span class="block text-accent font-bold text-[11px] uppercase tracking-[0.25em]">註冊認證</span>
             <span class="block text-xl text-brand mt-2 font-hero" style="font-weight: 600;">建造業議會「註冊專門行業承造商制度」（RSTCS）註冊</span>
             <span class="block text-sm text-ink/55 mt-1">建造業議會（CIC）</span>
-            <span class="inline-flex items-center gap-2 mt-3 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-sm"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>最近評核 · 2025年第四季</span>
+            <span class="inline-flex items-center gap-2 mt-3 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-sm"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>已認可</span>
           </span>
         </button>
       </article>
@@ -578,7 +582,7 @@
         <div id="footer-connect" class="md:col-span-2 lg:col-span-4">
           <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">聯絡我們</h4>
           <div class="space-y-4 text-sm text-white/70">
-            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>香港新界火炭坳背灣街 34–36 號威力工業中心 B 座 10 樓 15–16 室</span></div>
+            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>香港新界火炭坳背灣街 34–36 號豐盛工業中心 B 座 10 樓 15–16 室</span></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-phone text-accent w-4"></i><a href="tel:+85236190396" class="hover:text-white">+852 3619 0396</a></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a href="mailto:info@crownsky.hk" class="hover:text-white">info@crownsky.hk</a></div>
           </div>
@@ -655,39 +659,70 @@
     // Certificates slider
     const track = document.getElementById('cs-track');
     const slides = [...track.querySelectorAll('.cs-slide')];
+    const csPrev = document.getElementById('cs-prev');
+    const csNext = document.getElementById('cs-next');
+    const csTitle = document.getElementById('cs-active-title');
+    slides.forEach(s => {
+      const box = s.querySelector('span[class*="420px"]');
+      if (box) box.classList.add('cert-card-frame', 'transition-shadow', 'duration-300');
+    });
     document.getElementById('cs-total').textContent = String(slides.length).padStart(2, '0');
-    const positions = () => {
-      const { left } = track.getBoundingClientRect();
-      const max = track.scrollWidth - track.clientWidth;
-      return slides.map(slide => {
-        const rect = slide.getBoundingClientRect();
-        return Math.max(0, Math.min(max, track.scrollLeft + rect.left - left + (rect.width - track.clientWidth) / 2));
+    let activeIdx = 0;
+    let isProgScroll = false;
+    let progTimer = null;
+    const setActive = (idx, scroll = true) => {
+      activeIdx = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, n) => {
+        s.classList.toggle('is-active', n === activeIdx);
+        s.classList.toggle('is-dim', n !== activeIdx);
       });
+      const activeBtn = slides[activeIdx].querySelector('.cert-open');
+      if (csTitle && activeBtn) csTitle.textContent = activeBtn.dataset.title || '';
+      document.getElementById('cs-current').textContent = String(activeIdx + 1).padStart(2, '0');
+      document.getElementById('cs-bar').style.width = ((activeIdx + 1) / slides.length * 100) + '%';
+      csPrev.disabled = activeIdx === 0;
+      csNext.disabled = activeIdx === slides.length - 1;
+      if (scroll) {
+        const slide = slides[activeIdx];
+        const max = Math.max(0, track.scrollWidth - track.clientWidth);
+        const { left } = track.getBoundingClientRect();
+        const rect = slide.getBoundingClientRect();
+        const targetLeft = Math.max(0, Math.min(max, track.scrollLeft + rect.left - left + (rect.width - track.clientWidth) / 2));
+        isProgScroll = true;
+        clearTimeout(progTimer);
+        track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        progTimer = setTimeout(() => { isProgScroll = false; }, 550);
+      }
     };
-    const update = () => {
-      const offsets = positions();
-      const i = track.scrollLeft > 1 && track.scrollLeft >= offsets.at(-1) - 1
-        ? slides.length - 1
-        : offsets.reduce((closest, value, index) => Math.abs(value - track.scrollLeft) < Math.abs(offsets[closest] - track.scrollLeft) ? index : closest, 0);
-      document.getElementById('cs-current').textContent = String(i + 1).padStart(2, '0');
-      document.getElementById('cs-bar').style.width = ((i + 1) / slides.length * 100) + '%';
-    };
-    const move = direction => {
-      const offsets = positions();
-      const target = direction > 0 ? offsets.find(x => x > track.scrollLeft + 2) : offsets.findLast(x => x < track.scrollLeft - 2);
-      if (target !== undefined) track.scrollTo({ left: target, behavior: 'smooth' });
-    };
-    document.getElementById('cs-next').addEventListener('click', () => move(1));
-    document.getElementById('cs-prev').addEventListener('click', () => move(-1));
-    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    const move = direction => setActive(activeIdx + direction, true);
+    csNext.addEventListener('click', () => move(1));
+    csPrev.addEventListener('click', () => move(-1));
+    slides.forEach((s, n) => {
+      const btn = s.querySelector('.cert-open');
+      if (btn) btn.addEventListener('click', () => setActive(n, false));
+    });
+    let scrollTimer = null;
+    track.addEventListener('scroll', () => {
+      if (isProgScroll) return;
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const { left } = track.getBoundingClientRect();
+        const center = left + track.clientWidth / 2;
+        const nearest = slides.reduce((best, slide, idx) => {
+          const r = slide.getBoundingClientRect();
+          const dist = Math.abs(r.left + r.width / 2 - center);
+          return dist < best.dist ? { idx, dist } : best;
+        }, { idx: activeIdx, dist: Infinity }).idx;
+        setActive(nearest, false);
+      }, 120);
+    }, { passive: true });
     track.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault();
         move(e.key === 'ArrowRight' ? 1 : -1);
       }
     });
-    window.addEventListener('resize', update);
-    update();
+    setActive(0, false);
 
     // Lightbox
     const lb = document.getElementById('cert-lightbox');

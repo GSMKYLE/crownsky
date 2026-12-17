@@ -67,6 +67,11 @@
     @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
     .marquee { animation: marquee 34s linear infinite; }
 
+    .cs-slide { transition: opacity .35s ease; }
+    .cs-slide.is-dim { opacity: .55; }
+    .cs-slide.is-dim:hover { opacity: .9; }
+    .cs-slide.is-active .cert-card-frame { box-shadow: 0 0 0 2px #c9973f, 0 22px 42px -24px rgba(15,53,87,.35); }
+
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
@@ -216,7 +221,6 @@
                 <div class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent mb-2">ISO 9001:2015</div>
                 <h3 class="text-2xl text-brand">Quality Management System</h3>
                 <p class="text-ink/60 mt-2 leading-relaxed">From design to handover, every HVAC and A&amp;A project follows a documented, measurable quality process.</p>
-                <div class="flex flex-wrap gap-x-6 gap-y-1 mt-4 text-xs font-bold text-ink/55"><span><i class="fa-regular fa-calendar-check text-accent mr-1.5"></i>Last audited · Jul 2026</span><span><i class="fa-regular fa-hourglass-half text-accent mr-1.5"></i>Valid until · Jul 2027</span></div>
               </div>
               <div class="col-span-2 flex justify-end"><span class="ledger-arrow w-12 h-12 rounded-full border border-brand/20 text-brand flex items-center justify-center transition-all"><i class="fa-solid fa-arrow-right"></i></span></div>
             </button>
@@ -228,7 +232,6 @@
                 <div class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent mb-2">ISO 14001:2015</div>
                 <h3 class="text-2xl text-brand">Environmental Management System</h3>
                 <p class="text-ink/60 mt-2 leading-relaxed">Site waste, noise and emissions are planned, monitored and reduced throughout construction.</p>
-                <div class="flex flex-wrap gap-x-6 gap-y-1 mt-4 text-xs font-bold text-ink/55"><span><i class="fa-regular fa-calendar-check text-accent mr-1.5"></i>Last audited · Jul 2026</span><span><i class="fa-regular fa-hourglass-half text-accent mr-1.5"></i>Valid until · Jul 2027</span></div>
               </div>
               <div class="col-span-2 flex justify-end"><span class="ledger-arrow w-12 h-12 rounded-full border border-brand/20 text-brand flex items-center justify-center transition-all"><i class="fa-solid fa-arrow-right"></i></span></div>
             </button>
@@ -240,7 +243,6 @@
                 <div class="text-[11px] font-bold uppercase tracking-[0.3em] text-accent mb-2">ISO 45001:2018</div>
                 <h3 class="text-2xl text-brand">Occupational Health &amp; Safety</h3>
                 <p class="text-ink/60 mt-2 leading-relaxed">Systematic risk control that protects every engineer, supervisor and worker on site.</p>
-                <div class="flex flex-wrap gap-x-6 gap-y-1 mt-4 text-xs font-bold text-ink/55"><span><i class="fa-regular fa-calendar-check text-accent mr-1.5"></i>Last audited · Jul 2026</span><span><i class="fa-regular fa-hourglass-half text-accent mr-1.5"></i>Valid until · Jul 2027</span></div>
               </div>
               <div class="col-span-2 flex justify-end"><span class="ledger-arrow w-12 h-12 rounded-full border border-brand/20 text-brand flex items-center justify-center transition-all"><i class="fa-solid fa-arrow-right"></i></span></div>
             </button>
@@ -274,7 +276,6 @@
           <li class="flex items-center justify-between py-4 border-b border-brand/10"><span class="font-semibold text-brand flex items-center gap-3"><i class="fa-solid fa-ruler-combined text-accent w-4"></i>Job Experience &amp; Execution</span><span class="text-accent text-sm font-bold">02</span></li>
           <li class="flex items-center justify-between py-4 border-b border-brand/10"><span class="font-semibold text-brand flex items-center gap-3"><i class="fa-solid fa-calendar-check text-accent w-4"></i>Finance &amp; Integrity Management</span><span class="text-accent text-sm font-bold">03</span></li>
         </ul>
-        <div class="flex flex-wrap gap-x-6 gap-y-1 mt-5 text-xs font-bold text-ink/55"><span><i class="fa-regular fa-calendar-check text-accent mr-1.5"></i>Last assessed · Q4 2025</span><span><i class="fa-regular fa-hourglass-half text-accent mr-1.5"></i>Valid until · Q4 2028</span></div>
         <blockquote class="mt-10 pl-6 border-l-2 border-accent">
           <p class="text-xl md:text-2xl text-brand leading-snug font-hero" style="font-weight: 500;">"A certificate is a snapshot. A performance score is a habit — earned site by site, day by day."</p>
           <footer class="text-xs font-bold uppercase tracking-widest text-ink/55 mt-4">Otto Law, Managing Director</footer>
@@ -389,11 +390,14 @@
           <p class="text-ink/65 text-lg mt-5 max-w-xl">Browse our certificates and charters — select any certificate to view it in full.</p>
 
         </div>
-        <div class="flex items-center gap-6">
-          <span class="text-sm font-bold text-brand tabular-nums" aria-live="polite"><span id="cs-current" class="text-accent">01</span> / <span id="cs-total">07</span></span>
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-bold text-brand tabular-nums shrink-0" aria-live="polite"><span id="cs-current" class="text-accent">01</span> / <span id="cs-total">07</span></span>
+            <span id="cs-active-title" class="text-xs font-bold text-brand/75 border-l border-brand/15 pl-3 truncate max-w-[200px] sm:max-w-[260px]">Energy Saving Charter</span>
+          </div>
           <div class="flex gap-3">
-            <button id="cs-prev" class="w-14 h-14 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors" aria-label="Previous certificate"><i class="fa-solid fa-arrow-left"></i></button>
-            <button id="cs-next" class="w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center hover:bg-accent transition-colors" aria-label="Next certificate"><i class="fa-solid fa-arrow-right"></i></button>
+            <button id="cs-prev" class="w-14 h-14 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors disabled:opacity-35 disabled:pointer-events-none" aria-label="Previous certificate"><i class="fa-solid fa-arrow-left"></i></button>
+            <button id="cs-next" class="w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center hover:bg-accent transition-colors disabled:opacity-35 disabled:pointer-events-none" aria-label="Next certificate"><i class="fa-solid fa-arrow-right"></i></button>
           </div>
         </div>
       </div>
@@ -438,7 +442,7 @@
             <span class="block text-accent font-bold text-[11px] uppercase tracking-[0.25em]">Registration</span>
             <span class="block text-xl text-brand mt-2 font-hero" style="font-weight: 600;">CIC RSTCS Registration</span>
             <span class="block text-sm text-ink/55 mt-1">Construction Industry Council (CIC)</span>
-            <span class="inline-flex items-center gap-2 mt-3 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-sm"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Last assessed · Q4 2025</span>
+            <span class="inline-flex items-center gap-2 mt-3 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-sm"><i class="fa-solid fa-circle-check" aria-hidden="true"></i>Recognised</span>
           </span>
         </button>
       </article>
@@ -655,39 +659,70 @@
     // Certificates slider
     const track = document.getElementById('cs-track');
     const slides = [...track.querySelectorAll('.cs-slide')];
+    const csPrev = document.getElementById('cs-prev');
+    const csNext = document.getElementById('cs-next');
+    const csTitle = document.getElementById('cs-active-title');
+    slides.forEach(s => {
+      const box = s.querySelector('span[class*="420px"]');
+      if (box) box.classList.add('cert-card-frame', 'transition-shadow', 'duration-300');
+    });
     document.getElementById('cs-total').textContent = String(slides.length).padStart(2, '0');
-    const positions = () => {
-      const { left } = track.getBoundingClientRect();
-      const max = track.scrollWidth - track.clientWidth;
-      return slides.map(slide => {
-        const rect = slide.getBoundingClientRect();
-        return Math.max(0, Math.min(max, track.scrollLeft + rect.left - left + (rect.width - track.clientWidth) / 2));
+    let activeIdx = 0;
+    let isProgScroll = false;
+    let progTimer = null;
+    const setActive = (idx, scroll = true) => {
+      activeIdx = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, n) => {
+        s.classList.toggle('is-active', n === activeIdx);
+        s.classList.toggle('is-dim', n !== activeIdx);
       });
+      const activeBtn = slides[activeIdx].querySelector('.cert-open');
+      if (csTitle && activeBtn) csTitle.textContent = activeBtn.dataset.title || '';
+      document.getElementById('cs-current').textContent = String(activeIdx + 1).padStart(2, '0');
+      document.getElementById('cs-bar').style.width = ((activeIdx + 1) / slides.length * 100) + '%';
+      csPrev.disabled = activeIdx === 0;
+      csNext.disabled = activeIdx === slides.length - 1;
+      if (scroll) {
+        const slide = slides[activeIdx];
+        const max = Math.max(0, track.scrollWidth - track.clientWidth);
+        const { left } = track.getBoundingClientRect();
+        const rect = slide.getBoundingClientRect();
+        const targetLeft = Math.max(0, Math.min(max, track.scrollLeft + rect.left - left + (rect.width - track.clientWidth) / 2));
+        isProgScroll = true;
+        clearTimeout(progTimer);
+        track.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        progTimer = setTimeout(() => { isProgScroll = false; }, 550);
+      }
     };
-    const update = () => {
-      const offsets = positions();
-      const i = track.scrollLeft > 1 && track.scrollLeft >= offsets.at(-1) - 1
-        ? slides.length - 1
-        : offsets.reduce((closest, value, index) => Math.abs(value - track.scrollLeft) < Math.abs(offsets[closest] - track.scrollLeft) ? index : closest, 0);
-      document.getElementById('cs-current').textContent = String(i + 1).padStart(2, '0');
-      document.getElementById('cs-bar').style.width = ((i + 1) / slides.length * 100) + '%';
-    };
-    const move = direction => {
-      const offsets = positions();
-      const target = direction > 0 ? offsets.find(x => x > track.scrollLeft + 2) : offsets.findLast(x => x < track.scrollLeft - 2);
-      if (target !== undefined) track.scrollTo({ left: target, behavior: 'smooth' });
-    };
-    document.getElementById('cs-next').addEventListener('click', () => move(1));
-    document.getElementById('cs-prev').addEventListener('click', () => move(-1));
-    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    const move = direction => setActive(activeIdx + direction, true);
+    csNext.addEventListener('click', () => move(1));
+    csPrev.addEventListener('click', () => move(-1));
+    slides.forEach((s, n) => {
+      const btn = s.querySelector('.cert-open');
+      if (btn) btn.addEventListener('click', () => setActive(n, false));
+    });
+    let scrollTimer = null;
+    track.addEventListener('scroll', () => {
+      if (isProgScroll) return;
+      clearTimeout(scrollTimer);
+      scrollTimer = setTimeout(() => {
+        const { left } = track.getBoundingClientRect();
+        const center = left + track.clientWidth / 2;
+        const nearest = slides.reduce((best, slide, idx) => {
+          const r = slide.getBoundingClientRect();
+          const dist = Math.abs(r.left + r.width / 2 - center);
+          return dist < best.dist ? { idx, dist } : best;
+        }, { idx: activeIdx, dist: Infinity }).idx;
+        setActive(nearest, false);
+      }, 120);
+    }, { passive: true });
     track.addEventListener('keydown', e => {
       if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
         e.preventDefault();
         move(e.key === 'ArrowRight' ? 1 : -1);
       }
     });
-    window.addEventListener('resize', update);
-    update();
+    setActive(0, false);
 
     // Lightbox
     const lb = document.getElementById('cert-lightbox');

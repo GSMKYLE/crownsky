@@ -93,6 +93,10 @@
     .news-row { animation: fadeUp .45s cubic-bezier(.22,1,.36,1); }
 
     .partner-tile { transition: background-color .3s ease; }
+    .cs-card { transition: opacity .35s ease; cursor: pointer; }
+    .cs-card.is-dim { opacity: .58; }
+    .cs-card.is-dim:hover { opacity: .92; }
+    .cs-card.is-active .cs-card-frame { box-shadow: 0 0 0 2px #c9973f, 0 20px 38px -22px rgba(15,53,87,.35); }
     .partner-tile:hover { background: #f4f6f8; }
     .partner-tile:hover .p-mark { color: #0f3557; }
 
@@ -364,11 +368,14 @@
           <h2 class="text-4xl md:text-6xl text-brand leading-[1.05]">Waste data,<br>in one system.</h2>
           <p class="text-ink/65 text-lg mt-5 max-w-xl leading-relaxed">The figures below are taken from the OROKO waste dashboard.</p>
         </div>
-        <div class="flex items-center gap-6">
-          <span class="text-sm font-bold text-brand tabular-nums"><span id="cs-current" class="text-accent">01</span> / 05</span>
+        <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+          <div class="flex items-center gap-3">
+            <span class="text-sm font-bold text-brand tabular-nums shrink-0" aria-live="polite"><span id="cs-current" class="text-accent">01</span> / 05</span>
+            <span id="cs-active-title" class="text-xs font-bold text-brand/75 border-l border-brand/15 pl-3 truncate max-w-[200px] sm:max-w-[260px]">Waste Dashboard</span>
+          </div>
           <div class="flex gap-3">
-            <button id="cs-prev" class="w-14 h-14 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors" aria-label="Previous case study"><i class="fa-solid fa-arrow-left"></i></button>
-            <button id="cs-next" class="w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center hover:bg-accent transition-colors" aria-label="Next case study"><i class="fa-solid fa-arrow-right"></i></button>
+            <button id="cs-prev" class="w-14 h-14 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors disabled:opacity-35 disabled:pointer-events-none" aria-label="Previous case study"><i class="fa-solid fa-arrow-left"></i></button>
+            <button id="cs-next" class="w-14 h-14 rounded-full bg-brand text-white flex items-center justify-center hover:bg-accent transition-colors disabled:opacity-35 disabled:pointer-events-none" aria-label="Next case study"><i class="fa-solid fa-arrow-right"></i></button>
           </div>
         </div>
       </div>
@@ -866,15 +873,61 @@
     // Case studies carousel
     const csTrack = document.getElementById('cs-track');
     const csCards = [...csTrack.querySelectorAll('.cs-card')];
-    const csStep = () => csCards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(csTrack).columnGap || 24);
-    document.getElementById('cs-next').addEventListener('click', () => csTrack.scrollBy({ left: csStep(), behavior: 'smooth' }));
-    document.getElementById('cs-prev').addEventListener('click', () => csTrack.scrollBy({ left: -csStep(), behavior: 'smooth' }));
+    const csPrev = document.getElementById('cs-prev');
+    const csNext = document.getElementById('cs-next');
+    const csTitle = document.getElementById('cs-active-title');
+    csCards.forEach(c => {
+      const frame = c.querySelector('div.relative.overflow-hidden');
+      if (frame) frame.classList.add('cs-card-frame', 'transition-shadow', 'duration-300');
+    });
+    let csIdx = 0;
+    let csProg = false;
+    let csTimer = null;
+    const setCs = (idx, scroll = true) => {
+      csIdx = Math.max(0, Math.min(csCards.length - 1, idx));
+      csCards.forEach((c, n) => {
+        c.classList.toggle('is-active', n === csIdx);
+        c.classList.toggle('is-dim', n !== csIdx);
+      });
+      const card = csCards[csIdx];
+      const cat = card.querySelector('p.text-accent')?.textContent?.trim() || '';
+      const heading = card.querySelector('h3')?.textContent?.trim() || '';
+      if (csTitle) csTitle.textContent = cat + (heading ? ' · ' + heading : '');
+      document.getElementById('cs-current').textContent = String(csIdx + 1).padStart(2, '0');
+      document.getElementById('cs-bar').style.width = ((csIdx + 1) / csCards.length * 100) + '%';
+      csPrev.disabled = csIdx === 0;
+      csNext.disabled = csIdx === csCards.length - 1;
+      if (scroll) {
+        const max = Math.max(0, csTrack.scrollWidth - csTrack.clientWidth);
+        const { left } = csTrack.getBoundingClientRect();
+        const rect = card.getBoundingClientRect();
+        const targetLeft = Math.max(0, Math.min(max, csTrack.scrollLeft + rect.left - left - 56));
+        csProg = true;
+        clearTimeout(csTimer);
+        csTrack.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        csTimer = setTimeout(() => { csProg = false; }, 550);
+      }
+    };
+    csNext.addEventListener('click', () => setCs(csIdx + 1, true));
+    csPrev.addEventListener('click', () => setCs(csIdx - 1, true));
+    csCards.forEach((c, n) => c.addEventListener('click', e => {
+      if (e.target.closest('a')) return;
+      setCs(n, true);
+    }));
+    let csScrollTimer = null;
     csTrack.addEventListener('scroll', () => {
-      const max = csTrack.scrollWidth - csTrack.clientWidth;
-      const i = Math.min(csCards.length - 1, Math.round((max > 0 ? csTrack.scrollLeft / max : 0) * (csCards.length - 1)));
-      document.getElementById('cs-current').textContent = String(i + 1).padStart(2, '0');
-      document.getElementById('cs-bar').style.width = ((i + 1) / csCards.length * 100) + '%';
+      if (csProg) return;
+      clearTimeout(csScrollTimer);
+      csScrollTimer = setTimeout(() => {
+        const { left } = csTrack.getBoundingClientRect();
+        const nearest = csCards.reduce((best, card, idx) => {
+          const dist = Math.abs(card.getBoundingClientRect().left - left - 56);
+          return dist < best.dist ? { idx, dist } : best;
+        }, { idx: csIdx, dist: Infinity }).idx;
+        setCs(nearest, false);
+      }, 120);
     }, { passive: true });
+    setCs(0, false);
 
     // Sustainability news filter
     const newsChips = document.querySelectorAll('.news-chip');

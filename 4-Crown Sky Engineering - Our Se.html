@@ -72,8 +72,11 @@
     .case-group.show { display: grid; }
 
     /* Credentials slider */
-    .cred-card { transition: transform .4s ease, box-shadow .4s ease; }
+    .cred-card { transition: transform .4s ease, box-shadow .4s ease, opacity .35s ease; cursor: pointer; }
     .cred-card:hover { transform: translateY(-6px); box-shadow: 0 24px 40px -24px rgba(15,53,87,.45); }
+    .cred-card.is-dim { opacity: .62; }
+    .cred-card.is-dim:hover { opacity: .92; }
+    .cred-card.is-active { box-shadow: 0 0 0 2px #c9973f, 0 24px 40px -22px rgba(15,53,87,.45); }
 
     /* Map */
     .map-pin { position: absolute; transform: translate(-50%, -50%); }
@@ -350,11 +353,14 @@
             <h3 class="text-3xl md:text-4xl text-brand leading-tight">Registered, certified and hands-on.</h3>
             <p class="text-ink/60 mt-3 max-w-xl leading-relaxed">The registrations and specialist skills behind every service above — held by our own engineers, not subcontracted.</p>
           </div>
-          <div class="flex items-center gap-6">
-            <span class="text-sm font-bold text-brand tabular-nums"><span id="cred-current" class="text-accent">01</span> / 08</span>
+          <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+            <div class="flex items-center gap-3">
+              <span class="text-sm font-bold text-brand tabular-nums shrink-0" aria-live="polite"><span id="cred-current" class="text-accent">01</span> / 08</span>
+              <span id="cred-active-title" class="text-xs font-bold text-brand/75 border-l border-brand/15 pl-3 truncate max-w-[220px] sm:max-w-[300px]">Registration · Registered Electrical Contractor</span>
+            </div>
             <div class="flex gap-3">
-              <button id="cred-prev" class="w-12 h-12 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors" aria-label="Previous credential"><i class="fa-solid fa-arrow-left"></i></button>
-              <button id="cred-next" class="w-12 h-12 rounded-full bg-brand text-white flex items-center justify-center hover:bg-accent transition-colors" aria-label="Next credential"><i class="fa-solid fa-arrow-right"></i></button>
+              <button id="cred-prev" class="w-12 h-12 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors disabled:opacity-35 disabled:pointer-events-none" aria-label="Previous credential"><i class="fa-solid fa-arrow-left"></i></button>
+              <button id="cred-next" class="w-12 h-12 rounded-full bg-brand text-white flex items-center justify-center hover:bg-accent transition-colors disabled:opacity-35 disabled:pointer-events-none" aria-label="Next credential"><i class="fa-solid fa-arrow-right"></i></button>
             </div>
           </div>
         </div>
@@ -638,25 +644,29 @@
       </div>
     </div>
     <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 mt-14">
-      <div class="group py-12 md:py-16 sm:pr-8 border-t border-brand/15 sm:border-r hover:border-t-accent transition-colors">
+      <div class="process-step group py-12 md:py-16 sm:pr-8 border-t border-brand/15 sm:border-r hover:border-t-accent transition-colors cursor-pointer" data-process="0" role="button" tabindex="0" aria-haspopup="dialog">
         <div class="text-6xl text-brand/15 group-hover:text-accent transition-colors font-hero leading-none" style="font-weight: 600;">01</div>
         <h3 class="text-2xl text-brand mt-6">Consultation</h3>
         <p class="text-ink/60 leading-relaxed mt-3">We study your requirements and site conditions, then propose an initial engineering approach.</p>
+        <span class="inline-flex items-center gap-2 text-xs font-bold text-accent mt-5">View step details <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i></span>
       </div>
-      <div class="group py-12 md:py-16 sm:px-8 border-t border-brand/15 lg:border-r hover:border-t-accent transition-colors">
+      <div class="process-step group py-12 md:py-16 sm:px-8 border-t border-brand/15 lg:border-r hover:border-t-accent transition-colors cursor-pointer" data-process="1" role="button" tabindex="0" aria-haspopup="dialog">
         <div class="text-6xl text-brand/15 group-hover:text-accent transition-colors font-hero leading-none" style="font-weight: 600;">02</div>
         <h3 class="text-2xl text-brand mt-6">Design &amp; Pricing</h3>
         <p class="text-ink/60 leading-relaxed mt-3">Our design team prepares drawings and BIM models with a transparent, itemised quotation.</p>
+        <span class="inline-flex items-center gap-2 text-xs font-bold text-accent mt-5">View step details <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i></span>
       </div>
-      <div class="group py-12 md:py-16 sm:pr-8 lg:px-8 border-t border-brand/15 sm:border-r hover:border-t-accent transition-colors">
+      <div class="process-step group py-12 md:py-16 sm:pr-8 lg:px-8 border-t border-brand/15 sm:border-r hover:border-t-accent transition-colors cursor-pointer" data-process="2" role="button" tabindex="0" aria-haspopup="dialog">
         <div class="text-6xl text-brand/15 group-hover:text-accent transition-colors font-hero leading-none" style="font-weight: 600;">03</div>
         <h3 class="text-2xl text-brand mt-6">Construction</h3>
         <p class="text-ink/60 leading-relaxed mt-3">Strict control of quality and programme, with zero accidents as the non-negotiable target.</p>
+        <span class="inline-flex items-center gap-2 text-xs font-bold text-accent mt-5">View step details <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i></span>
       </div>
-      <div class="group py-12 md:py-16 sm:px-8 border-t border-brand/15 hover:border-t-accent transition-colors">
+      <div class="process-step group py-12 md:py-16 sm:px-8 border-t border-brand/15 hover:border-t-accent transition-colors cursor-pointer" data-process="3" role="button" tabindex="0" aria-haspopup="dialog">
         <div class="text-6xl text-brand/15 group-hover:text-accent transition-colors font-hero leading-none" style="font-weight: 600;">04</div>
         <h3 class="text-2xl text-brand mt-6">Handover &amp; Care</h3>
         <p class="text-ink/60 leading-relaxed mt-3">Testing, commissioning support and ongoing maintenance to keep systems running for years.</p>
+        <span class="inline-flex items-center gap-2 text-xs font-bold text-accent mt-5">View step details <i class="fa-solid fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i></span>
         <div id="emergency-card" class="mt-6 rounded-sm bg-brand-dark text-white p-5 relative overflow-hidden">
           <div class="absolute -right-6 -bottom-6 text-7xl text-white/5"><i class="fa-solid fa-headset"></i></div>
           <div class="relative flex items-center justify-between gap-3">
@@ -664,7 +674,7 @@
             <span class="text-[10px] font-bold uppercase tracking-widest text-white/45">365 days</span>
           </div>
           <p class="relative font-hero text-lg mt-3 leading-snug" style="font-weight: 600;">Breakdown? Our standby engineers respond around the clock.</p>
-          <a href="tel:+85236190396" class="relative mt-4 inline-flex items-center gap-3 bg-accent text-white px-4 py-2.5 rounded-sm text-sm font-bold hover:bg-white hover:text-brand transition-colors"><i class="fa-solid fa-phone-volume"></i>+852 3619 0396</a>
+          <a href="tel:+85236190396" onclick="event.stopPropagation()" class="relative mt-4 inline-flex items-center gap-3 bg-accent text-white px-4 py-2.5 rounded-sm text-sm font-bold hover:bg-white hover:text-brand transition-colors"><i class="fa-solid fa-phone-volume"></i>+852 3619 0396</a>
         </div>
       </div>
     </div>
@@ -754,6 +764,39 @@
     </div>
   </footer>
 
+  <!-- Process step modal -->
+  <div id="process-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 md:p-8" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+    <div id="pm-backdrop" class="absolute inset-0 bg-brand-dark/80 backdrop-blur-sm"></div>
+    <div class="relative w-full max-w-2xl max-h-[88vh] bg-white rounded-sm shadow-2xl overflow-hidden flex flex-col">
+      <div class="bg-brand text-white p-7 md:p-9 relative">
+        <button type="button" id="pm-close" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center hover:bg-accent transition-colors" aria-label="Close step details"><i class="fa-solid fa-xmark"></i></button>
+        <div class="flex items-center gap-3 text-accent text-xs font-bold uppercase tracking-[0.3em]">
+          <span class="w-6 h-px bg-accent"></span>
+          <span>How We Work · Step <span id="pm-num">01</span></span>
+        </div>
+        <h2 id="pm-title" class="text-3xl md:text-4xl mt-3 leading-tight font-hero">Consultation</h2>
+        <p id="pm-summary" class="text-white/75 mt-3 leading-relaxed"></p>
+      </div>
+      <div class="p-7 md:p-9 overflow-y-auto space-y-6">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-accent mb-3">What Happens in This Stage</p>
+          <ul id="pm-points" class="space-y-3 text-sm text-ink/75"></ul>
+        </div>
+        <div class="bg-brand-light rounded-sm p-5 border-l-2 border-accent">
+          <p class="text-[11px] font-bold uppercase tracking-[0.25em] text-brand mb-1">Key Deliverable</p>
+          <p id="pm-deliverable" class="text-sm font-semibold text-brand leading-relaxed"></p>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-brand/10">
+          <div class="flex items-center gap-2">
+            <button type="button" id="pm-prev" class="w-10 h-10 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors disabled:opacity-35 disabled:pointer-events-none" aria-label="Previous step"><i class="fa-solid fa-arrow-left text-xs"></i></button>
+            <button type="button" id="pm-next" class="w-10 h-10 rounded-full border border-brand/20 text-brand flex items-center justify-center hover:bg-brand hover:text-white transition-colors disabled:opacity-35 disabled:pointer-events-none" aria-label="Next step"><i class="fa-solid fa-arrow-right text-xs"></i></button>
+          </div>
+          <a href="9-Crown%20Sky%20Engineering%20-%20Contac.html#enquiry" class="inline-flex items-center gap-2 bg-accent text-white px-5 py-2.5 rounded-sm text-sm font-bold hover:bg-brand transition-colors">Discuss Your Project <i class="fa-solid fa-arrow-right text-xs"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
 
   <script>
     const header = document.getElementById('header');
@@ -805,17 +848,145 @@
     // Credentials slider
     const credTrack = document.getElementById('cred-track');
     const creds = [...credTrack.querySelectorAll('.cred-card')];
-    const credStep = () => creds[0].getBoundingClientRect().width + 20;
-    const credUpdate = () => {
-      const max = credTrack.scrollWidth - credTrack.clientWidth;
-      const ratio = max > 0 ? credTrack.scrollLeft / max : 0;
-      const i = Math.min(creds.length - 1, Math.round(ratio * (creds.length - 1)));
-      document.getElementById('cred-current').textContent = String(i + 1).padStart(2, '0');
-      document.getElementById('cred-bar').style.width = ((i + 1) / creds.length * 100) + '%';
+    const credPrev = document.getElementById('cred-prev');
+    const credNext = document.getElementById('cred-next');
+    const credTitle = document.getElementById('cred-active-title');
+    let credIdx = 0;
+    let credProg = false;
+    let credTimer = null;
+    const setCred = (idx, scroll = true) => {
+      credIdx = Math.max(0, Math.min(creds.length - 1, idx));
+      creds.forEach((c, n) => {
+        c.classList.toggle('is-active', n === credIdx);
+        c.classList.toggle('is-dim', n !== credIdx);
+      });
+      const card = creds[credIdx];
+      const cat = card.querySelector('span[class*="tracking-"]')?.textContent?.trim() || '';
+      const name = card.querySelector('h4')?.textContent?.trim() || '';
+      if (credTitle) credTitle.textContent = (cat ? cat + ' · ' : '') + name;
+      document.getElementById('cred-current').textContent = String(credIdx + 1).padStart(2, '0');
+      document.getElementById('cred-bar').style.width = ((credIdx + 1) / creds.length * 100) + '%';
+      credPrev.disabled = credIdx === 0;
+      credNext.disabled = credIdx === creds.length - 1;
+      if (scroll) {
+        const max = Math.max(0, credTrack.scrollWidth - credTrack.clientWidth);
+        const { left } = credTrack.getBoundingClientRect();
+        const rect = card.getBoundingClientRect();
+        const targetLeft = Math.max(0, Math.min(max, credTrack.scrollLeft + rect.left - left - 56));
+        credProg = true;
+        clearTimeout(credTimer);
+        credTrack.scrollTo({ left: targetLeft, behavior: 'smooth' });
+        credTimer = setTimeout(() => { credProg = false; }, 550);
+      }
     };
-    document.getElementById('cred-next').addEventListener('click', () => credTrack.scrollBy({ left: credStep(), behavior: 'smooth' }));
-    document.getElementById('cred-prev').addEventListener('click', () => credTrack.scrollBy({ left: -credStep(), behavior: 'smooth' }));
-    credTrack.addEventListener('scroll', () => requestAnimationFrame(credUpdate), { passive: true });
+    credNext.addEventListener('click', () => setCred(credIdx + 1, true));
+    credPrev.addEventListener('click', () => setCred(credIdx - 1, true));
+    creds.forEach((c, n) => c.addEventListener('click', () => setCred(n, true)));
+    let credScrollTimer = null;
+    credTrack.addEventListener('scroll', () => {
+      if (credProg) return;
+      clearTimeout(credScrollTimer);
+      credScrollTimer = setTimeout(() => {
+        const { left } = credTrack.getBoundingClientRect();
+        const nearest = creds.reduce((best, card, idx) => {
+          const dist = Math.abs(card.getBoundingClientRect().left - left - 56);
+          return dist < best.dist ? { idx, dist } : best;
+        }, { idx: credIdx, dist: Infinity }).idx;
+        setCred(nearest, false);
+      }, 120);
+    }, { passive: true });
+    setCred(0, false);
+
+    // How We Work modal
+    const processSteps = [
+      {
+        num: '01',
+        title: 'Consultation',
+        summary: 'We evaluate site constraints, operational schedules and client objectives before committing to an engineering approach.',
+        points: [
+          'On-site inspection of existing MEP, HVAC, structural and access conditions in live or vacant premises.',
+          'Feasibility review covering statutory compliance (EMSD, BD, FSD), shutdown windows and load capacity.',
+          'Initial scope definition and preliminary programme options tailored to your operational downtime limits.'
+        ],
+        deliverable: 'Site survey summary, technical feasibility notes and recommended project execution strategy.'
+      },
+      {
+        num: '02',
+        title: 'Design & Pricing',
+        summary: 'Our in-house engineers and quantity surveyors translate site findings into buildable drawings, BIM coordination and clear pricing.',
+        points: [
+          'Shop drawings, schematic layouts and BIM clash-detection models prepared in-house before mobilisation.',
+          'Value engineering options comparing equipment lead times, lifecycle energy efficiency and maintainability.',
+          'Transparent, itemised bill of quantities and milestone schedule under Design & Build, Measured Term or Subcontracting.'
+        ],
+        deliverable: 'Coordinated engineering drawings, BIM model outputs and itemised commercial proposal.'
+      },
+      {
+        num: '03',
+        title: 'Construction',
+        summary: 'Registered engineers, licensed trades and Registered Safety Officers execute the works under ISO 9001, 14001 and 45001 controls.',
+        points: [
+          'In-house HVAC ductwork fabrication and pre-tested assemblies to shorten on-site installation time.',
+          'Daily toolbox talks, permit-to-work systems and strict site supervision targeting zero accidents.',
+          'Weekly progress tracking, client coordination and non-disruptive phased cutovers for occupied buildings.'
+        ],
+        deliverable: 'Controlled site execution, inspection records and compliant installation ready for commissioning.'
+      },
+      {
+        num: '04',
+        title: 'Handover & Care',
+        summary: 'Rigorous testing, statutory sign-off and responsive post-handover maintenance keep critical systems reliable year-round.',
+        points: [
+          'Full Testing & Commissioning (T&C), load tests, balancing reports and O&M manual handover.',
+          'Operator walkthroughs and staff training so building teams manage systems confidently from day one.',
+          'Preventive maintenance schedules backed by our 24/7, 365-day emergency response engineers (+852 3619 0396).'
+        ],
+        deliverable: 'Commissioning certificates, as-built drawings, O&M manuals and ongoing maintenance support.'
+      }
+    ];
+    const pm = document.getElementById('process-modal');
+    const pmBackdrop = document.getElementById('pm-backdrop');
+    const pmClose = document.getElementById('pm-close');
+    const pmPrev = document.getElementById('pm-prev');
+    const pmNext = document.getElementById('pm-next');
+    let pmIdx = 0;
+    let pmLastFocus = null;
+    const renderProcess = (idx) => {
+      pmIdx = Math.max(0, Math.min(processSteps.length - 1, idx));
+      const d = processSteps[pmIdx];
+      document.getElementById('pm-num').textContent = d.num;
+      document.getElementById('pm-title').textContent = d.title;
+      document.getElementById('pm-summary').textContent = d.summary;
+      document.getElementById('pm-points').innerHTML = d.points.map(p => `<li class="flex items-start gap-3"><i class="fa-solid fa-circle-check text-accent mt-1 shrink-0"></i><span>${p}</span></li>`).join('');
+      document.getElementById('pm-deliverable').textContent = d.deliverable;
+      pmPrev.disabled = pmIdx === 0;
+      pmNext.disabled = pmIdx === processSteps.length - 1;
+    };
+    const openProcess = (idx, trigger) => {
+      pmLastFocus = trigger || document.activeElement;
+      renderProcess(idx);
+      pm.classList.remove('hidden');
+      pm.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      pmClose.focus();
+    };
+    const closeProcess = () => {
+      pm.classList.add('hidden');
+      pm.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (pmLastFocus) pmLastFocus.focus();
+    };
+    document.querySelectorAll('.process-step').forEach(el => {
+      el.addEventListener('click', () => openProcess(+el.dataset.process, el));
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openProcess(+el.dataset.process, el); }
+      });
+    });
+    pmPrev.addEventListener('click', () => renderProcess(pmIdx - 1));
+    pmNext.addEventListener('click', () => renderProcess(pmIdx + 1));
+    pmClose.addEventListener('click', closeProcess);
+    pmBackdrop.addEventListener('click', closeProcess);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pm.classList.contains('hidden')) closeProcess(); });
 
     // GBA map hubs
     const pins = document.querySelectorAll('.map-pin');
