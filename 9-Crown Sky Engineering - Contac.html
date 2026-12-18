@@ -176,7 +176,7 @@
 
   <!-- Hero -->
   <section id="hero" class="relative h-[720px] md:h-[800px] overflow-hidden bg-brand-dark">
-    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_b1f98b53c4_e3473368b4e46583.png" alt="" class="hero-img absolute inset-0 w-full h-full object-cover opacity-50">
+    <img data-cms-img="contact.hero_img" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_b1f98b53c4_e3473368b4e46583.png" alt="" class="hero-img absolute inset-0 w-full h-full object-cover opacity-50">
     <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/55 to-brand-dark/40"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/40 to-transparent"></div>
 
@@ -187,10 +187,10 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
         <div class="lg:col-span-8">
           <span class="rise inline-flex items-center gap-4 text-accent font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-7"><span class="w-10 h-px bg-accent"></span>Contact Us</span>
-          <h1 class="rise rise-2 text-5xl sm:text-6xl md:text-7xl xl:text-[5.75rem] text-white">Let's talk about your <span class="text-accent">next</span> project.</h1>
+          <h1 data-cms="contact.hero_title" class="rise rise-2 text-5xl sm:text-6xl md:text-7xl xl:text-[5.75rem] text-white">Let's talk about your <span class="text-accent">next</span> project.</h1>
         </div>
         <div class="lg:col-span-4 rise rise-3">
-          <p class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">From HVAC maintenance to A&amp;A works and smart-site solutions — our engineers are ready to help with design, supply, installation and care.</p>
+          <p data-cms="contact.hero_subtitle" class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">From HVAC maintenance to A&amp;A works and smart-site solutions — our engineers are ready to help with design, supply, installation and care.</p>
           <div class="flex flex-wrap gap-2 mt-6">
             <span class="inline-flex items-center gap-2 px-3 py-2 bg-white/10 border border-white/15 rounded-sm text-xs font-bold text-white"><i class="fa-regular fa-clock text-accent"></i>Reply within 1 working day</span>
             <span class="inline-flex items-center gap-2 px-3 py-2 bg-white/10 border border-white/15 rounded-sm text-xs font-bold text-white"><i class="fa-solid fa-language text-accent"></i>English · 粵語 · 普通話</span>
@@ -200,10 +200,7 @@
 
       <!-- Channels -->
       <div id="contact-bar" class="mt-12 md:mt-14 pt-6 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.2fr_1.2fr_1fr_1fr] gap-3">
-        <a href="tel:+85236190396" id="ch-call" class="group flex items-center gap-4 bg-white/5 border border-white/15 rounded-sm px-5 py-4 hover:border-accent transition-colors">
-          <span class="w-11 h-11 rounded-sm bg-white/10 text-accent flex items-center justify-center shrink-0"><i class="fa-solid fa-phone"></i></span>
-          <span><span class="block text-[10px] font-bold uppercase tracking-[0.25em] text-white/50">Call us</span><span class="block text-lg text-white mt-0.5 tabular-nums font-hero" style="font-weight: 600;">+852 3619 0396</span></span>
-        </a>
+        <a href="tel:+85236190396" id="ch-call" class="group flex items-center gap-4 bg-white/5 border border-white/15 rounded-sm px-5 py-4 hover:border-accent transition-colors">+852 3619 0396</a>
         <a href="mailto:info@crownsky.hk" id="ch-email" class="group flex items-center gap-4 bg-white/5 border border-white/15 rounded-sm px-5 py-4 hover:border-accent transition-colors">
           <span class="w-11 h-11 rounded-sm bg-white/10 text-accent flex items-center justify-center shrink-0"><i class="fa-solid fa-envelope"></i></span>
           <span class="min-w-0"><span class="block text-[10px] font-bold uppercase tracking-[0.25em] text-white/50">Email</span><span class="block text-lg text-white mt-0.5 truncate font-hero" style="font-weight: 600;">info@crownsky.hk</span></span>
@@ -226,7 +223,7 @@
       <div class="flex items-center gap-5">
         <span class="w-12 h-12 rounded-sm bg-white/20 flex items-center justify-center shrink-0"><i class="fa-solid fa-triangle-exclamation"></i></span>
         <div>
-          <p class="text-xl font-hero" style="font-weight: 600;">Urgent plant breakdown?</p>
+          <p class="text-xl font-hero" style="font-weight: 600;" data-cms="contact.urgent_title">Urgent plant breakdown?</p>
           <p class="text-white/85">Skip the form — maintenance clients can call our hotline directly.</p>
         </div>
       </div>
@@ -239,8 +236,8 @@
     <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
       <div class="lg:col-span-8">
         <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>Send an Enquiry</span>
-        <h2 class="text-4xl md:text-6xl text-brand leading-[1.05]">Tell us what you need.</h2>
-        <p class="text-ink/65 text-lg leading-relaxed mt-6 max-w-2xl">Crown Sky is the Hong Kong arm of a GBA engineering group founded in 2006, delivering MEP, HVAC and A&amp;A works as a one-stop design, supply, installation and maintenance partner.</p>
+        <h2 data-cms="contact.enquiry_title" class="text-4xl md:text-6xl text-brand leading-[1.05]">Tell us what you need.</h2>
+        <p data-cms="contact.enquiry_copy" class="text-ink/65 text-lg leading-relaxed mt-6 max-w-2xl">Crown Sky is the Hong Kong arm of a GBA engineering group founded in 2006, delivering MEP, HVAC and A&amp;A works as a one-stop design, supply, installation and maintenance partner.</p>
 
         <form id="contact-form" class="mt-12 pt-10 border-t border-brand/10 space-y-10" novalidate>
           <fieldset id="sec-type" class="scroll-mt-32">
@@ -464,7 +461,7 @@
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Ffb53067c-0efe-4a8d-87ac-62392bb36761.png" alt="Crown Sky logo" class="h-10 w-auto brightness-0 invert">
             <span class="text-2xl font-black tracking-tighter">CROWN SKY</span>
           </a>
-          <p class="text-accent text-sm font-bold tracking-wide mb-3 font-hero">Delivering Crown Standard of Engineering</p>
+          <p data-cms-global="tagline" class="text-accent text-sm font-bold tracking-wide mb-3 font-hero">Delivering Crown Standard of Engineering</p>
           <p class="text-white/50 text-sm max-w-sm leading-relaxed">E&amp;M, HVAC, Builders Work, A&amp;A and Fit-Out Engineering. Registered Contractor with EMSD, CIC and BD in Hong Kong.</p>
           <div id="footer-caring-org" class="mt-8 inline-flex items-center justify-center gap-4 bg-white rounded-sm py-3 px-5">
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Fe046e575-9fbe-4200-b64c-acad71927ebc.png" alt="建造業關愛機構 Caring Organisation logo" class="h-16 w-auto">
@@ -497,7 +494,7 @@
         <div id="footer-connect" class="md:col-span-2 lg:col-span-4">
           <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
           <div class="space-y-4 text-sm text-white/70">
-            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>Flat 15-16, 10/F, Block B, Veristrong Industrial Centre, 34-36 Au Pui Wan Street, Fo Tan, N.T., Hong Kong</span></div>
+            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span data-cms-global="address">Flat 15-16, 10/F, Block B, Veristrong Industrial Centre, 34-36 Au Pui Wan Street, Fo Tan, N.T., Hong Kong</span></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-phone text-accent w-4"></i><a href="tel:+85236190396" class="hover:text-white">+852 3619 0396</a></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a href="mailto:info@crownsky.hk" class="hover:text-white">info@crownsky.hk</a></div>
           </div>
@@ -513,9 +510,8 @@
         <img src="images/0727-Crown%20Sky%20ISO%20Logo.png" alt="ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018" class="h-28 sm:h-32 w-auto max-w-full rounded-sm border border-white/10 bg-white object-contain" loading="lazy">
       </div>
       <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
-        <span>© 2026 Crown Sky Engineering Limited. All rights reserved.
-          <a href="https://galastarmedia.com" class="table mx-auto md:mx-0 mt-2 text-white/70 underline underline-offset-2 hover:text-white transition-colors">Powered by Gala Star Media</a>
-        </span>
+        <span data-cms-global="copyright">© 2026 Crown Sky Engineering Limited. All rights reserved.
+          Powered by Gala Star Media</span>
         <div class="flex gap-6">
           <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
           <a href="#" class="hover:text-white transition-colors">Terms of Use</a>

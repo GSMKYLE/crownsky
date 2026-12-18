@@ -157,7 +157,7 @@
 
   <!-- Hero -->
   <section id="hero" class="relative h-[640px] md:h-[760px] overflow-hidden bg-brand-dark">
-    <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_1c0aa53433_f71f10bae6574788.png" alt="Crown Sky office" class="hero-img absolute inset-0 w-full h-full object-cover opacity-60">
+    <img data-cms-img="awards.hero_img" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/gen_1c0aa53433_f71f10bae6574788.png" alt="Crown Sky office" class="hero-img absolute inset-0 w-full h-full object-cover opacity-60">
     <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/50 to-brand-dark/40"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/85 via-brand-dark/30 to-transparent"></div>
 
@@ -168,10 +168,10 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
         <div class="lg:col-span-8">
           <span class="rise inline-flex items-center gap-4 text-accent font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-7"><span class="w-10 h-px bg-accent"></span>Awards &amp; Recognition</span>
-          <h1 class="rise rise-2 text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] text-white">Standards we <span class="text-accent">earn</span>,<br>not just meet.</h1>
+          <h1 data-cms="awards.hero_title" class="rise rise-2 text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] text-white">Standards we <span class="text-accent">earn</span>,<br>not just meet.</h1>
         </div>
         <div class="lg:col-span-4 rise rise-3">
-          <p class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">Every certificate on this page was audited, tested and renewed in the field — proof that our commitment to quality, safety, environment and people runs deeper than policy.</p>
+          <p data-cms="awards.hero_subtitle" class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">Every certificate on this page was audited, tested and renewed in the field — proof that our commitment to quality, safety, environment and people runs deeper than policy.</p>
         </div>
       </div>
 
@@ -205,7 +205,7 @@
     <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
       <div class="lg:col-span-4">
         <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>Chapter 01</span>
-        <h2 class="text-4xl md:text-5xl text-brand leading-[1.1]">The Integrated Management Trio.</h2>
+        <h2 data-cms="awards.ch1_title" class="text-4xl md:text-5xl text-brand leading-[1.1]">The Integrated Management Trio.</h2>
         <p class="text-ink/65 text-lg leading-relaxed mt-6">Quality, environment and occupational safety are audited as one integrated system — so nothing is optimised at the expense of anything else.</p>
         <div class="mt-10 inline-flex items-center gap-3 bg-brand-light px-5 py-3 rounded-sm">
           <i class="fa-solid fa-rotate text-accent"></i>
@@ -404,6 +404,7 @@
     </div>
 
     <div id="cs-track" class="flex gap-6 md:gap-8 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth mx-auto w-full max-w-[1440px] px-6 lg:px-14" tabindex="0" aria-label="Certificates slider">
+      <!-- CMS:START:CERTIFICATES_TRACK -->
       <article class="cs-slide snap-center shrink-0 w-[78%] sm:w-[300px]">
         <button type="button" class="cert-open group block w-full text-center" data-src="images/approved/certificates/energy.webp" data-title="Energy Saving Charter">
           <span class="relative block h-[420px] bg-white rounded-sm overflow-hidden p-4">
@@ -421,7 +422,7 @@
       <article class="cs-slide snap-center shrink-0 w-[88%] sm:w-[590px]">
         <button type="button" class="cert-open group block w-full text-center" data-src="images/approved/certificates/icac.webp" data-title="CPAS Certificate">
           <span class="relative block h-[420px] bg-white rounded-sm overflow-hidden p-4">
-            <img src="images/approved/certificates/icac.webp" alt="ICAC Construction Industry Integrity Charter 2.0 certificate" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-700">
+            <img src="images/approved/certificates/icac.webp" alt="CPAS Certificate certificate" class="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-700">
             <span class="absolute top-4 right-4 w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity"><i class="fa-solid fa-expand text-xs" aria-hidden="true"></i></span>
           </span>
           <span class="block pt-6 pb-6 border-b border-brand/15">
@@ -502,6 +503,7 @@
           </span>
         </button>
       </article>
+        <!-- CMS:END:CERTIFICATES_TRACK -->
     </div>
 
     <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 mt-12">
@@ -549,7 +551,7 @@
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Ffb53067c-0efe-4a8d-87ac-62392bb36761.png" alt="Crown Sky logo" class="h-10 w-auto brightness-0 invert">
             <span class="text-2xl font-black tracking-tighter">CROWN SKY</span>
           </a>
-          <p class="text-accent text-sm font-bold tracking-wide mb-3 font-hero">Delivering Crown Standard of Engineering</p>
+          <p data-cms-global="tagline" class="text-accent text-sm font-bold tracking-wide mb-3 font-hero">Delivering Crown Standard of Engineering</p>
           <p class="text-white/50 text-sm max-w-sm leading-relaxed">E&amp;M, HVAC, Builders Work, A&amp;A and Fit-Out Engineering. Registered Contractor with EMSD, CIC and BD in Hong Kong.</p>
           <div id="footer-caring-org" class="mt-8 inline-flex items-center justify-center gap-4 bg-white rounded-sm py-3 px-5">
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Fe046e575-9fbe-4200-b64c-acad71927ebc.png" alt="建造業關愛機構 Caring Organisation logo" class="h-16 w-auto">
@@ -582,7 +584,7 @@
         <div id="footer-connect" class="md:col-span-2 lg:col-span-4">
           <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
           <div class="space-y-4 text-sm text-white/70">
-            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>Flat 15-16, 10/F, Block B, Veristrong Industrial Centre, 34-36 Au Pui Wan Street, Fo Tan, N.T., Hong Kong</span></div>
+            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span data-cms-global="address">Flat 15-16, 10/F, Block B, Veristrong Industrial Centre, 34-36 Au Pui Wan Street, Fo Tan, N.T., Hong Kong</span></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-phone text-accent w-4"></i><a href="tel:+85236190396" class="hover:text-white">+852 3619 0396</a></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a href="mailto:info@crownsky.hk" class="hover:text-white">info@crownsky.hk</a></div>
           </div>
@@ -598,9 +600,8 @@
         <img src="images/0727-Crown%20Sky%20ISO%20Logo.png" alt="ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018" class="h-28 sm:h-32 w-auto max-w-full rounded-sm border border-white/10 bg-white object-contain" loading="lazy">
       </div>
       <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
-        <span>© 2026 Crown Sky Engineering Limited. All rights reserved.
-          <a href="https://galastarmedia.com" class="table mx-auto md:mx-0 mt-2 text-white/70 underline underline-offset-2 hover:text-white transition-colors">Powered by Gala Star Media</a>
-        </span>
+        <span data-cms-global="copyright">© 2026 Crown Sky Engineering Limited. All rights reserved.
+          Powered by Gala Star Media</span>
         <div class="flex gap-6">
           <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
           <a href="#" class="hover:text-white transition-colors">Terms of Use</a>

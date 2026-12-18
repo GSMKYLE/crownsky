@@ -221,16 +221,11 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
         <div id="hero-copy" class="lg:col-span-8">
           <span class="rise inline-flex items-center gap-4 text-accent font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-7">
-            <span class="w-10 h-px bg-accent"></span>冠天
-          </span>
-          <h1 class="rise rise-2 text-[2.6rem] sm:text-6xl md:text-7xl xl:text-[5.25rem] text-white">
-            秉持<br><span class="text-accent sm:whitespace-nowrap">「冠天標準」，</span><br>呈獻卓越工程。
-          </h1>
+            <span class="w-10 h-px bg-accent"></span><span data-cms="home.hero_eyebrow">冠天</span></span>
+          <h1 data-cms="home.hero_title" class="rise rise-2 text-[2.6rem] sm:text-6xl md:text-7xl xl:text-[5.25rem] text-white">秉持<br><span class="text-accent sm:whitespace-nowrap">「冠天標準」，</span><br>呈獻卓越工程。</h1>
         </div>
         <div id="hero-aside" class="lg:col-span-4 rise rise-3">
-          <p class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">
-            冠天工程有限公司致力為香港及大灣區多個地標項目提供全面機電系統（MEP）、暖通空調（HVAC）、環境系統及建築工程方案。
-          </p>
+          <p data-cms="home.hero_subtitle" class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">冠天工程有限公司致力為香港及大灣區多個地標項目提供全面機電系統（MEP）、暖通空調（HVAC）、環境系統及建築工程方案。</p>
         </div>
       </div>
 
@@ -280,7 +275,7 @@
     <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
       <div id="about-media" class="lg:col-span-7 relative">
         <div class="relative overflow-hidden rounded-sm">
-          <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2F1b4755a1-09db-40f1-9175-bff22ef427ce.png" alt="我們的團隊" class="w-full aspect-[4/3] lg:aspect-[5/4] object-cover hover:scale-105 transition-transform duration-1000">
+          <img data-cms-img="home.about_img" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2F1b4755a1-09db-40f1-9175-bff22ef427ce.png" alt="我們的團隊" class="w-full aspect-[4/3] lg:aspect-[5/4] object-cover hover:scale-105 transition-transform duration-1000">
         </div>
         <div id="about-badge" class="absolute -bottom-8 right-6 md:right-10 bg-brand text-white px-8 py-7 rounded-sm shadow-2xl">
           <div class="text-5xl font-semibold text-accent leading-none" style="font-family: var(--font-hero);">100+</div>
@@ -290,10 +285,8 @@
 
       <div id="about-copy" class="lg:col-span-5 pt-8 lg:pt-0">
         <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>成立以來</span>
-        <h2 class="text-4xl md:text-5xl text-brand leading-[1.1] mb-8">安全為先，品質為本。</h2>
-        <p class="text-ink/70 text-lg leading-relaxed mb-10">
-          冠天工程於 2021 年在香港成立，隸屬自 2006 年紮根大灣區的資深工程集團，專注承辦機電（MEP）、室內裝修（Fit-out）、改動及加建（A&amp;A）及暖通空調（HVAC）工程項目。
-        </p>
+        <h2 data-cms="home.about_title" class="text-4xl md:text-5xl text-brand leading-[1.1] mb-8">安全為先，品質為本。</h2>
+        <p class="text-ink/70 text-lg leading-relaxed mb-10" data-cms="home.about_copy">冠天工程於 2021 年在香港成立，隸屬自 2006 年紮根大灣區的資深工程集團，專注承辦機電（MEP）、室內裝修（Fit-out）、改動及加建（A&amp;A）及暖通空調（HVAC）工程項目。</p>
 
         <div id="three-non-guarantees" class="mb-10">
           <div class="flex items-center justify-between gap-4 mb-4">
@@ -629,17 +622,18 @@
 
       <div id="project-filter" class="flex flex-wrap items-center gap-3 mb-12 pb-8 border-b border-brand/10" role="tablist" aria-label="按行業分類篩選項目">
         <span class="text-[11px] font-bold uppercase tracking-[0.3em] text-ink/45 mr-3"><i class="fa-solid fa-sliders mr-2 text-accent"></i>行業類別</span>
-        <button type="button" data-filter="all" class="proj-filter active inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors">全部項目 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">12</span></button>
-        <button type="button" data-filter="financial" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-building-columns text-accent text-xs"></i>金融機構 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">5</span></button>
-        <button type="button" data-filter="datacenter" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-server text-accent text-xs"></i>數據中心 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">2</span></button>
-        <button type="button" data-filter="commercial" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-building text-accent text-xs"></i>商業樓宇 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">2</span></button>
-        <button type="button" data-filter="infrastructure" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-road text-accent text-xs"></i>基礎設施 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
-        <button type="button" data-filter="healthcare" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-hospital text-accent text-xs"></i>醫療設施 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
-        <button type="button" data-filter="transport" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-train-subway text-accent text-xs"></i>公共交通 <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
+        <button type="button" data-filter="all" class="proj-filter active inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors">全部項目 <span data-cms-pf-count="all" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">12</span></button>
+        <button type="button" data-filter="financial" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-building-columns text-accent text-xs"></i>金融機構 <span data-cms-pf-count="all" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">12</span></button>
+        <button type="button" data-filter="datacenter" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-server text-accent text-xs"></i>數據中心 <span data-cms-pf-count="datacenter" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">2</span></button>
+        <button type="button" data-filter="commercial" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-building text-accent text-xs"></i>商業樓宇 <span data-cms-pf-count="commercial" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">2</span></button>
+        <button type="button" data-filter="infrastructure" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-road text-accent text-xs"></i>基礎設施 <span data-cms-pf-count="infrastructure" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
+        <button type="button" data-filter="healthcare" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-hospital text-accent text-xs"></i>醫療設施 <span data-cms-pf-count="healthcare" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
+        <button type="button" data-filter="transport" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-train-subway text-accent text-xs"></i>公共交通 <span data-cms-pf-count="transport" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
       </div>
     </div>
 
     <div id="project-scroller" class="flex gap-6 md:gap-8 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth px-6 lg:px-14 scroll-pl-6 lg:scroll-pl-14">
+      <!-- CMS:START:HOME_PROJECTS -->
       <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p01" id="proj-01" data-sector="financial" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
         <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
           <img src="../Projects/Projects/1.Repair%2C%20Maintenance%2C%20Alteration%20and%20Addition%20Work%20for%20Banks%2C%20Branches%2C%20Data%20Centers.png" alt="銀行、分行及數據中心維修、保養及改動與加建工程" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
@@ -796,6 +790,7 @@
           <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
         </div>
       </a>
+        <!-- CMS:END:HOME_PROJECTS -->
       <div class="shrink-0 w-2 md:w-8"></div>
     </div>
     <p id="proj-empty" class="hidden w-full max-w-[1440px] mx-auto px-6 lg:px-14 text-ink/60">此類別暫無工程項目。</p>
@@ -854,7 +849,7 @@
     <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
       <div>
         <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-white/70 mb-2">冠天</p>
-        <h2 class="text-3xl md:text-4xl text-white leading-tight">秉持「冠天標準」，呈獻卓越工程。</h2>
+        <h2 data-cms="home.cta_title" class="text-3xl md:text-4xl text-white leading-tight">秉持「冠天標準」，呈獻卓越工程。</h2>
       </div>
       <div class="flex flex-wrap gap-4">
         <a href="mailto:info@crownsky.hk" class="inline-flex items-center gap-3 bg-white text-brand px-7 py-4 rounded-sm font-bold hover:bg-brand hover:text-white transition-colors"><i class="fa-solid fa-envelope text-accent"></i>info@crownsky.hk</a>
@@ -872,7 +867,7 @@
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Ffb53067c-0efe-4a8d-87ac-62392bb36761.png" alt="冠天工程標誌" class="h-10 w-auto brightness-0 invert">
             <span class="text-2xl font-black tracking-tighter">冠天工程</span>
           </a>
-          <p class="text-accent text-sm font-bold tracking-wide mb-3" style="font-family: var(--font-hero);">秉持「冠天標準」，呈獻卓越工程</p>
+          <p data-cms-global="tagline" class="text-accent text-sm font-bold tracking-wide mb-3" style="font-family: var(--font-hero);">秉持「冠天標準」，呈獻卓越工程</p>
           <p class="text-white/50 text-sm max-w-sm leading-relaxed">專營機電（E&amp;M）、暖通空調（HVAC）、屋宇建造、改建及加建（A&amp;A）及室內裝修工程；香港機電工程署（EMSD）、建造業議會（CIC）及屋宇署（BD）註冊承建商。</p>
           <div id="footer-caring-org" class="mt-8 inline-flex items-center justify-center gap-4 bg-white rounded-sm py-3 px-5">
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Fe046e575-9fbe-4200-b64c-acad71927ebc.png" alt="建造業關愛機構標誌" class="h-16 w-auto">
@@ -905,7 +900,7 @@
         <div id="footer-connect" class="md:col-span-2 lg:col-span-4">
           <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">聯絡我們</h4>
           <div class="space-y-4 text-sm text-white/70">
-            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>香港新界火炭坳背灣街 34–36 號豐盛工業中心 B 座 10 樓 15–16 室</span></div>
+            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span data-cms-global="address">香港新界火炭坳背灣街 34–36 號豐盛工業中心 B 座 10 樓 15–16 室</span></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-phone text-accent w-4"></i><a href="tel:+85236190396" class="hover:text-white">+852 3619 0396</a></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a href="mailto:info@crownsky.hk" class="hover:text-white">info@crownsky.hk</a></div>
           </div>
@@ -921,9 +916,8 @@
         <img src="../images/0727-Crown%20Sky%20ISO%20Logo.png" alt="ISO 9001:2015、ISO 14001:2015 及 ISO 45001:2018 認證標誌" class="h-28 sm:h-32 w-auto max-w-full rounded-sm border border-white/10 bg-white object-contain" loading="lazy">
       </div>
       <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
-        <span>© 2026 冠天工程有限公司。版權所有。
-          <a href="https://galastarmedia.com" class="table mx-auto md:mx-0 mt-2 text-white/70 underline underline-offset-2 hover:text-white transition-colors">網站由 Gala Star Media 提供技術支援</a>
-        </span>
+        <span data-cms-global="copyright">© 2026 冠天工程有限公司。版權所有。
+          網站由 Gala Star Media 提供技術支援</span>
         <div class="flex gap-6">
           <a href="#" class="hover:text-white transition-colors">私隱政策</a>
           <a href="#" class="hover:text-white transition-colors">使用條款</a>

@@ -221,16 +221,11 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
         <div id="hero-copy" class="lg:col-span-8">
           <span class="rise inline-flex items-center gap-4 text-accent font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-7">
-            <span class="w-10 h-px bg-accent"></span>Crown Sky
-          </span>
-          <h1 class="rise rise-2 text-[2.6rem] sm:text-6xl md:text-7xl xl:text-[5.25rem] text-white">
-            Delivering<br> <span class="text-accent whitespace-nowrap">Crown Standard</span><br> of Engineering.
-          </h1>
+            <span class="w-10 h-px bg-accent"></span><span data-cms="home.hero_eyebrow">Crown Sky</span></span>
+          <h1 data-cms="home.hero_title" class="rise rise-2 text-[2.6rem] sm:text-6xl md:text-7xl xl:text-[5.25rem] text-white">Delivering<br> <span class="text-accent whitespace-nowrap">Crown Standard</span><br> of Engineering.</h1>
         </div>
         <div id="hero-aside" class="lg:col-span-4 rise rise-3">
-          <p class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">
-            Crown Sky Engineering Limited provides comprehensive MEP, HVAC, environmental systems, and construction solutions for iconic projects across Hong Kong and the Greater Bay Area.
-          </p>
+          <p data-cms="home.hero_subtitle" class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">Crown Sky Engineering Limited provides comprehensive MEP, HVAC, environmental systems, and construction solutions for iconic projects across Hong Kong and the Greater Bay Area.</p>
         </div>
       </div>
 
@@ -280,7 +275,7 @@
     <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
       <div id="about-media" class="lg:col-span-7 relative">
         <div class="relative overflow-hidden rounded-sm">
-          <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2F1b4755a1-09db-40f1-9175-bff22ef427ce.png" alt="Our team" class="w-full aspect-[4/3] lg:aspect-[5/4] object-cover hover:scale-105 transition-transform duration-1000">
+          <img data-cms-img="home.about_img" src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2F1b4755a1-09db-40f1-9175-bff22ef427ce.png" alt="Our team" class="w-full aspect-[4/3] lg:aspect-[5/4] object-cover hover:scale-105 transition-transform duration-1000">
         </div>
         <div id="about-badge" class="absolute -bottom-8 right-6 md:right-10 bg-brand text-white px-8 py-7 rounded-sm shadow-2xl">
           <div class="text-5xl font-semibold text-accent leading-none" style="font-family: var(--font-hero);">100+</div>
@@ -290,10 +285,8 @@
 
       <div id="about-copy" class="lg:col-span-5 pt-8 lg:pt-0">
         <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>Since Our Inception</span>
-        <h2 class="text-4xl md:text-5xl text-brand leading-[1.1] mb-8">Driven by Safety, Defined by Quality.</h2>
-        <p class="text-ink/70 text-lg leading-relaxed mb-10">
-          Founded in 2021 as the Hong Kong branch of our established Greater Bay Area group (since 2006), Crown Sky Engineering focuses on MEP, Fit-out, A&amp;A and HVAC projects.
-        </p>
+        <h2 data-cms="home.about_title" class="text-4xl md:text-5xl text-brand leading-[1.1] mb-8">Driven by Safety, Defined by Quality.</h2>
+        <p class="text-ink/70 text-lg leading-relaxed mb-10" data-cms="home.about_copy">Founded in 2021 as the Hong Kong branch of our established Greater Bay Area group (since 2006), Crown Sky Engineering focuses on MEP, Fit-out, A&amp;A and HVAC projects.</p>
 
         <div id="three-non-guarantees" class="mb-10">
           <div class="flex items-center justify-between gap-4 mb-4">
@@ -629,17 +622,18 @@
 
       <div id="project-filter" class="flex flex-wrap items-center gap-3 mb-12 pb-8 border-b border-brand/10" role="tablist" aria-label="Filter projects by sector">
         <span class="text-[11px] font-bold uppercase tracking-[0.3em] text-ink/45 mr-3"><i class="fa-solid fa-sliders mr-2 text-accent"></i>Sector</span>
-        <button type="button" data-filter="all" class="proj-filter active inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors">All Projects <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">12</span></button>
-        <button type="button" data-filter="financial" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-building-columns text-accent text-xs"></i>Financial <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">5</span></button>
-        <button type="button" data-filter="datacenter" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-server text-accent text-xs"></i>Data Centers <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">2</span></button>
-        <button type="button" data-filter="commercial" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-building text-accent text-xs"></i>Commercial <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">2</span></button>
-        <button type="button" data-filter="infrastructure" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-road text-accent text-xs"></i>Infrastructure <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
-        <button type="button" data-filter="healthcare" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-hospital text-accent text-xs"></i>Healthcare <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
-        <button type="button" data-filter="transport" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-train-subway text-accent text-xs"></i>Transport <span class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
+        <button type="button" data-filter="all" class="proj-filter active inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors">All Projects <span data-cms-pf-count="all" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">12</span></button>
+        <button type="button" data-filter="financial" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-building-columns text-accent text-xs"></i>Financial <span data-cms-pf-count="all" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">12</span></button>
+        <button type="button" data-filter="datacenter" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-server text-accent text-xs"></i>Data Centers <span data-cms-pf-count="datacenter" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">2</span></button>
+        <button type="button" data-filter="commercial" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-building text-accent text-xs"></i>Commercial <span data-cms-pf-count="commercial" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">2</span></button>
+        <button type="button" data-filter="infrastructure" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-road text-accent text-xs"></i>Infrastructure <span data-cms-pf-count="infrastructure" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
+        <button type="button" data-filter="healthcare" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-hospital text-accent text-xs"></i>Healthcare <span data-cms-pf-count="healthcare" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
+        <button type="button" data-filter="transport" class="proj-filter inline-flex items-center gap-3 px-5 py-2.5 border rounded-sm text-sm font-bold transition-colors"><i class="fa-solid fa-train-subway text-accent text-xs"></i>Transport <span data-cms-pf-count="transport" class="pf-count text-[11px] min-w-[1.5rem] text-center px-1.5 py-0.5 rounded-sm bg-brand/10">1</span></button>
       </div>
     </div>
 
     <div id="project-scroller" class="flex gap-6 md:gap-8 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth px-6 lg:px-14 scroll-pl-6 lg:scroll-pl-14">
+      <!-- CMS:START:HOME_PROJECTS -->
       <a href="5-Crown%20Sky%20Engineering%20-%20Projec.html#p01" id="proj-01" data-sector="financial" class="proj-card block snap-start shrink-0 w-[86%] md:w-[46%] lg:w-[40%] group cursor-pointer">
         <div class="relative overflow-hidden rounded-sm aspect-[4/3]">
           <img src="Projects/Projects/1.Repair%2C%20Maintenance%2C%20Alteration%20and%20Addition%20Work%20for%20Banks%2C%20Branches%2C%20Data%20Centers.png" alt="Repair, Maintenance, Alteration and Addition Work for Banks, Branches, Data Centers" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
@@ -796,6 +790,7 @@
           <span class="w-12 h-12 shrink-0 rounded-full border border-brand/20 flex items-center justify-center text-brand group-hover:bg-accent group-hover:border-accent group-hover:text-white transition-colors"><i class="fa-solid fa-arrow-right -rotate-45 group-hover:rotate-0 transition-transform"></i></span>
         </div>
       </a>
+        <!-- CMS:END:HOME_PROJECTS -->
       <div class="shrink-0 w-2 md:w-8"></div>
     </div>
     <p id="proj-empty" class="hidden w-full max-w-[1440px] mx-auto px-6 lg:px-14 text-ink/60">No projects in this sector yet.</p>
@@ -854,7 +849,7 @@
     <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 py-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
       <div>
         <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-white/70 mb-2">Crown Sky</p>
-        <h2 class="text-3xl md:text-4xl text-white leading-tight">Delivering Crown Standard of Engineering.</h2>
+        <h2 data-cms="home.cta_title" class="text-3xl md:text-4xl text-white leading-tight">Delivering Crown Standard of Engineering.</h2>
       </div>
       <div class="flex flex-wrap gap-4">
         <a href="mailto:info@crownsky.hk" class="inline-flex items-center gap-3 bg-white text-brand px-7 py-4 rounded-sm font-bold hover:bg-brand hover:text-white transition-colors"><i class="fa-solid fa-envelope text-accent"></i>info@crownsky.hk</a>
@@ -905,7 +900,7 @@
         <div id="footer-connect" class="md:col-span-2 lg:col-span-4">
           <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
           <div class="space-y-4 text-sm text-white/70">
-            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>Flat 15-16, 10/F, Block B, Veristrong Industrial Centre, 34-36 Au Pui Wan Street, Fo Tan, N.T., Hong Kong</span></div>
+            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span data-cms-global="address">Flat 15-16, 10/F, Block B, Veristrong Industrial Centre, 34-36 Au Pui Wan Street, Fo Tan, N.T., Hong Kong</span></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-phone text-accent w-4"></i><a href="tel:+85236190396" class="hover:text-white">+852 3619 0396</a></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a href="mailto:info@crownsky.hk" class="hover:text-white">info@crownsky.hk</a></div>
           </div>
@@ -921,9 +916,8 @@
         <img src="images/0727-Crown%20Sky%20ISO%20Logo.png" alt="ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018" class="h-28 sm:h-32 w-auto max-w-full rounded-sm border border-white/10 bg-white object-contain" loading="lazy">
       </div>
       <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
-        <span>© 2026 Crown Sky Engineering Limited. All rights reserved.
-          <a href="https://galastarmedia.com" class="table mx-auto md:mx-0 mt-2 text-white/70 underline underline-offset-2 hover:text-white transition-colors">Powered by Gala Star Media</a>
-        </span>
+        <span data-cms-global="copyright">© 2026 Crown Sky Engineering Limited. All rights reserved.
+          Powered by Gala Star Media</span>
         <div class="flex gap-6">
           <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
           <a href="#" class="hover:text-white transition-colors">Terms of Use</a>

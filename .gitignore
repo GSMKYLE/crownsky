@@ -1,3 +1,6 @@
 .DS_Store
 Thumbs.db
 *.docx
+cs-admin/
+.env
+*.sqlite

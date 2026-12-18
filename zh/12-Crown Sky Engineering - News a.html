@@ -167,7 +167,7 @@
 
   <!-- Hero -->
   <section id="hero" class="relative h-[620px] md:h-[720px] overflow-hidden bg-brand-dark">
-    <img src="../images/people/mep.png?v=3" alt="地盤上的工程師團隊" class="hero-img absolute inset-0 w-full h-full object-cover opacity-60">
+    <img data-cms-img="news.hero_img" src="../images/people/mep.png?v=3" alt="地盤上的工程師團隊" class="hero-img absolute inset-0 w-full h-full object-cover opacity-60">
     <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/55 to-brand-dark/40"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/85 via-brand-dark/30 to-transparent"></div>
 
@@ -178,10 +178,10 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
         <div class="lg:col-span-8">
           <span class="rise inline-flex items-center gap-4 text-accent font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-7"><span class="w-10 h-px bg-accent"></span>最新動態</span>
-          <h1 class="rise rise-2 text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] text-white">來自<span class="text-accent">工程</span>前線的實地紀錄。</h1>
+          <h1 data-cms="news.hero_title" class="rise rise-2 text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] text-white">來自<span class="text-accent">工程</span>前線的實地紀錄。</h1>
         </div>
         <div class="lg:col-span-4 rise rise-3">
-          <p class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">源自 2006 年的大灣區工程承建商，擁有超過 100 名技術專才——為您呈獻最新項目進展、資歷認證及工程觀點。</p>
+          <p data-cms="news.hero_subtitle" class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">源自 2006 年的大灣區工程承建商，擁有超過 100 名技術專才——為您呈獻最新項目進展、資歷認證及工程觀點。</p>
         </div>
       </div>
 
@@ -205,7 +205,7 @@
     <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
       <a href="#article-preview" data-story="hkia" id="lead-story" class="lg:col-span-7 relative group block">
         <div class="overflow-hidden rounded-sm aspect-[16/11]">
-          <img src="../images/approved/hkia-intermodal-terminal.jpg" alt="香港國際機場航拍模擬圖，展示客運大樓、跑道及周邊島嶼" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          <img data-cms-img="news.lead_img" src="../images/approved/hkia-intermodal-terminal.jpg" alt="香港國際機場航拍模擬圖，展示客運大樓、跑道及周邊島嶼" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
         </div>
         <span class="absolute top-5 left-5 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-star text-accent"></i>焦點報道</span>
         <div class="absolute -bottom-8 right-6 md:right-10 bg-brand text-white px-7 py-5 rounded-sm shadow-2xl">
@@ -215,8 +215,8 @@
       </a>
       <div class="lg:col-span-5 pt-8 lg:pt-0">
         <div class="meta text-ink/50"><span class="tag">工程項目</span><span>2026 年 5 月 12 日</span><span class="rt"><i class="fa-regular fa-clock"></i>4 分鐘閱讀</span></div>
-        <h2 class="text-3xl md:text-[2.6rem] text-brand mt-5 leading-[1.15]">香港國際機場（HKIA）T2M324：中轉大樓暖通空調（HVAC）工程如期推進</h2>
-        <p class="text-ink/65 text-lg leading-relaxed mt-6">我們的團隊持續於 24 小時全天候運作的機場環境中，全力支援香港國際機場（HKIA）擴建項目的暖通空調（HVAC）工程。</p>
+        <h2 data-cms="news.lead_title" class="text-3xl md:text-[2.6rem] text-brand mt-5 leading-[1.15]">香港國際機場（HKIA）T2M324：中轉大樓暖通空調（HVAC）工程如期推進</h2>
+        <p data-cms="news.lead_excerpt" class="text-ink/65 text-lg leading-relaxed mt-6">我們的團隊持續於 24 小時全天候運作的機場環境中，全力支援香港國際機場（HKIA）擴建項目的暖通空調（HVAC）工程。</p>
         <div class="mt-10 flex flex-wrap items-center gap-x-10 gap-y-5">
           <a href="#article-preview" data-story="hkia" class="inline-flex items-center gap-3 bg-brand text-white px-7 py-4 rounded-sm font-bold hover:bg-accent transition-colors">閱讀全文 <i class="fa-solid fa-arrow-right text-xs"></i></a>
           <a href="#newsroom" class="arrow-link inline-flex items-center gap-4 text-brand font-bold">全部新聞 <span class="arrow-line h-[2px] bg-accent"></span></a>
@@ -388,6 +388,9 @@
             <h3 class="text-xl text-white mt-5 leading-snug pt-5 border-t border-white/15">由 2006 年澳門起步，發展成為覆蓋大灣區的工程集團</h3>
           </div>
         </a>
+              <!-- CMS:START:NEWS_EXTRA_CARDS -->
+
+        <!-- CMS:END:NEWS_EXTRA_CARDS -->
       </div>
       <p id="empty" class="hidden text-center py-20 text-ink/50">沒有符合篩選條件的文章。<button id="reset" class="text-brand font-bold underline underline-offset-4">清除篩選</button></p>
 
@@ -480,7 +483,7 @@
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Ffb53067c-0efe-4a8d-87ac-62392bb36761.png" alt="冠天工程標誌" class="h-10 w-auto brightness-0 invert">
             <span class="text-2xl font-black tracking-tighter">冠天工程</span>
           </a>
-          <p class="text-accent text-sm font-bold tracking-wide mb-3" style="font-family: var(--font-hero);">秉持「冠天標準」，呈獻卓越工程</p>
+          <p data-cms-global="tagline" class="text-accent text-sm font-bold tracking-wide mb-3" style="font-family: var(--font-hero);">秉持「冠天標準」，呈獻卓越工程</p>
           <p class="text-white/50 text-sm max-w-sm leading-relaxed">專營機電（E&amp;M）、暖通空調（HVAC）、屋宇建造、改建及加建（A&amp;A）及室內裝修工程；香港機電工程署（EMSD）、建造業議會（CIC）及屋宇署（BD）註冊承建商。</p>
           <div id="footer-caring-org" class="mt-8 inline-flex items-center justify-center gap-4 bg-white rounded-sm py-3 px-5">
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Fe046e575-9fbe-4200-b64c-acad71927ebc.png" alt="建造業關愛機構標誌" class="h-16 w-auto">
@@ -513,7 +516,7 @@
         <div id="footer-connect" class="md:col-span-2 lg:col-span-4">
           <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">聯絡我們</h4>
           <div class="space-y-4 text-sm text-white/70">
-            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>香港新界火炭坳背灣街 34–36 號豐盛工業中心 B 座 10 樓 15–16 室</span></div>
+            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span data-cms-global="address">香港新界火炭坳背灣街 34–36 號豐盛工業中心 B 座 10 樓 15–16 室</span></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-phone text-accent w-4"></i><a href="tel:+85236190396" class="hover:text-white">+852 3619 0396</a></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a href="mailto:info@crownsky.hk" class="hover:text-white">info@crownsky.hk</a></div>
           </div>
@@ -529,9 +532,8 @@
         <img src="../images/0727-Crown%20Sky%20ISO%20Logo.png" alt="ISO 9001:2015、ISO 14001:2015 及 ISO 45001:2018 認證標誌" class="h-28 sm:h-32 w-auto max-w-full rounded-sm border border-white/10 bg-white object-contain" loading="lazy">
       </div>
       <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
-        <span>© 2026 冠天工程有限公司。版權所有。
-          <a href="https://galastarmedia.com" class="table mx-auto md:mx-0 mt-2 text-white/70 underline underline-offset-2 hover:text-white transition-colors">網站由 Gala Star Media 提供技術支援</a>
-        </span>
+        <span data-cms-global="copyright">© 2026 冠天工程有限公司。版權所有。
+          網站由 Gala Star Media 提供技術支援</span>
         <div class="flex gap-6">
           <a href="#" class="hover:text-white transition-colors">私隱政策</a>
           <a href="#" class="hover:text-white transition-colors">使用條款</a>
@@ -651,16 +653,94 @@
     });
 
     /* Related articles */
-    const related = [
-      { cat: 'company', label: '公司動向', title: '冠天簽署《有能者・聘之約章》', time: 1, img: '../images/approved/office-meeting.jpg', url: 'https://www.instagram.com/crownskyhk/p/DfROi5UM99I/', excerpt: '冠天參與勞工及福利局推出的約章計劃，致力營造共融友善的工作環境。' },
-      { cat: 'projects', label: '工程項目', title: '港鐵（MTR）M1099：兩年屋宇設備維修保養回顧', time: 4, img: '../images/approved/railway-pipework.jpg', imageAlt: '屋宇設備喉管系統', detail: '屋宇設備維修保養涵蓋定期巡檢、保養及協調工作，以確保鐵路設施正常運作。圖示為屋宇設備喉管，並非 M1099 合約的現場實景照片。' },
-      { cat: 'certifications', label: '資歷認證', title: 'ISO 45001 為工地運作帶來的實際改變', time: 4, img: '../images/approved/safety-moment.webp', imageAlt: '冠天安全時刻', excerpt: '職安健管理體系為前線工程人員帶來的實質保障。', detail: 'ISO 45001 提供系統化框架，協助團隊於動工前識別危害、諮詢前線人員的安全意見、記錄事故並檢視控制措施成效。該標準強調持續改進，而非一次性檢查。', link: ['2-Crown%20Sky%20Engineering%20-%20Awards.html#iso-ledger', '查看 ISO 認證紀錄'] },
-      { cat: 'certifications', label: '資歷認證', title: '為客戶拆解 CPAS 承建商表現評核制度', time: 3, img: '../images/approved/grand-opening-136.webp', imageAlt: '2025 年 11 月冠天新辦公室開幕典禮', detail: '承建商表現評核制度讓客戶了解合約工程的交付質素，具體評核準則視乎計劃及合約要求而定。冠天的建造業議會（CIC）註冊分包商制度註冊資格及廉政公署《誠信約章》均為獨立認可，並非 CPAS 評分。圖片攝於辦公室開幕典禮，並非評核現場照片。', link: ['2-Crown%20Sky%20Engineering%20-%20Awards.html#cpas', '查看建造業議會（CIC）註冊詳情'] },
-      { cat: 'safety', label: '安全文化', title: '險失事故通報：首年推行的數據成果', time: 3, img: '../images/people/career.png?v=3', excerpt: '簡單而持續的通報習慣，如何有效減少各地盤重複出現的隱患。' },
-      { cat: 'safety', label: '安全文化', title: '於擠迫機房內進行高空工作的安全要點', time: 5, img: '../images/people/mep.png?v=3', detail: '預先圍繞固定設備及其他工種規劃動線，選用合適的工作平台，並時刻確保逃生通道暢通無阻。' },
-      { cat: 'company', label: '公司動向', title: '認識我們的珠海風管加工團隊', time: 4, img: '../images/approved/ductwork-production.jpg', excerpt: '每一段運抵香港地盤的優質風管背後，都有這支專業製造團隊的默默付出。' },
-      { cat: 'company', label: '公司動向', title: '2026 年度見習工程師計劃現正接受申請', time: 2, img: '../images/people/aa.png?v=3', detail: '歡迎瀏覽「加入我們」頁面，了解最新空缺及申請方法，查閱現行招聘職位及入職要求。', link: ['8-Crown%20Sky%20Engineering%20-%20Career.html', '瀏覽現正招聘職位'] }
-    ];
+    const related = /* CMS:START:NEWS_RELATED */[
+    {
+        "cat": "company",
+        "label": "公司動向",
+        "title": "冠天簽署《有能者・聘之約章》",
+        "time": 1,
+        "img": "../images/approved/office-meeting.jpg",
+        "imageAlt": "冠天簽署《有能者・聘之約章》",
+        "url": "https://www.instagram.com/crownskyhk/p/DfROi5UM99I/",
+        "excerpt": "冠天參與勞工及福利局推出的約章計劃，致力營造共融友善的工作環境。"
+    },
+    {
+        "cat": "projects",
+        "label": "工程項目",
+        "title": "港鐵（MTR）M1099：兩年屋宇設備維修保養回顧",
+        "time": 4,
+        "img": "../images/approved/railway-pipework.jpg",
+        "imageAlt": "屋宇設備喉管系統",
+        "detail": "屋宇設備維修保養涵蓋定期巡檢、保養及協調工作，以確保鐵路設施正常運作。圖示為屋宇設備喉管，並非 M1099 合約的現場實景照片。"
+    },
+    {
+        "cat": "certifications",
+        "label": "資歷認證",
+        "title": "ISO 45001 為工地運作帶來的實際改變",
+        "time": 4,
+        "img": "../images/approved/safety-moment.webp",
+        "imageAlt": "冠天安全時刻",
+        "excerpt": "職安健管理體系為前線工程人員帶來的實質保障。",
+        "detail": "ISO 45001 提供系統化框架，協助團隊於動工前識別危害、諮詢前線人員的安全意見、記錄事故並檢視控制措施成效。該標準強調持續改進，而非一次性檢查。",
+        "link": [
+            "2-Crown%20Sky%20Engineering%20-%20Awards.html#iso-ledger",
+            "查看 ISO 認證紀錄"
+        ]
+    },
+    {
+        "cat": "certifications",
+        "label": "資歷認證",
+        "title": "為客戶拆解 CPAS 承建商表現評核制度",
+        "time": 3,
+        "img": "../images/approved/grand-opening-136.webp",
+        "imageAlt": "2025 年 11 月冠天新辦公室開幕典禮",
+        "detail": "承建商表現評核制度讓客戶了解合約工程的交付質素，具體評核準則視乎計劃及合約要求而定。冠天的建造業議會（CIC）註冊分包商制度註冊資格及廉政公署《誠信約章》均為獨立認可，並非 CPAS 評分。圖片攝於辦公室開幕典禮，並非評核現場照片。",
+        "link": [
+            "2-Crown%20Sky%20Engineering%20-%20Awards.html#cpas",
+            "查看建造業議會（CIC）註冊詳情"
+        ]
+    },
+    {
+        "cat": "safety",
+        "label": "安全文化",
+        "title": "險失事故通報：首年推行的數據成果",
+        "time": 3,
+        "img": "../images/people/career.png?v=3",
+        "imageAlt": "險失事故通報：首年推行的數據成果",
+        "excerpt": "簡單而持續的通報習慣，如何有效減少各地盤重複出現的隱患。"
+    },
+    {
+        "cat": "safety",
+        "label": "安全文化",
+        "title": "於擠迫機房內進行高空工作的安全要點",
+        "time": 5,
+        "img": "../images/people/mep.png?v=3",
+        "imageAlt": "於擠迫機房內進行高空工作的安全要點",
+        "detail": "預先圍繞固定設備及其他工種規劃動線，選用合適的工作平台，並時刻確保逃生通道暢通無阻。"
+    },
+    {
+        "cat": "company",
+        "label": "公司動向",
+        "title": "認識我們的珠海風管加工團隊",
+        "time": 4,
+        "img": "../images/approved/ductwork-production.jpg",
+        "imageAlt": "認識我們的珠海風管加工團隊",
+        "excerpt": "每一段運抵香港地盤的優質風管背後，都有這支專業製造團隊的默默付出。"
+    },
+    {
+        "cat": "company",
+        "label": "公司動向",
+        "title": "2026 年度見習工程師計劃現正接受申請",
+        "time": 2,
+        "img": "../images/people/aa.png?v=3",
+        "imageAlt": "2026 年度見習工程師計劃現正接受申請",
+        "detail": "歡迎瀏覽「加入我們」頁面，了解最新空缺及申請方法，查閱現行招聘職位及入職要求。",
+        "link": [
+            "8-Crown%20Sky%20Engineering%20-%20Career.html",
+            "瀏覽現正招聘職位"
+        ]
+    }
+]/* CMS:END:NEWS_RELATED */;
     const topicNames = { all: '全部主題', projects: '工程項目', certifications: '資歷認證', safety: '安全文化', company: '公司動向' };
     function renderRelated() {
       const picks = related.filter(r => current === 'all' || r.cat === current);
@@ -690,22 +770,22 @@
       return article.url ? `href="${article.url}"` : `href="#article-preview" data-related="${related.indexOf(article)}" aria-haspopup="dialog"`;
     }
 
-    const details = {
-      hkia: 'T2M324 工程支援香港國際機場（HKIA）中轉大樓項目。在運作中的機場內進行暖通空調（HVAC）工程，必須配合客運大樓的日常營運妥善協調。圖示為機場航拍模擬效果圖，並非施工現場實景照片。',
-      electrical: '冠天於香港機電工程署（EMSD）的註冊電業承辦商牌照註冊編號為 035303。',
-      mtr: 'C8508-21E 項目負責更換港鐵（MTR）網絡內的冷凍水及冷凝水喉管。冷凍水將製冷效能輸送至大廈設備系統，而冷凝水則負責將熱量從冷水機組帶走。圖示為系統原理示意圖，並非工地實景照片。',
-      office: '2025 年 11 月 27 日，冠天邀請團隊成員及業界夥伴蒞臨火炭全新辦公室共賀喬遷。「公司里程碑」相冊內收錄了開幕當日的精彩照片。',
-      gifts: '客戶與業界合作夥伴紛紛送上花籃及賀禮，祝賀冠天火炭新辦公室隆重開幕。',
-      workspace: '全新火炭辦公室設有寬敞的共享協作空間及設備齊全的茶水間，方便團隊日常溝通交流。',
-      team: '冠天擁有超過 100 名專業人員，為大灣區各地的屋宇設備、項目交付及維修保養工程提供堅實支援。',
-      'safety-drill': '實戰安全演習讓前線人員重溫地盤安全程序，並在事故發生前熟習應變處理方法。',
-      'cooling-tower': '後備冷卻塔是建築物散熱系統的重要一環，更換工程需配合大廈持續的製冷需求協調通道及安裝安排。',
-      ductwork: '冠天位於珠海的廠房及香港工場自行加工暖通空調（HVAC）風管及金屬配件，廠內預製有助靈活配合前線安裝進度。',
-      macau: '冠天的發展歷程於 2006 年在澳門展開，其後逐步擴展業務至整個大灣區。',
-      'railway-insight': '在運作中的鐵路環境內，透過分段封路施工時段、預製管段及臨時旁通管道，可在更換部分喉管的同時維持製冷服務不中斷。',
-      'safety-insight': '安全簡報與定期演習有助人員及早識別風險，而險失事故通報機制則讓監督人員在意外發生前處理重複出現的隱患。',
-      retrofit: '節能改造應由量度機組實際效能及檢視運作時間表入手；控制系統、水泵運行及設備狀況均會直接影響製冷能耗。'
-    };
+    const details = /* CMS:START:NEWS_DETAILS */{
+    "hkia": "T2M324 工程支援香港國際機場（HKIA）中轉大樓項目。在運作中的機場內進行暖通空調（HVAC）工程，必須配合客運大樓的日常營運妥善協調。圖示為機場航拍模擬效果圖，並非施工現場實景照片。",
+    "office": "2025 年 11 月 27 日，冠天邀請團隊成員及業界夥伴蒞臨火炭全新辦公室共賀喬遷。「公司里程碑」相冊內收錄了開幕當日的精彩照片。",
+    "gifts": "客戶與業界合作夥伴紛紛送上花籃及賀禮，祝賀冠天火炭新辦公室隆重開幕。",
+    "workspace": "全新火炭辦公室設有寬敞的共享協作空間及設備齊全的茶水間，方便團隊日常溝通交流。",
+    "electrical": "冠天於香港機電工程署（EMSD）的註冊電業承辦商牌照註冊編號為 035303。",
+    "team": "冠天擁有超過 100 名專業人員，為大灣區各地的屋宇設備、項目交付及維修保養工程提供堅實支援。",
+    "mtr": "C8508-21E 項目負責更換港鐵（MTR）網絡內的冷凍水及冷凝水喉管。冷凍水將製冷效能輸送至大廈設備系統，而冷凝水則負責將熱量從冷水機組帶走。圖示為系統原理示意圖，並非工地實景照片。",
+    "safety-drill": "實戰安全演習讓前線人員重溫地盤安全程序，並在事故發生前熟習應變處理方法。",
+    "cooling-tower": "後備冷卻塔是建築物散熱系統的重要一環，更換工程需配合大廈持續的製冷需求協調通道及安裝安排。",
+    "ductwork": "冠天位於珠海的廠房及香港工場自行加工暖通空調（HVAC）風管及金屬配件，廠內預製有助靈活配合前線安裝進度。",
+    "macau": "冠天的發展歷程於 2006 年在澳門展開，其後逐步擴展業務至整個大灣區。",
+    "railway-insight": "在運作中的鐵路環境內，透過分段封路施工時段、預製管段及臨時旁通管道，可在更換部分喉管的同時維持製冷服務不中斷。",
+    "safety-insight": "安全簡報與定期演習有助人員及早識別風險，而險失事故通報機制則讓監督人員在意外發生前處理重複出現的隱患。",
+    "retrofit": "節能改造應由量度機組實際效能及檢視運作時間表入手；控制系統、水泵運行及設備狀況均會直接影響製冷能耗。"
+}/* CMS:END:NEWS_DETAILS */;
     const destinations = {
       office: ['3-Crown%20Sky%20Engineering%20-%20Compan.html#gallery', '查看公司相冊'],
       macau: ['3-Crown%20Sky%20Engineering%20-%20Compan.html#ms-2006', '查看澳門里程碑']

@@ -183,8 +183,8 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
         <div class="lg:col-span-8">
           <span class="rise inline-flex items-center gap-4 text-accent font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-7"><span class="w-10 h-px bg-accent"></span>Portfolio</span>
-          <h1 class="rise rise-2 text-6xl md:text-8xl xl:text-[7rem] text-white">Our <span class="text-accent">Projects</span></h1>
-          <p class="rise rise-3 text-xl md:text-2xl text-white/85 mt-5 font-hero max-w-3xl" style="font-weight: 500;">Repair, replacement and E&amp;M works for financial institutions, data centers, commercial buildings, hospitals and railway stations.</p>
+          <h1 data-cms="projects.hero_title" class="rise rise-2 text-6xl md:text-8xl xl:text-[7rem] text-white">Our <span class="text-accent">Projects</span></h1>
+          <p data-cms="projects.hero_subtitle" class="rise rise-3 text-xl md:text-2xl text-white/85 mt-5 font-hero max-w-3xl" style="font-weight: 500;">Repair, replacement and E&amp;M works for financial institutions, data centers, commercial buildings, hospitals and railway stations.</p>
         </div>
         <div class="lg:col-span-4 rise rise-3">
           <p id="gal-caption" class="text-sm text-white/60"><i class="fa-solid fa-camera text-accent mr-2"></i>Repair, Maintenance, Alteration and Addition Work for Banks, Branches, Data Centers</p>
@@ -257,7 +257,7 @@
 
         <div id="overview" class="scroll-mt-28">
           <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em]"><span class="w-8 h-px bg-accent"></span>01 — Overview</span>
-          <p class="text-[1.6rem] md:text-[2.3rem] leading-[1.3] text-brand mt-6 tracking-tight font-hero" style="font-weight: 400;">Twelve selected E&amp;M works for <span class="text-accent" style="font-weight: 500;">financial institutions, data centers, commercial buildings, a hospital, a tunnel and railway stations.</span></p>
+          <p data-cms="projects.overview_lead" class="text-[1.6rem] md:text-[2.3rem] leading-[1.3] text-brand mt-6 tracking-tight font-hero" style="font-weight: 400;">Twelve selected E&amp;M works for <span class="text-accent" style="font-weight: 500;">financial institutions, data centers, commercial buildings, a hospital, a tunnel and railway stations.</span></p>
           <div class="grid grid-cols-1 md:grid-cols-12 gap-10 mt-12 pt-10 border-t border-brand/10">
             <div class="md:col-span-7 space-y-5 text-ink/70 text-lg leading-relaxed">
               <p>The portfolio covers repair, maintenance, alteration and addition work, together with replacement of UPS, busduct, CCTV, backup generation, emergency lighting, escalators, typhoon shutters, main switchboards, AHUs and PAUs.</p>
@@ -277,12 +277,13 @@
               <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em]"><span class="w-8 h-px bg-accent"></span>02 — The Works</span>
               <h2 class="text-4xl md:text-5xl text-brand mt-5 leading-[1.1]">What the portfolio covers.</h2>
             </div>
-            <span class="hidden md:block text-7xl text-brand/10 font-hero leading-none" style="font-weight: 600;">12</span>
+            <span data-cms-proj-total="1" class="hidden md:block text-7xl text-brand/10 font-hero leading-none" style="font-weight: 600;">12</span>
           </div>
           <div class="border-t-2 border-brand">
             <div class="hidden md:grid grid-cols-12 gap-6 py-4 px-4 text-[11px] font-bold uppercase tracking-[0.25em] text-ink/45 border-b border-brand/10">
               <span class="col-span-3">Sector</span><span class="col-span-6">Project</span><span class="col-span-3 text-right">No.</span>
             </div>
+            <!-- CMS:START:PROJECTS_TABLE -->
             <div id="p01" class="spec-row scroll-mt-28 grid grid-cols-12 gap-6 items-center py-6 px-4 border-b border-brand/10 transition-colors"><span class="col-span-12 md:col-span-3 text-xs font-bold uppercase tracking-widest text-accent">Financial</span><span class="col-span-8 md:col-span-6 font-semibold text-brand leading-snug">Repair, Maintenance, Alteration and Addition Work for Banks, Branches, Data Centers</span><span class="col-span-4 md:col-span-3 text-right text-3xl text-brand tabular-nums font-hero" style="font-weight: 600;">01</span></div>
             <div id="p02" class="spec-row scroll-mt-28 grid grid-cols-12 gap-6 items-center py-6 px-4 border-b border-brand/10 transition-colors"><span class="col-span-12 md:col-span-3 text-xs font-bold uppercase tracking-widest text-accent">Data Centers</span><span class="col-span-8 md:col-span-6 font-semibold text-brand leading-snug">UPS Replacement for Data Centers</span><span class="col-span-4 md:col-span-3 text-right text-3xl text-brand tabular-nums font-hero" style="font-weight: 600;">02</span></div>
             <div id="p03" class="spec-row scroll-mt-28 grid grid-cols-12 gap-6 items-center py-6 px-4 border-b border-brand/10 transition-colors"><span class="col-span-12 md:col-span-3 text-xs font-bold uppercase tracking-widest text-accent">Data Centers</span><span class="col-span-8 md:col-span-6 font-semibold text-brand leading-snug">Permanent Busduct for Temporary UPS for Data Centers</span><span class="col-span-4 md:col-span-3 text-right text-3xl text-brand tabular-nums font-hero" style="font-weight: 600;">03</span></div>
@@ -295,6 +296,7 @@
             <div id="p10" class="spec-row scroll-mt-28 grid grid-cols-12 gap-6 items-center py-6 px-4 border-b border-brand/10 transition-colors"><span class="col-span-12 md:col-span-3 text-xs font-bold uppercase tracking-widest text-accent">Financial</span><span class="col-span-8 md:col-span-6 font-semibold text-brand leading-snug">Main Switch Board Replacement in bank branches</span><span class="col-span-4 md:col-span-3 text-right text-3xl text-brand tabular-nums font-hero" style="font-weight: 600;">10</span></div>
             <div id="p11" class="spec-row scroll-mt-28 grid grid-cols-12 gap-6 items-center py-6 px-4 border-b border-brand/10 transition-colors"><span class="col-span-12 md:col-span-3 text-xs font-bold uppercase tracking-widest text-accent">Healthcare</span><span class="col-span-8 md:col-span-6 font-semibold text-brand leading-snug">Main Works(E&amp;M) (Superstructure and Refurbishment) for Hospital</span><span class="col-span-4 md:col-span-3 text-right text-3xl text-brand tabular-nums font-hero" style="font-weight: 600;">11</span></div>
             <div id="p12" class="spec-row scroll-mt-28 grid grid-cols-12 gap-6 items-center py-6 px-4 border-b border-brand/10 transition-colors"><span class="col-span-12 md:col-span-3 text-xs font-bold uppercase tracking-widest text-accent">Transport</span><span class="col-span-8 md:col-span-6 font-semibold text-brand leading-snug">Replacement of AHUs and PAUs in railway stations</span><span class="col-span-4 md:col-span-3 text-right text-3xl text-brand tabular-nums font-hero" style="font-weight: 600;">12</span></div>
+        <!-- CMS:END:PROJECTS_TABLE -->
           </div>
           <div class="flex flex-wrap gap-2 mt-8">
             <span class="px-3 py-1.5 bg-brand-light text-xs font-bold text-brand rounded-sm transition-colors hover:bg-accent hover:text-white">Financial</span>
@@ -441,7 +443,7 @@
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Ffb53067c-0efe-4a8d-87ac-62392bb36761.png" alt="Crown Sky logo" class="h-10 w-auto brightness-0 invert">
             <span class="text-2xl font-black tracking-tighter">CROWN SKY</span>
           </a>
-          <p class="text-accent text-sm font-bold tracking-wide mb-3 font-hero">Delivering Crown Standard of Engineering</p>
+          <p data-cms-global="tagline" class="text-accent text-sm font-bold tracking-wide mb-3 font-hero">Delivering Crown Standard of Engineering</p>
           <p class="text-white/50 text-sm max-w-sm leading-relaxed">E&amp;M, HVAC, Builders Work, A&amp;A and Fit-Out Engineering. Registered Contractor with EMSD, CIC and BD in Hong Kong.</p>
           <div id="footer-caring-org" class="mt-8 inline-flex items-center justify-center gap-4 bg-white rounded-sm py-3 px-5">
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Fe046e575-9fbe-4200-b64c-acad71927ebc.png" alt="建造業關愛機構 Caring Organisation logo" class="h-16 w-auto">
@@ -474,7 +476,7 @@
         <div id="footer-connect" class="md:col-span-2 lg:col-span-4">
           <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
           <div class="space-y-4 text-sm text-white/70">
-            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>Flat 15-16, 10/F, Block B, Veristrong Industrial Centre, 34-36 Au Pui Wan Street, Fo Tan, N.T., Hong Kong</span></div>
+            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span data-cms-global="address">Flat 15-16, 10/F, Block B, Veristrong Industrial Centre, 34-36 Au Pui Wan Street, Fo Tan, N.T., Hong Kong</span></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-phone text-accent w-4"></i><a href="tel:+85236190396" class="hover:text-white">+852 3619 0396</a></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a href="mailto:info@crownsky.hk" class="hover:text-white">info@crownsky.hk</a></div>
           </div>
@@ -490,9 +492,8 @@
         <img src="images/0727-Crown%20Sky%20ISO%20Logo.png" alt="ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018" class="h-28 sm:h-32 w-auto max-w-full rounded-sm border border-white/10 bg-white object-contain" loading="lazy">
       </div>
       <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
-        <span>© 2026 Crown Sky Engineering Limited. All rights reserved.
-          <a href="https://galastarmedia.com" class="table mx-auto md:mx-0 mt-2 text-white/70 underline underline-offset-2 hover:text-white transition-colors">Powered by Gala Star Media</a>
-        </span>
+        <span data-cms-global="copyright">© 2026 Crown Sky Engineering Limited. All rights reserved.
+          Powered by Gala Star Media</span>
         <div class="flex gap-6">
           <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
           <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
@@ -549,20 +550,80 @@
     }));
 
     const projectPreview = document.getElementById('project-preview');
-    const projectCards = {
-      p07: {
-        sector: 'Infrastructure',
-        title: 'Replacement of Durasteel and associated E&M works for Builders Lift in Tunnel',
-        img: 'Projects/Projects/7.Replacement%20of%20Durasteel%20and%20associated%20E%26M%20works%20for%20Builders%20Lift%20in%20Tunnel.png',
-        copy: 'Replacement of Durasteel and the associated electrical and mechanical works for a builders lift in a tunnel.'
-      },
-      p12: {
-        sector: 'Transport',
-        title: 'Replacement of AHUs and PAUs in railway stations',
-        img: 'Projects/Projects/12.Replacement%20of%20AHUs%20and%20PAUs%20in%20railway%20stations.png',
-        copy: 'Replacement of air handling units and primary air units in railway stations, carried out while the stations stay in operation.'
-      }
-    };
+    const projectCards = /* CMS:START:PROJECT_CARDS_JS */{
+    "p01": {
+        "sector": "Financial",
+        "title": "Repair, Maintenance, Alteration and Addition Work for Banks, Branches, Data Centers",
+        "img": "Projects/Projects/1.Repair%2C%20Maintenance%2C%20Alteration%20and%20Addition%20Work%20for%20Banks%2C%20Branches%2C%20Data%20Centers.png",
+        "copy": "Repair, Maintenance, Alteration and Addition Work for Banks, Branches, Data Centers"
+    },
+    "p02": {
+        "sector": "Data Centers",
+        "title": "UPS Replacement for Data Centers",
+        "img": "Projects/Projects/2.UPS%20Replacement%20for%20Data%20Centers.png",
+        "copy": "UPS Replacement for Data Centers"
+    },
+    "p03": {
+        "sector": "Data Centers",
+        "title": "Permanent Busduct for Temporary UPS for Data Centers",
+        "img": "Projects/Permanent%20Busduct%20for%20Temporary%20UPS%20for%20Data%20Centers/PHOTO-2026-02-06-18-33-09.jpg",
+        "copy": "Permanent Busduct for Temporary UPS for Data Centers"
+    },
+    "p04": {
+        "sector": "Financial",
+        "title": "CCTV Replacement in financial institutions",
+        "img": "images/approved/cctv-engineer.jpg",
+        "copy": "CCTV Replacement in financial institutions"
+    },
+    "p05": {
+        "sector": "Financial",
+        "title": "Upgrading of Backup Generator System with High Voltage Cable Installation in financial institutions",
+        "img": "Projects/1686014910664340.jpg",
+        "copy": "Upgrading of Backup Generator System with High Voltage Cable Installation in financial institutions"
+    },
+    "p06": {
+        "sector": "Commercial",
+        "title": "Emergency Lighting Installation in commercial buildings",
+        "img": "Projects/Projects/6.Emergency%20Lighting%20Installation%20in%20commercial%20buildings.png",
+        "copy": "Emergency Lighting Installation in commercial buildings"
+    },
+    "p07": {
+        "sector": "Infrastructure",
+        "title": "Replacement of Durasteel and associated E&M works for Builders Lift in Tunnel",
+        "img": "Projects/Projects/7.Replacement%20of%20Durasteel%20and%20associated%20E%26M%20works%20for%20Builders%20Lift%20in%20Tunnel.png",
+        "copy": "Replacement of Durasteel and the associated electrical and mechanical works for a builders lift in a tunnel."
+    },
+    "p08": {
+        "sector": "Financial",
+        "title": "Escalators Replacement in financial institutions",
+        "img": "Projects/Projects/8.Escalators%20Replacement%20in%20financial%20institutions.png",
+        "copy": "Escalators Replacement in financial institutions"
+    },
+    "p09": {
+        "sector": "Commercial",
+        "title": "Typhoon Shutter Replacement",
+        "img": "Projects/Typhoon%20Shutter%20Replacement/Shutter%20motor%20test.png",
+        "copy": "Typhoon Shutter Replacement"
+    },
+    "p10": {
+        "sector": "Financial",
+        "title": "Main Switch Board Replacement in bank branches",
+        "img": "Projects/Main%20Switch%20Board%20Replacement/MSB.png",
+        "copy": "Main Switch Board Replacement in bank branches"
+    },
+    "p11": {
+        "sector": "Healthcare",
+        "title": "Main Works(E&M) (Superstructure and Refurbishment) for Hospital",
+        "img": "Projects/Projects/11.Main%20Works%28E%26M%29%20%28Superstructure%20and%20Refurbishment%29%20for%20Hospital.png",
+        "copy": "Main Works(E&M) (Superstructure and Refurbishment) for Hospital"
+    },
+    "p12": {
+        "sector": "Transport",
+        "title": "Replacement of AHUs and PAUs in railway stations",
+        "img": "Projects/Projects/12.Replacement%20of%20AHUs%20and%20PAUs%20in%20railway%20stations.png",
+        "copy": "Replacement of air handling units and primary air units in railway stations, carried out while the stations stay in operation."
+    }
+}/* CMS:END:PROJECT_CARDS_JS */;
     document.querySelectorAll('[data-project]').forEach((card) => {
       card.addEventListener('click', () => {
         const item = projectCards[card.dataset.project];

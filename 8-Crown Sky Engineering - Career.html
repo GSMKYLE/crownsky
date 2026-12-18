@@ -162,7 +162,7 @@
 
   <!-- Hero -->
   <section id="hero" class="relative h-[660px] md:h-[780px] overflow-hidden bg-brand-dark">
-    <img src="images/people/career.png?v=3" alt="Crown Sky site team in hard hats" class="hero-img absolute inset-0 w-full h-full object-cover opacity-70">
+    <img data-cms-img="careers.hero_img" src="images/people/career.png?v=3" alt="Crown Sky site team in hard hats" class="hero-img absolute inset-0 w-full h-full object-cover opacity-70">
     <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/50 to-brand-dark/35"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/40 to-transparent"></div>
 
@@ -173,12 +173,12 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
         <div class="lg:col-span-7">
           <span class="rise inline-flex items-center gap-4 text-accent font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-7"><span class="w-10 h-px bg-accent"></span>Careers</span>
-          <h1 class="rise rise-2 text-6xl md:text-8xl xl:text-[6.5rem] text-white">Build the city.<br><span class="text-accent">Build</span> your career.</h1>
+          <h1 data-cms="careers.hero_title" class="rise rise-2 text-6xl md:text-8xl xl:text-[6.5rem] text-white">Build the city.<br><span class="text-accent">Build</span> your career.</h1>
         </div>
         <div class="lg:col-span-5 rise rise-3">
-          <p class="text-white/75 text-base md:text-lg leading-relaxed max-w-md lg:ml-auto">Join a 100+ strong engineering team delivering HVAC, A&amp;A and building services for Hong Kong's airport, MTR and landmark towers — and across the Greater Bay Area.</p>
+          <p data-cms="careers.hero_subtitle" class="text-white/75 text-base md:text-lg leading-relaxed max-w-md lg:ml-auto">Join a 100+ strong engineering team delivering HVAC, A&amp;A and building services for Hong Kong&#039;s airport, MTR and landmark towers — and across the Greater Bay Area.</p>
           <div class="flex flex-wrap gap-3 mt-7 lg:justify-end">
-      <a href="#roles" class="inline-flex items-center gap-3 bg-white text-brand px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-accent hover:text-white transition-colors">View Open Roles <span class="bg-accent text-white text-xs font-bold px-2 py-0.5 rounded-sm">7</span></a>
+      <a href="#roles" class="inline-flex items-center gap-3 bg-white text-brand px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-accent hover:text-white transition-colors">View Open Roles <span class="bg-accent text-white text-xs font-bold px-2 py-0.5 rounded-sm" data-cms-career-count="total">6</span></a>
       <a href="#apply" class="inline-flex items-center gap-3 border border-white/30 text-white px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-white/10 transition-colors">Send Your CV</a>
           </div>
         </div>
@@ -199,7 +199,7 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14">
         <div class="lg:col-span-7">
           <span class="inline-flex items-center gap-4 text-accent font-bold text-xs uppercase tracking-[0.3em] mb-6"><span class="w-8 h-px bg-accent"></span>Why Crown Sky</span>
-          <h2 class="text-4xl md:text-6xl text-brand leading-[1.05]">Where engineers grow on real landmarks.</h2>
+          <h2 data-cms="careers.why_title" class="text-4xl md:text-6xl text-brand leading-[1.05]">Where engineers grow on real landmarks.</h2>
         </div>
         <div class="lg:col-span-5 lg:text-right"><span class="text-7xl text-brand/10 font-hero leading-none" style="font-weight: 600;">GBA</span></div>
       </div>
@@ -257,15 +257,16 @@
         <div class="mt-10 pt-8 border-t border-brand/15" role="group" aria-label="Filter by location">
           <p class="text-[11px] font-bold uppercase tracking-[0.3em] text-ink/50 mb-4"><i class="fa-solid fa-location-dot text-accent mr-2"></i>Location</p>
           <div class="flex flex-wrap gap-2">
-            <button class="chip px-4 py-2.5 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="true" data-loc="all">All <span class="opacity-60 ml-1">7</span></button>
-            <button class="chip px-4 py-2.5 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="false" data-loc="hk">Hong Kong <span class="opacity-60 ml-1">5</span></button>
-            <button class="chip px-4 py-2.5 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="false" data-loc="gba">Zhuhai <span class="opacity-60 ml-1">2</span></button>
+            <button class="chip px-4 py-2.5 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="true" data-loc="all">All <span class="opacity-60 ml-1" data-cms-career-count="chip_all">6</span></button>
+            <button class="chip px-4 py-2.5 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="false" data-loc="hk">Hong Kong <span class="opacity-60 ml-1" data-cms-career-count="chip_hk">4</span></button>
+            <button class="chip px-4 py-2.5 rounded-sm border text-xs font-bold uppercase tracking-widest transition-colors" aria-pressed="false" data-loc="gba">Zhuhai <span class="opacity-60 ml-1" data-cms-career-count="chip_gba">2</span></button>
           </div>
-          <p id="role-count" class="text-xs font-bold uppercase tracking-widest text-ink/50 mt-6" aria-live="polite">Showing 6 roles</p>
+          <p id="role-count" data-cms-career-count="showing" class="text-xs font-bold uppercase tracking-widest text-ink/50 mt-6" aria-live="polite">Showing 6 roles</p>
         </div>
       </div>
 
       <div class="lg:col-span-8 border-t-2 border-brand bg-white" id="job-list">
+        <!-- CMS:START:CAREERS_LIST -->
         <div class="job open border-b border-brand/10 transition-colors" data-loc="hk">
           <div class="job-head flex items-center gap-4 md:gap-6 px-5 md:px-7 py-6 cursor-pointer">
             <span class="hidden sm:block text-xs font-bold text-accent w-16 shrink-0">HK-001</span>
@@ -276,7 +277,7 @@
             <button class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center" aria-expanded="true" aria-label="Show details for Project Coordinator"><i class="fa-solid fa-plus"></i></button>
           </div>
           <div class="job-panel"><div><div class="px-5 md:px-7 pb-7 sm:pl-[7.25rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
-            <p class="text-ink/70 leading-relaxed max-w-lg">At least 6–8 years' project coordination in MEP or interior fit-out works, familiar with A&amp;A processes, with strong communication and document-control skills.</p>
+            <p class="text-ink/70 leading-relaxed max-w-lg">At least 6–8 years&#039; project coordination in MEP or interior fit-out works, familiar with A&amp;A processes, with strong communication and document-control skills.</p>
             <button class="apply-btn shrink-0 bg-brand text-white px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-accent transition-colors inline-flex items-center gap-2" data-code="HK-001" data-title="Project Coordinator">Apply for this role <i class="fa-solid fa-arrow-right text-xs"></i></button>
           </div></div></div>
         </div>
@@ -291,7 +292,7 @@
             <button class="job-toggle w-11 h-11 shrink-0 rounded-full border border-brand/20 text-brand flex items-center justify-center" aria-expanded="false" aria-label="Show details for HVAC Engineer"><i class="fa-solid fa-plus"></i></button>
           </div>
           <div class="job-panel"><div><div class="px-5 md:px-7 pb-7 sm:pl-[7.25rem] flex flex-col md:flex-row md:items-end gap-6 justify-between">
-            <p class="text-ink/70 leading-relaxed max-w-lg">Lead HVAC design coordination, site supervision and quality control. Engineering degree and 3+ years' experience; knowledge of air-conditioning, pipework and electrical installations preferred.</p>
+            <p class="text-ink/70 leading-relaxed max-w-lg">Lead HVAC design coordination, site supervision and quality control. Engineering degree and 3+ years&#039; experience; knowledge of air-conditioning, pipework and electrical installations preferred.</p>
             <button class="apply-btn shrink-0 bg-brand text-white px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-accent transition-colors inline-flex items-center gap-2" data-code="HK-002" data-title="HVAC Engineer">Apply for this role <i class="fa-solid fa-arrow-right text-xs"></i></button>
           </div></div></div>
         </div>
@@ -355,6 +356,7 @@
             <button class="apply-btn shrink-0 bg-brand text-white px-6 py-3.5 rounded-sm text-sm font-bold hover:bg-accent transition-colors inline-flex items-center gap-2" data-code="GBA-007" data-title="Production Line Technician">Apply for this role <i class="fa-solid fa-arrow-right text-xs"></i></button>
           </div></div></div>
         </div>
+        <!-- CMS:END:CAREERS_LIST -->
       </div>
     </div>
   </section>
@@ -516,7 +518,7 @@
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Ffb53067c-0efe-4a8d-87ac-62392bb36761.png" alt="Crown Sky logo" class="h-10 w-auto brightness-0 invert">
             <span class="text-2xl font-black tracking-tighter">CROWN SKY</span>
           </a>
-          <p class="text-accent text-sm font-bold tracking-wide mb-3 font-hero">Delivering Crown Standard of Engineering</p>
+          <p data-cms-global="tagline" class="text-accent text-sm font-bold tracking-wide mb-3 font-hero">Delivering Crown Standard of Engineering</p>
           <p class="text-white/50 text-sm max-w-sm leading-relaxed">E&amp;M, HVAC, Builders Work, A&amp;A and Fit-Out Engineering. Registered Contractor with EMSD, CIC and BD in Hong Kong.</p>
           <div id="footer-caring-org" class="mt-8 inline-flex items-center justify-center gap-4 bg-white rounded-sm py-3 px-5">
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Fe046e575-9fbe-4200-b64c-acad71927ebc.png" alt="建造業關愛機構 Caring Organisation logo" class="h-16 w-auto">
@@ -549,7 +551,7 @@
         <div id="footer-connect" class="md:col-span-2 lg:col-span-4">
           <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
           <div class="space-y-4 text-sm text-white/70">
-            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>Flat 15-16, 10/F, Block B, Veristrong Industrial Centre, 34-36 Au Pui Wan Street, Fo Tan, N.T., Hong Kong</span></div>
+            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span data-cms-global="address">Flat 15-16, 10/F, Block B, Veristrong Industrial Centre, 34-36 Au Pui Wan Street, Fo Tan, N.T., Hong Kong</span></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-phone text-accent w-4"></i><a href="tel:+85236190396" class="hover:text-white">+852 3619 0396</a></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a href="mailto:info@crownsky.hk" class="hover:text-white">info@crownsky.hk</a></div>
           </div>
@@ -565,9 +567,8 @@
         <img src="images/0727-Crown%20Sky%20ISO%20Logo.png" alt="ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018" class="h-28 sm:h-32 w-auto max-w-full rounded-sm border border-white/10 bg-white object-contain" loading="lazy">
       </div>
       <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
-        <span>© 2026 Crown Sky Engineering Limited. All rights reserved.
-          <a href="https://galastarmedia.com" class="table mx-auto md:mx-0 mt-2 text-white/70 underline underline-offset-2 hover:text-white transition-colors">Powered by Gala Star Media</a>
-        </span>
+        <span data-cms-global="copyright">© 2026 Crown Sky Engineering Limited. All rights reserved.
+          Powered by Gala Star Media</span>
         <div class="flex gap-6">
           <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
           <a href="#" class="hover:text-white transition-colors">Terms of Use</a>

@@ -167,7 +167,7 @@
 
   <!-- Hero -->
   <section id="hero" class="relative h-[620px] md:h-[720px] overflow-hidden bg-brand-dark">
-    <img src="images/people/mep.png?v=3" alt="Engineers on site" class="hero-img absolute inset-0 w-full h-full object-cover opacity-60">
+    <img data-cms-img="news.hero_img" src="images/people/mep.png?v=3" alt="Engineers on site" class="hero-img absolute inset-0 w-full h-full object-cover opacity-60">
     <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-brand-dark/55 to-brand-dark/40"></div>
     <div class="absolute inset-0 bg-gradient-to-r from-brand-dark/85 via-brand-dark/30 to-transparent"></div>
 
@@ -178,10 +178,10 @@
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end">
         <div class="lg:col-span-8">
           <span class="rise inline-flex items-center gap-4 text-accent font-bold tracking-[0.3em] uppercase text-xs md:text-sm mb-7"><span class="w-10 h-px bg-accent"></span>News &amp; Insights</span>
-          <h1 class="rise rise-2 text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] text-white">Field notes from<br>the <span class="text-accent">engineering</span> front.</h1>
+          <h1 data-cms="news.hero_title" class="rise rise-2 text-5xl sm:text-6xl md:text-7xl xl:text-[5.5rem] text-white">Field notes from<br>the <span class="text-accent">engineering</span> front.</h1>
         </div>
         <div class="lg:col-span-4 rise rise-3">
-          <p class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">Project updates, certifications and perspectives from a GBA contractor with 100+ technical staff since 2006.</p>
+          <p data-cms="news.hero_subtitle" class="text-white/75 text-base md:text-lg leading-relaxed max-w-md">Project updates, certifications and perspectives from a GBA contractor with 100+ technical staff since 2006.</p>
         </div>
       </div>
 
@@ -205,7 +205,7 @@
     <div class="w-full max-w-[1440px] mx-auto px-6 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
       <a href="#article-preview" data-story="hkia" id="lead-story" class="lg:col-span-7 relative group block">
         <div class="overflow-hidden rounded-sm aspect-[16/11]">
-          <img src="images/approved/hkia-intermodal-terminal.jpg" alt="Hong Kong International Airport aerial visualisation showing terminal buildings, runways and surrounding islands" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
+          <img data-cms-img="news.lead_img" src="images/approved/hkia-intermodal-terminal.jpg" alt="Hong Kong International Airport aerial visualisation showing terminal buildings, runways and surrounding islands" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000">
         </div>
         <span class="absolute top-5 left-5 inline-flex items-center gap-2 bg-white/95 text-brand text-[11px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-sm"><i class="fa-solid fa-star text-accent"></i>Lead Story</span>
         <div class="absolute -bottom-8 right-6 md:right-10 bg-brand text-white px-7 py-5 rounded-sm shadow-2xl">
@@ -215,8 +215,8 @@
       </a>
       <div class="lg:col-span-5 pt-8 lg:pt-0">
         <div class="meta text-ink/50"><span class="tag">Projects</span><span>12 May 2026</span><span class="rt"><i class="fa-regular fa-clock"></i>4 min read</span></div>
-        <h2 class="text-3xl md:text-[2.6rem] text-brand mt-5 leading-[1.15]">HKIA T2M324: HVAC works on the Intermodal Transfer Terminal progress on schedule</h2>
-        <p class="text-ink/65 text-lg leading-relaxed mt-6">Our team continues to deliver HVAC support for the airport's expansion, working inside a live 24-hour environment.</p>
+        <h2 data-cms="news.lead_title" class="text-3xl md:text-[2.6rem] text-brand mt-5 leading-[1.15]">HKIA T2M324: HVAC works on the Intermodal Transfer Terminal progress on schedule</h2>
+        <p data-cms="news.lead_excerpt" class="text-ink/65 text-lg leading-relaxed mt-6">Our team continues to deliver HVAC support for the airport&#039;s expansion, working inside a live 24-hour environment.</p>
         <div class="mt-10 flex flex-wrap items-center gap-x-10 gap-y-5">
           <a href="#article-preview" data-story="hkia" class="inline-flex items-center gap-3 bg-brand text-white px-7 py-4 rounded-sm font-bold hover:bg-accent transition-colors">Read the story <i class="fa-solid fa-arrow-right text-xs"></i></a>
           <a href="#newsroom" class="arrow-link inline-flex items-center gap-4 text-brand font-bold">All news <span class="arrow-line h-[2px] bg-accent"></span></a>
@@ -388,6 +388,9 @@
             <h3 class="text-xl text-white mt-5 leading-snug pt-5 border-t border-white/15">From Macau in 2006 to a GBA-wide engineering group</h3>
           </div>
         </a>
+              <!-- CMS:START:NEWS_EXTRA_CARDS -->
+
+        <!-- CMS:END:NEWS_EXTRA_CARDS -->
       </div>
       <p id="empty" class="hidden text-center py-20 text-ink/50">No articles match your filter. <button id="reset" class="text-brand font-bold underline underline-offset-4">Clear filters</button></p>
 
@@ -480,7 +483,7 @@
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Ffb53067c-0efe-4a8d-87ac-62392bb36761.png" alt="Crown Sky logo" class="h-10 w-auto brightness-0 invert">
             <span class="text-2xl font-black tracking-tighter">CROWN SKY</span>
           </a>
-          <p class="text-accent text-sm font-bold tracking-wide mb-3 font-hero">Delivering Crown Standard of Engineering</p>
+          <p data-cms-global="tagline" class="text-accent text-sm font-bold tracking-wide mb-3 font-hero">Delivering Crown Standard of Engineering</p>
           <p class="text-white/50 text-sm max-w-sm leading-relaxed">E&amp;M, HVAC, Builders Work, A&amp;A and Fit-Out Engineering. Registered Contractor with EMSD, CIC and BD in Hong Kong.</p>
           <div id="footer-caring-org" class="mt-8 inline-flex items-center justify-center gap-4 bg-white rounded-sm py-3 px-5">
             <img src="https://storage.googleapis.com/uxpilot-auth.appspot.com/M4sD0KZfZUdJjxvYxUaM7JeYtws1%2Fe046e575-9fbe-4200-b64c-acad71927ebc.png" alt="建造業關愛機構 Caring Organisation logo" class="h-16 w-auto">
@@ -513,7 +516,7 @@
         <div id="footer-connect" class="md:col-span-2 lg:col-span-4">
           <h4 class="text-accent font-black uppercase text-xs tracking-widest mb-6">Get Connected</h4>
           <div class="space-y-4 text-sm text-white/70">
-            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span>Flat 15-16, 10/F, Block B, Veristrong Industrial Centre, 34-36 Au Pui Wan Street, Fo Tan, N.T., Hong Kong</span></div>
+            <div class="flex items-start gap-4"><i class="fa-solid fa-location-dot text-accent mt-1 w-4"></i><span data-cms-global="address">Flat 15-16, 10/F, Block B, Veristrong Industrial Centre, 34-36 Au Pui Wan Street, Fo Tan, N.T., Hong Kong</span></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-phone text-accent w-4"></i><a href="tel:+85236190396" class="hover:text-white">+852 3619 0396</a></div>
             <div class="flex items-center gap-4"><i class="fa-solid fa-envelope text-accent w-4"></i><a href="mailto:info@crownsky.hk" class="hover:text-white">info@crownsky.hk</a></div>
           </div>
@@ -529,9 +532,8 @@
         <img src="images/0727-Crown%20Sky%20ISO%20Logo.png" alt="ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018" class="h-28 sm:h-32 w-auto max-w-full rounded-sm border border-white/10 bg-white object-contain" loading="lazy">
       </div>
       <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-white/40 text-xs">
-        <span>© 2026 Crown Sky Engineering Limited. All rights reserved.
-          <a href="https://galastarmedia.com" class="table mx-auto md:mx-0 mt-2 text-white/70 underline underline-offset-2 hover:text-white transition-colors">Powered by Gala Star Media</a>
-        </span>
+        <span data-cms-global="copyright">© 2026 Crown Sky Engineering Limited. All rights reserved.
+          Powered by Gala Star Media</span>
         <div class="flex gap-6">
           <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
           <a href="#" class="hover:text-white transition-colors">Terms of Use</a>
@@ -651,16 +653,94 @@
     });
 
     /* Related articles */
-    const related = [
-      { cat: 'company', label: 'Company', title: 'Crown Sky signs the Talent-Wise Employment Charter', time: 1, img: 'images/approved/office-meeting.jpg', url: 'https://www.instagram.com/crownskyhk/p/DfROi5UM99I/', excerpt: 'Crown Sky joins the Labour and Welfare Bureau’s charter as part of its commitment to an inclusive workplace.' },
-      { cat: 'projects', label: 'Projects', title: 'MTR M1099: two years of building services maintenance', time: 4, img: 'images/approved/railway-pipework.jpg', imageAlt: 'Building services pipework', detail: 'Building services maintenance covers inspection, servicing and coordination to keep rail facilities operational. The image shows building services pipework and does not document the M1099 contract.' },
-      { cat: 'certifications', label: 'Certifications', title: 'What ISO 45001 changes on a working site', time: 4, img: 'images/approved/safety-moment.webp', imageAlt: 'Crown Sky Safety Moment', excerpt: 'The practical difference an occupational safety system makes for frontline crews.', detail: 'ISO 45001 provides a framework for identifying hazards before work begins, consulting workers on safety concerns, recording incidents and reviewing whether controls are effective. The standard calls for ongoing improvement, not a one-off inspection.', link: ['2-Crown%20Sky%20Engineering%20-%20Awards.html#iso-ledger', 'View ISO accreditations'] },
-      { cat: 'certifications', label: 'Certifications', title: 'CPAS scoring explained for clients', time: 3, img: 'images/approved/grand-opening-136.webp', imageAlt: 'Crown Sky office grand opening, November 2025', detail: 'Contractor performance assessments give clients a way to review how contracted work is delivered. Assessment criteria depend on the scheme and contract. Crown Sky’s CIC RSTCS registration and its ICAC Integrity Charter are separate recognitions, not a CPAS score. The image is from the office opening and does not show an assessment.', link: ['2-Crown%20Sky%20Engineering%20-%20Awards.html#cpas', 'View CIC registration details'] },
-      { cat: 'safety', label: 'Safety', title: 'Near-miss reporting: our first-year numbers', time: 3, img: 'images/people/career.png?v=3', excerpt: 'How a simple reporting habit cut repeat hazards across our sites.' },
-      { cat: 'safety', label: 'Safety', title: 'Working at height in congested plant rooms', time: 5, img: 'images/people/mep.png?v=3', detail: 'Plan access around fixed equipment and other trades, select suitable working platforms, and check that escape routes remain clear.' },
-      { cat: 'company', label: 'Company', title: 'Meet the Zhuhai fabrication team', time: 4, img: 'images/approved/ductwork-production.jpg', excerpt: 'The people behind every length of ductwork that reaches our Hong Kong sites.' },
-      { cat: 'company', label: 'Company', title: 'Graduate engineer programme opens for 2026', time: 2, img: 'images/people/aa.png?v=3', detail: 'The Careers page lists current opportunities and how to apply. Check it for the latest openings and entry requirements.', link: ['8-Crown%20Sky%20Engineering%20-%20Career.html', 'View current opportunities'] }
-    ];
+    const related = /* CMS:START:NEWS_RELATED */[
+    {
+        "cat": "company",
+        "label": "Company",
+        "title": "Crown Sky signs the Talent-Wise Employment Charter",
+        "time": 1,
+        "img": "images/approved/office-meeting.jpg",
+        "imageAlt": "Crown Sky signs the Talent-Wise Employment Charter",
+        "url": "https://www.instagram.com/crownskyhk/p/DfROi5UM99I/",
+        "excerpt": "Crown Sky joins the Labour and Welfare Bureau’s charter as part of its commitment to an inclusive workplace."
+    },
+    {
+        "cat": "projects",
+        "label": "Projects",
+        "title": "MTR M1099: two years of building services maintenance",
+        "time": 4,
+        "img": "images/approved/railway-pipework.jpg",
+        "imageAlt": "Building services pipework",
+        "detail": "Building services maintenance covers inspection, servicing and coordination to keep rail facilities operational. The image shows building services pipework and does not document the M1099 contract."
+    },
+    {
+        "cat": "certifications",
+        "label": "Certifications",
+        "title": "What ISO 45001 changes on a working site",
+        "time": 4,
+        "img": "images/approved/safety-moment.webp",
+        "imageAlt": "Crown Sky Safety Moment",
+        "excerpt": "The practical difference an occupational safety system makes for frontline crews.",
+        "detail": "ISO 45001 provides a framework for identifying hazards before work begins, consulting workers on safety concerns, recording incidents and reviewing whether controls are effective. The standard calls for ongoing improvement, not a one-off inspection.",
+        "link": [
+            "2-Crown%20Sky%20Engineering%20-%20Awards.html#iso-ledger",
+            "View ISO accreditations"
+        ]
+    },
+    {
+        "cat": "certifications",
+        "label": "Certifications",
+        "title": "CPAS scoring explained for clients",
+        "time": 3,
+        "img": "images/approved/grand-opening-136.webp",
+        "imageAlt": "Crown Sky office grand opening, November 2025",
+        "detail": "Contractor performance assessments give clients a way to review how contracted work is delivered. Assessment criteria depend on the scheme and contract. Crown Sky’s CIC RSTCS registration and its ICAC Integrity Charter are separate recognitions, not a CPAS score. The image is from the office opening and does not show an assessment.",
+        "link": [
+            "2-Crown%20Sky%20Engineering%20-%20Awards.html#cpas",
+            "View CIC registration details"
+        ]
+    },
+    {
+        "cat": "safety",
+        "label": "Safety",
+        "title": "Near-miss reporting: our first-year numbers",
+        "time": 3,
+        "img": "images/people/career.png?v=3",
+        "imageAlt": "Near-miss reporting: our first-year numbers",
+        "excerpt": "How a simple reporting habit cut repeat hazards across our sites."
+    },
+    {
+        "cat": "safety",
+        "label": "Safety",
+        "title": "Working at height in congested plant rooms",
+        "time": 5,
+        "img": "images/people/mep.png?v=3",
+        "imageAlt": "Working at height in congested plant rooms",
+        "detail": "Plan access around fixed equipment and other trades, select suitable working platforms, and check that escape routes remain clear."
+    },
+    {
+        "cat": "company",
+        "label": "Company",
+        "title": "Meet the Zhuhai fabrication team",
+        "time": 4,
+        "img": "images/approved/ductwork-production.jpg",
+        "imageAlt": "Meet the Zhuhai fabrication team",
+        "excerpt": "The people behind every length of ductwork that reaches our Hong Kong sites."
+    },
+    {
+        "cat": "company",
+        "label": "Company",
+        "title": "Graduate engineer programme opens for 2026",
+        "time": 2,
+        "img": "images/people/aa.png?v=3",
+        "imageAlt": "Graduate engineer programme opens for 2026",
+        "detail": "The Careers page lists current opportunities and how to apply. Check it for the latest openings and entry requirements.",
+        "link": [
+            "8-Crown%20Sky%20Engineering%20-%20Career.html",
+            "View current opportunities"
+        ]
+    }
+]/* CMS:END:NEWS_RELATED */;
     const topicNames = { all: 'All topics', projects: 'Projects', certifications: 'Certifications', safety: 'Safety', company: 'Company' };
     function renderRelated() {
       const picks = related.filter(r => current === 'all' || r.cat === current);
@@ -690,22 +770,22 @@
       return article.url ? `href="${article.url}"` : `href="#article-preview" data-related="${related.indexOf(article)}" aria-haspopup="dialog"`;
     }
 
-    const details = {
-      hkia: 'The T2M324 works support the Intermodal Transfer Terminal at Hong Kong International Airport. HVAC work in an operating airport must be coordinated around ongoing terminal operations. The image is an aerial visualisation of the airport, not a photograph of the works.',
-      electrical: 'Crown Sky’s Electrical and Mechanical Services Department registration as an electrical contractor is listed under registration number 035303.',
-      mtr: 'The C8508-21E project replaces chilled-water and condenser-water pipework on the MTR network. Chilled water carries cooling to building systems, while condenser water carries heat away from the chiller. The image illustrates the system and is not a site photograph.',
-      office: 'On 27 November 2025, Crown Sky welcomed colleagues and industry partners to its new Fo Tan office. The Company Milestones gallery includes photographs from the opening.',
-      gifts: 'Clients and industry partners marked the opening of Crown Sky’s Fo Tan office with congratulatory messages and gifts.',
-      workspace: 'The new Fo Tan office includes shared spaces and a fitted pantry for the team.',
-      team: 'Crown Sky’s team of 100+ professionals supports building services, project delivery and maintenance across the Greater Bay Area.',
-      'safety-drill': 'Practical safety drills give frontline teams a chance to review site procedures and practise how they would respond before an incident happens.',
-      'cooling-tower': 'The standby cooling tower is part of the building’s heat-rejection system. Replacement work involves coordinating access and installation with the building’s ongoing cooling needs.',
-      ductwork: 'Crown Sky’s Zhuhai factory and Hong Kong workshop fabricate HVAC ductwork and metal fittings. In-house fabrication helps coordinate components with installation schedules.',
-      macau: 'Crown Sky’s company journey began in Macau in 2006 and subsequently expanded across the Greater Bay Area.',
-      'railway-insight': 'In a live railway, phased work windows, prefabricated sections and temporary bypasses can help maintain cooling while portions of pipework are replaced.',
-      'safety-insight': 'Briefings and drills help crews recognise hazards, while near-miss reporting gives supervisors a chance to address recurring issues before someone is hurt.',
-      retrofit: 'Start by measuring plant performance and reviewing operating schedules. Controls, pump operation and equipment condition can all affect the energy used to deliver cooling.'
-    };
+    const details = /* CMS:START:NEWS_DETAILS */{
+    "hkia": "The T2M324 works support the Intermodal Transfer Terminal at Hong Kong International Airport. HVAC work in an operating airport must be coordinated around ongoing terminal operations. The image is an aerial visualisation of the airport, not a photograph of the works.",
+    "office": "On 27 November 2025, Crown Sky welcomed colleagues and industry partners to its new Fo Tan office. The Company Milestones gallery includes photographs from the opening.",
+    "gifts": "Clients and industry partners marked the opening of Crown Sky’s Fo Tan office with congratulatory messages and gifts.",
+    "workspace": "The new Fo Tan office includes shared spaces and a fitted pantry for the team.",
+    "electrical": "Crown Sky’s Electrical and Mechanical Services Department registration as an electrical contractor is listed under registration number 035303.",
+    "team": "Crown Sky’s team of 100+ professionals supports building services, project delivery and maintenance across the Greater Bay Area.",
+    "mtr": "The C8508-21E project replaces chilled-water and condenser-water pipework on the MTR network. Chilled water carries cooling to building systems, while condenser water carries heat away from the chiller. The image illustrates the system and is not a site photograph.",
+    "safety-drill": "Practical safety drills give frontline teams a chance to review site procedures and practise how they would respond before an incident happens.",
+    "cooling-tower": "The standby cooling tower is part of the building’s heat-rejection system. Replacement work involves coordinating access and installation with the building’s ongoing cooling needs.",
+    "ductwork": "Crown Sky’s Zhuhai factory and Hong Kong workshop fabricate HVAC ductwork and metal fittings. In-house fabrication helps coordinate components with installation schedules.",
+    "macau": "Crown Sky’s company journey began in Macau in 2006 and subsequently expanded across the Greater Bay Area.",
+    "railway-insight": "In a live railway, phased work windows, prefabricated sections and temporary bypasses can help maintain cooling while portions of pipework are replaced.",
+    "safety-insight": "Briefings and drills help crews recognise hazards, while near-miss reporting gives supervisors a chance to address recurring issues before someone is hurt.",
+    "retrofit": "Start by measuring plant performance and reviewing operating schedules. Controls, pump operation and equipment condition can all affect the energy used to deliver cooling."
+}/* CMS:END:NEWS_DETAILS */;
     const destinations = {
       office: ['3-Crown%20Sky%20Engineering%20-%20Compan.html#gallery', 'View the company gallery'],
       macau: ['3-Crown%20Sky%20Engineering%20-%20Compan.html#ms-2006', 'View the Macau milestone']

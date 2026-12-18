@@ -144,5 +144,10 @@
     document.querySelectorAll('#header a[href="#"], footer a[href="#"]').forEach(link => {
       link.removeAttribute('href');
     });
+    if (new URLSearchParams(location.search).get('cms_preview') === '1' && window.parent !== window) {
+      const s = document.createElement('script');
+      s.src = rootPrefix + 'cs-admin/preview-bridge.js?v=1';
+      document.head.appendChild(s);
+    }
   });
 })();
