@@ -109,14 +109,29 @@
     }
     const mobileNav = document.querySelector('#mobile-menu nav');
     if (mobileNav && !mobileNav.querySelector('.mobile-lang-switch')) {
-      const currentFile = decodeURIComponent(location.pathname.split('/').pop() || 'index.html') || 'index.html';
-      const encodedFile = encodeURIComponent(currentFile);
+      const currentFile = decodeURIComponent(location.pathname.split('/').pop() || '');
+      const slugMap = {
+        '': '',
+        'index.html': '',
+        '11-Crown Sky Engineering - Home E.html': '',
+        '1-Crown Sky Engineering - About.html': 'about',
+        '2-Crown Sky Engineering - Awards.html': 'awards',
+        '3-Crown Sky Engineering - Compan.html': 'milestones',
+        '4-Crown Sky Engineering - Our Se.html': 'services',
+        '5-Crown Sky Engineering - Projec.html': 'projects',
+        '6-Crown Sky Engineering - Sustai.html': 'sustainability',
+        '8-Crown Sky Engineering - Career.html': 'careers',
+        '9-Crown Sky Engineering - Contac.html': 'contact',
+        '10-Crown Sky Engineering - Leader.html': 'leadership',
+        '12-Crown Sky Engineering - News a.html': 'news'
+      };
+      const targetSlug = Object.prototype.hasOwnProperty.call(slugMap, currentFile) ? slugMap[currentFile] : currentFile;
       const langRow = document.createElement('div');
       langRow.className = 'mobile-lang-switch flex items-center gap-3 pt-5 text-sm font-bold tracking-widest';
       if (isZh) {
-        langRow.innerHTML = `<a href="../${encodedFile}" class="text-white/70 hover:text-white transition-colors">EN</a><span class="text-white/30">/</span><span class="text-accent" aria-current="page">繁體中文</span>`;
+        langRow.innerHTML = `<a href="../${targetSlug}" class="text-white/70 hover:text-white transition-colors">EN</a><span class="text-white/30">/</span><span class="text-accent" aria-current="page">繁體中文</span>`;
       } else {
-        langRow.innerHTML = `<span class="text-accent" aria-current="page">EN</span><span class="text-white/30">/</span><a href="zh/${encodedFile}" class="text-white/70 hover:text-white transition-colors">繁體中文</a>`;
+        langRow.innerHTML = `<span class="text-accent" aria-current="page">EN</span><span class="text-white/30">/</span><a href="zh/${targetSlug}" class="text-white/70 hover:text-white transition-colors">繁體中文</a>`;
       }
       mobileNav.append(langRow);
     }
